@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import SidebarShell from "@/components/SidebarShell";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -34,7 +35,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen bg-[#090A0C] text-[#F0F3F7] antialiased">
-        {children}
+        <SidebarShell>{children}</SidebarShell>
       </body>
     </html>
   );
