@@ -631,42 +631,59 @@ function renderLandscapeVisual(scene: Scene, project?: Project) {
       <div className={`absolute inset-0 pointer-events-none ${
         isBuySell
           ? "bg-[radial-gradient(circle_at_50%_50%,rgba(15,82,49,0.4)_0%,rgba(6,26,16,0.92)_70%,#030D08_100%)]"
-          : "bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.85)_0%,rgba(246,244,235,0.4)_60%,rgba(229,223,201,0.7)_100%)]"
+          : "bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.65)_0%,rgba(246,244,235,0.45)_65%,rgba(232,226,208,0.65)_100%)]"
       }`} />
 
       {/* Top Header Divider Line (Clean, Pristine, Zero Text) */}
       <div className={`relative z-10 w-full border-b pb-1 ${
-        isBuySell ? "border-[#0B6B3A]/30" : "border-[rgba(21,94,71,0.15)]"
+        isBuySell ? "border-[#0B6B3A]/30" : "border-[rgba(21,94,71,0.14)]"
       }`} />
 
-      {/* Center 16:9 Split: Left 45% Typography Stack | Right 55% Visual Hero */}
+      {/* Center 16:9 Split: Left 42% Editorial Typography | Right 58% Illustrated Hero */}
       <div className="relative z-10 flex-1 grid grid-cols-12 gap-6 lg:gap-8 items-center py-4">
-        {/* Left Column: Typography */}
-        <div className="col-span-5 flex flex-col justify-center">
+        {/* Left Column: Unboxed Swiss Editorial Typography Hierarchy */}
+        <div className="col-span-5 flex flex-col justify-center pr-2">
           {scene.connectiveText && (
-            <div className={`text-base sm:text-lg lg:text-xl mb-2 leading-tight ${
+            <div className={`text-base sm:text-lg lg:text-xl mb-2.5 leading-tight ${
               isBuySell ? "font-sans font-bold uppercase tracking-wider text-[#F4B400]" : "font-serif italic text-[#FF7B25]"
             }`}>
               {scene.connectiveText}
             </div>
           )}
-          <h2 className={`font-extrabold text-2xl sm:text-3xl lg:text-4xl leading-[1.12] tracking-tight mb-3 ${
+          <h2 className={`font-extrabold text-2xl sm:text-3xl lg:text-[34px] leading-[1.1] tracking-tight ${
             isBuySell ? "text-white" : "text-[#155E47]"
           }`}>
             {scene.headlineText}
           </h2>
-          <p className={`font-medium text-xs sm:text-sm lg:text-base leading-relaxed ${
-            isBuySell ? "text-[#C8EFD4]/90" : "text-[rgba(21,94,71,0.8)]"
+          <div className={`w-10 h-[2.5px] rounded-full my-3.5 ${
+            isBuySell ? "bg-[#F4B400]/60" : "bg-[#FF7B25]/55"
+          }`} />
+          <p className={`font-medium text-xs sm:text-sm lg:text-[15px] leading-relaxed max-w-[36ch] ${
+            isBuySell ? "text-[#C8EFD4]/90" : "text-[rgba(21,94,71,0.82)]"
           }`}>
             {scene.highlightText}
           </p>
         </div>
 
-        {/* Right Column: Hero Visual SVG */}
-        <div className="col-span-7 flex items-center justify-center relative min-h-[240px] sm:min-h-[300px]">
-          {scene.svgMarkup ? (
+        {/* Right Column: Editorial Illustration Artwork (or organic SVG fallback) */}
+        <div className="col-span-7 flex items-center justify-center relative min-h-[260px] sm:min-h-[340px]">
+          {scene.thumbnailUrl ? (
+            <img
+              src={scene.thumbnailUrl}
+              alt={scene.title}
+              className="w-full max-h-[380px] object-contain pointer-events-none"
+              style={
+                isBuySell
+                  ? undefined
+                  : {
+                      WebkitMaskImage: "radial-gradient(ellipse 92% 92% at 50% 50%, black 74%, transparent 100%)",
+                      maskImage: "radial-gradient(ellipse 92% 92% at 50% 50%, black 74%, transparent 100%)",
+                    }
+              }
+            />
+          ) : scene.svgMarkup ? (
             <div
-              className="w-full flex items-center justify-center [&>svg]:w-full [&>svg]:h-auto [&>svg]:max-h-[340px]"
+              className="w-full flex items-center justify-center [&>svg]:w-full [&>svg]:h-auto [&>svg]:max-h-[355px]"
               dangerouslySetInnerHTML={{ __html: scene.svgMarkup }}
             />
           ) : (
