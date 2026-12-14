@@ -2,24 +2,14 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import {
-  Play,
-  Pause,
   Scissors,
   CheckCircle2,
-  AlertTriangle,
-  RotateCcw,
   Sparkles,
-  Volume2,
   Copy,
   Check,
-  ChevronRight,
-  Filter,
   Layers,
-  ArrowRight,
-  Mic,
   MessageSquare,
-  Clock,
-  Video,
+  Download,
 } from "lucide-react";
 import VoiceRecorder from "./VoiceRecorder";
 
@@ -60,27 +50,26 @@ interface Directive {
 
 const CORRECTIVE_TAGS = [
   { id: "cut_too_tight", label: "Cut Too Tight (+150ms)", emoji: "✂️" },
-  { id: "restore_breath", label: "Restore Breath / Pause", emoji: "💨" },
-  { id: "wrong_take", label: "Wrong Take Kept", emoji: "🗣️" },
-  { id: "missed_filler", label: "Missed Stumble / Filler", emoji: "🗑️" },
-  { id: "audio_pop", label: "Audio Pop / Click", emoji: "🎚️" },
-  { id: "pacing_slow", label: "Tighten Gap Further", emoji: "⚡" },
+  { id: "restore_breath", label: "Restore Breath", emoji: "💨" },
+  { id: "wrong_take", label: "Wrong Take", emoji: "🗣️" },
+  { id: "missed_filler", label: "Missed Filler", emoji: "🗑️" },
+  { id: "audio_pop", label: "Audio Pop", emoji: "🎚️" },
+  { id: "pacing_slow", label: "Tighten Gap", emoji: "⚡" },
 ];
 
 export default function RoughCutReviewer() {
   const [edlData, setEdlData] = useState<EDLData | null>(null);
-  const [activeTab, setActiveTab] = useState<"side_by_side" | "rough_cut" | "raw">("side_by_side");
+  const [viewMode, setViewMode] = useState<"side_by_side" | "rough_cut" | "raw">("side_by_side");
+  const [inspectorTab, setInspectorTab] = useState<"timeline" | "directives">("timeline");
   const [showCaptions, setShowCaptions] = useState<boolean>(true);
   const [selectedSegment, setSelectedSegment] = useState<CutItem | null>(null);
   const [filterMode, setFilterMode] = useState<"all" | "kept" | "cuts">("all");
-  
+
   // Players
   const rawVideoRef = useRef<HTMLVideoElement | null>(null);
   const cutVideoRef = useRef<HTMLVideoElement | null>(null);
   const [rawCurrentTime, setRawCurrentTime] = useState<number>(0);
   const [cutCurrentTime, setCutCurrentTime] = useState<number>(0);
-  const [isRawPlaying, setIsRawPlaying] = useState<boolean>(false);
-  const [isCutPlaying, setIsCutPlaying] = useState<boolean>(false);
 
   // Directives state
   const [selectedTag, setSelectedTag] = useState<string>("cut_too_tight");
@@ -89,7 +78,6 @@ export default function RoughCutReviewer() {
   const [directives, setDirectives] = useState<Directive[]>([]);
   const [copiedSync, setCopiedSync] = useState<boolean>(false);
 
-  // Load EDL data from public folder
   useEffect(() => {
     fetch("/videos/cut-lab/edl.json")
       .then((res) => res.json())
@@ -104,7 +92,6 @@ export default function RoughCutReviewer() {
       });
   }, []);
 
-  // Format timecode MM:SS.mmm
   const formatTime = (seconds: number) => {
     const mins = Math.floor(seconds / 60);
     const secs = Math.floor(seconds % 60);
@@ -114,24 +101,13 @@ export default function RoughCutReviewer() {
       .padStart(2, "0")}`;
   };
 
-  // Seek video
   const handleSeekRaw = (time: number) => {
     if (rawVideoRef.current) {
       rawVideoRef.current.currentTime = time;
       rawVideoRef.current.play();
-      setIsRawPlaying(true);
     }
   };
 
-  const handleSeekCut = (time: number) => {
-    if (cutVideoRef.current) {
-      cutVideoRef.current.currentTime = time;
-      cutVideoRef.current.play();
-      setIsCutPlaying(true);
-    }
-  };
-
-  // Add Directive
   const handleAddDirective = () => {
     if (!selectedSegment) return;
     const tagObj = CORRECTIVE_TAGS.find((t) => t.id === selectedTag);
@@ -149,7 +125,6 @@ export default function RoughCutReviewer() {
     setVoiceNote("");
   };
 
-  // Compile Antigravity Sync Markdown
   const compileSyncMarkdown = () => {
     if (!edlData) return "";
     let md = `# 🎬 ROUGH CUT REVISION DIRECTIVE MATRIX\n`;
@@ -179,9 +154,9 @@ export default function RoughCutReviewer() {
 
   if (!edlData) {
     return (
-      <div className="p-12 text-center text-zinc-400">
-        <Sparkles className="w-8 h-8 mx-auto mb-3 text-[#D4FF00] animate-spin" />
-        <p className="text-sm">Loading Cut Lab Timeline & EDL...</p>
+      <div className="p-16 text-center text-zinc-400">
+        <Sparkles className="w-6 h-6 mx-auto mb-2 text-[#D4FF00] animate-spin" />
+        <p className="text-xs">Loading timeline...</p>
       </div>
     );
   }
@@ -193,103 +168,109 @@ export default function RoughCutReviewer() {
   });
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-      
-      {/* Top Metric Bar */}
-      <div className="bg-[#0F1115] border border-white/[0.08] rounded-2xl p-5 shadow-2xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-5">
+      {/* Compact Workspace Header */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-white/[0.07]">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#155E47]/30 text-[#4ADE80] border border-[#155E47]/60">
-              Dr Kaka • Medical Direct Response
-            </span>
-            <span className="text-zinc-500 text-xs">•</span>
-            <span className="text-zinc-400 text-xs">IMG_0370.MOV (iPhone 16 Pro Max • 9:16 Vertical)</span>
+          <div className="flex items-center gap-2 text-[11px] text-zinc-400 mb-1">
+            <span className="font-semibold text-emerald-400">Dr Kaka</span>
+            <span>•</span>
+            <span>IMG_0370.MOV</span>
+            <span>•</span>
+            <span>9:16 Vertical</span>
           </div>
-          <h1 className="text-2xl font-black text-white tracking-tight flex items-center gap-2">
-            <span>Rough Cut Review & Pacing Station</span>
+          <h1 className="text-2xl font-bold text-white tracking-tight flex items-center gap-2">
             <Scissors className="w-5 h-5 text-[#D4FF00]" />
+            <span>Cutting Room</span>
           </h1>
         </div>
 
-        {/* Granular Cut Metrics */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-left">
-          <div className="bg-[#14171E] border border-white/5 px-3 py-2 rounded-xl">
-            <span className="text-[10px] uppercase font-bold text-zinc-400 block">Raw Footage</span>
-            <span className="text-sm font-bold text-white">{formatTime(edlData.raw_duration_sec)}</span>
+        {/* Single-line Metrics & Sync Action */}
+        <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-[#111318] border border-white/[0.06] text-xs text-zinc-300">
+            <span>
+              Raw <strong className="text-white font-mono">{formatTime(edlData.raw_duration_sec)}</strong>
+            </span>
+            <span className="text-zinc-600">→</span>
+            <span>
+              Cut <strong className="text-[#D4FF00] font-mono">{formatTime(edlData.cut_duration_sec)}</strong>
+            </span>
+            <span className="text-zinc-600">•</span>
+            <span className="text-amber-400 font-semibold">-{edlData.time_trimmed_percent}</span>
           </div>
-          <div className="bg-[#14171E] border border-white/5 px-3 py-2 rounded-xl">
-            <span className="text-[10px] uppercase font-bold text-zinc-400 block">Assembled Cut</span>
-            <span className="text-sm font-bold text-[#D4FF00]">{formatTime(edlData.cut_duration_sec)}</span>
-          </div>
-          <div className="bg-[#14171E] border border-white/5 px-3 py-2 rounded-xl">
-            <span className="text-[10px] uppercase font-bold text-zinc-400 block">Dead Space Trimmed</span>
-            <span className="text-sm font-bold text-[#FF7B25]">-{edlData.time_trimmed_percent}</span>
-          </div>
-          <div className="bg-[#14171E] border border-white/5 px-3 py-2 rounded-xl">
-            <span className="text-[10px] uppercase font-bold text-zinc-400 block">Padding Buffers</span>
-            <span className="text-sm font-bold text-[#4ADE80]">+150ms / +200ms</span>
-          </div>
+
+          {directives.length > 0 && (
+            <button
+              onClick={handleCopySync}
+              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#D4FF00] hover:bg-[#c4ec00] text-black font-bold text-xs transition-colors"
+            >
+              {copiedSync ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+              <span>{copiedSync ? "Copied!" : `Sync Revisions (${directives.length})`}</span>
+            </button>
+          )}
         </div>
       </div>
 
-      {/* Main Dual Player & Directive Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        
-        {/* Left Column: Dual Video Viewports (7 Cols) */}
-        <div className="lg:col-span-7 space-y-4">
-          
-          {/* Viewport Mode Switcher */}
-          <div className="flex items-center justify-between bg-[#14171E] p-1.5 rounded-xl border border-white/5">
-            <div className="flex items-center gap-1">
-              <button
-                onClick={() => setActiveTab("side_by_side")}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-                  activeTab === "side_by_side"
-                    ? "bg-[#D4FF00] text-black shadow-sm"
-                    : "text-zinc-400 hover:text-white"
-                }`}
-              >
-                Side-by-Side (Raw vs Cut)
-              </button>
-              <button
-                onClick={() => setActiveTab("rough_cut")}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-                  activeTab === "rough_cut"
-                    ? "bg-[#155E47] text-white shadow-sm"
-                    : "text-zinc-400 hover:text-white"
-                }`}
-              >
-                Rough Cut Solo (4:25)
-              </button>
-              <button
-                onClick={() => setActiveTab("raw")}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-                  activeTab === "raw"
-                    ? "bg-zinc-800 text-white shadow-sm"
-                    : "text-zinc-400 hover:text-white"
-                }`}
-              >
-                Raw Footage Solo (5:15)
-              </button>
+      {/* Main Split Workspace */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* Left: Video Viewports (7 Cols) */}
+        <div className="lg:col-span-7 space-y-3">
+          {/* Viewport Mode Bar */}
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-1 p-1 bg-[#111318] rounded-xl border border-white/[0.06]">
+              {[
+                { id: "side_by_side", label: "Side-by-Side" },
+                { id: "rough_cut", label: "Rough Cut" },
+                { id: "raw", label: "Raw Footage" },
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  onClick={() => setViewMode(tab.id as typeof viewMode)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+                    viewMode === tab.id
+                      ? "bg-white/[0.1] text-white"
+                      : "text-zinc-400 hover:text-zinc-200"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
             </div>
 
-            <span className="text-[11px] text-zinc-400 px-2 font-mono">
-              {activeTab === "rough_cut" ? `Cut: ${formatTime(cutCurrentTime)}` : `Raw: ${formatTime(rawCurrentTime)}`}
-            </span>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => setShowCaptions(!showCaptions)}
+                className={`px-2.5 py-1.5 rounded-lg text-[11px] font-medium border transition-colors ${
+                  showCaptions
+                    ? "bg-[#155E47]/30 text-emerald-300 border-[#155E47]/50"
+                    : "bg-[#111318] text-zinc-400 border-white/[0.06] hover:text-zinc-200"
+                }`}
+              >
+                {showCaptions ? "Captions ON" : "Captions OFF"}
+              </button>
+              <a
+                href="/videos/cut-lab/captions.srt"
+                download="Dr_Kaka_GLP1_Captions.srt"
+                className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-[#111318] border border-white/[0.06] text-zinc-300 hover:text-white transition-colors"
+              >
+                <Download className="w-3 h-3" />
+                <span>SRT</span>
+              </a>
+            </div>
           </div>
 
-          {/* Video Frames Container */}
-          <div className={`grid gap-4 ${activeTab === "side_by_side" ? "grid-cols-2" : "grid-cols-1"}`}>
-            
-            {/* Raw Footage Player */}
-            {(activeTab === "side_by_side" || activeTab === "raw") && (
-              <div className="bg-[#0F1115] border border-white/[0.08] rounded-2xl overflow-hidden shadow-xl flex flex-col">
-                <div className="bg-[#14171E] px-3 py-2 border-b border-white/5 flex items-center justify-between">
-                  <span className="text-xs font-bold text-zinc-300 flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-amber-400"></span>
-                    Raw Footage (Uncut)
+          {/* Players Grid */}
+          <div className={`grid gap-4 ${viewMode === "side_by_side" ? "grid-cols-2" : "grid-cols-1"}`}>
+            {(viewMode === "side_by_side" || viewMode === "raw") && (
+              <div className="bg-[#0F1115] border border-white/[0.07] rounded-2xl overflow-hidden flex flex-col">
+                <div className="px-3.5 py-2 border-b border-white/[0.06] flex items-center justify-between text-xs">
+                  <span className="font-medium text-zinc-300 flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+                    Raw
                   </span>
-                  <span className="text-[10px] font-mono text-zinc-400">{formatTime(rawCurrentTime)} / {formatTime(edlData.raw_duration_sec)}</span>
+                  <span className="text-[11px] font-mono text-zinc-500">
+                    {formatTime(rawCurrentTime)} / {formatTime(edlData.raw_duration_sec)}
+                  </span>
                 </div>
                 <div className="relative aspect-[9/16] bg-black flex items-center justify-center overflow-hidden">
                   <video
@@ -299,44 +280,21 @@ export default function RoughCutReviewer() {
                     playsInline
                     className="w-full h-full object-contain"
                     onTimeUpdate={(e) => setRawCurrentTime(e.currentTarget.currentTime)}
-                    onPlay={() => setIsRawPlaying(true)}
-                    onPause={() => setIsRawPlaying(false)}
                   />
                 </div>
               </div>
             )}
 
-            {/* Assembled Cut Player */}
-            {(activeTab === "side_by_side" || activeTab === "rough_cut") && (
-              <div className="bg-[#0F1115] border border-[#155E47]/60 rounded-2xl overflow-hidden shadow-[0_0_30px_rgba(21,94,71,0.2)] flex flex-col">
-                <div className="bg-[#155E47]/30 px-3 py-2 border-b border-[#155E47]/50 flex items-center justify-between">
-                  <span className="text-xs font-bold text-[#4ADE80] flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-[#D4FF00] animate-pulse"></span>
-                    <span>Cut Master {showCaptions ? "• Captions ON" : "• Clean"}</span>
+            {(viewMode === "side_by_side" || viewMode === "rough_cut") && (
+              <div className="bg-[#0F1115] border border-white/[0.07] rounded-2xl overflow-hidden flex flex-col">
+                <div className="px-3.5 py-2 border-b border-white/[0.06] flex items-center justify-between text-xs">
+                  <span className="font-medium text-emerald-400 flex items-center gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                    Rough Cut
                   </span>
-                  
-                  <div className="flex items-center gap-2">
-                    <button
-                      onClick={() => setShowCaptions(!showCaptions)}
-                      className={`px-2 py-0.5 rounded text-[10px] font-bold transition-all ${
-                        showCaptions
-                          ? "bg-[#D4FF00] text-black shadow-sm"
-                          : "bg-zinc-800 text-zinc-300 hover:text-white"
-                      }`}
-                    >
-                      {showCaptions ? "Captions: ON" : "Captions: OFF"}
-                    </button>
-                    <a
-                      href="/videos/cut-lab/captions.srt"
-                      download="Dr_Kaka_GLP1_Captions.srt"
-                      className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#155E47] text-white hover:bg-[#1b7a5d] transition-all"
-                    >
-                      SRT ↓
-                    </a>
-                    <span className="text-[10px] font-mono text-[#4ADE80]">
-                      {formatTime(cutCurrentTime)} / {formatTime(edlData.cut_duration_sec)}
-                    </span>
-                  </div>
+                  <span className="text-[11px] font-mono text-zinc-500">
+                    {formatTime(cutCurrentTime)} / {formatTime(edlData.cut_duration_sec)}
+                  </span>
                 </div>
                 <div className="relative aspect-[9/16] bg-black flex items-center justify-center overflow-hidden">
                   <video
@@ -347,8 +305,6 @@ export default function RoughCutReviewer() {
                     playsInline
                     className="w-full h-full object-contain"
                     onTimeUpdate={(e) => setCutCurrentTime(e.currentTarget.currentTime)}
-                    onPlay={() => setIsCutPlaying(true)}
-                    onPause={() => setIsCutPlaying(false)}
                   />
                 </div>
               </div>
@@ -356,208 +312,207 @@ export default function RoughCutReviewer() {
           </div>
         </div>
 
-        {/* Right Column: Interactive Timeline & Directive Feedback (5 Cols) */}
-        <div className="lg:col-span-5 space-y-4">
-          
-          {/* Directive Form Card */}
-          <div className="bg-[#0F1115] border border-white/[0.08] rounded-2xl p-4 shadow-xl space-y-3">
-            <div className="flex items-center justify-between border-b border-white/5 pb-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-white flex items-center gap-1.5">
-                <MessageSquare className="w-4 h-4 text-[#D4FF00]" />
-                Director Cut Directives
-              </span>
-              {selectedSegment && (
-                <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-800 text-zinc-300">
-                  {formatTime(selectedSegment.start)} - {formatTime(selectedSegment.end)}
-                </span>
-              )}
+        {/* Right: Clean 2-Tab Inspector (5 Cols) */}
+        <div className="lg:col-span-5 bg-[#0F1115] border border-white/[0.07] rounded-2xl p-5 space-y-4">
+          {/* Inspector Tabs */}
+          <div className="flex items-center justify-between border-b border-white/[0.06]">
+            <div className="flex items-center gap-5 text-xs">
+              <button
+                onClick={() => setInspectorTab("timeline")}
+                className={`pb-2.5 font-semibold flex items-center gap-1.5 border-b-2 transition-colors ${
+                  inspectorTab === "timeline"
+                    ? "border-[#D4FF00] text-white"
+                    : "border-transparent text-zinc-500 hover:text-zinc-300"
+                }`}
+              >
+                <Layers className="w-3.5 h-3.5" />
+                <span>Timeline ({displayedSegments.length})</span>
+              </button>
+
+              <button
+                onClick={() => setInspectorTab("directives")}
+                className={`pb-2.5 font-semibold flex items-center gap-1.5 border-b-2 transition-colors ${
+                  inspectorTab === "directives"
+                    ? "border-[#D4FF00] text-white"
+                    : "border-transparent text-zinc-500 hover:text-zinc-300"
+                }`}
+              >
+                <MessageSquare className="w-3.5 h-3.5" />
+                <span>Directives</span>
+                {directives.length > 0 && (
+                  <span className="px-1.5 rounded-full bg-[#D4FF00] text-[10px] font-bold text-black">
+                    {directives.length}
+                  </span>
+                )}
+              </button>
             </div>
 
-            {/* Selected Segment Info */}
-            {selectedSegment ? (
-              <div className="bg-[#14171E] p-2.5 rounded-xl border border-white/5 text-xs space-y-1">
-                <div className="flex items-center justify-between">
-                  <span className="font-bold text-[#D4FF00]">{selectedSegment.id}</span>
-                  <span className="text-[10px] uppercase font-semibold text-zinc-400">
-                    {selectedSegment.status === "KEEP" ? "🟢 Kept Speech" : "🔴 Cut Zone"}
-                  </span>
-                </div>
-                <p className="text-zinc-300 line-clamp-2 italic">
-                  {selectedSegment.text || selectedSegment.reason || "Silence interval"}
-                </p>
-              </div>
-            ) : (
-              <p className="text-xs text-zinc-500 italic">Click any segment in the timeline below to attach a directive.</p>
+            {selectedSegment && (
+              <span className="text-[11px] font-mono text-zinc-500 pb-2">
+                {formatTime(selectedSegment.start)}
+              </span>
             )}
+          </div>
 
-            {/* Corrective Tags Grid */}
-            <div>
-              <span className="text-[10px] uppercase font-bold text-zinc-400 block mb-1.5">Select Issue Flag</span>
-              <div className="grid grid-cols-2 gap-1.5">
-                {CORRECTIVE_TAGS.map((t) => (
+          {inspectorTab === "timeline" ? (
+            <div className="space-y-3">
+              {/* Filter Pills */}
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-1 p-0.5 rounded-lg bg-[#14171E] border border-white/[0.06] text-[11px]">
                   <button
-                    key={t.id}
-                    onClick={() => setSelectedTag(t.id)}
-                    className={`px-2.5 py-1.5 rounded-lg text-xs font-medium text-left flex items-center gap-1.5 transition-all ${
-                      selectedTag === t.id
-                        ? "bg-[#D4FF00] text-black font-bold shadow-md"
-                        : "bg-[#14171E] text-zinc-300 hover:bg-white/5 border border-white/5"
+                    onClick={() => setFilterMode("all")}
+                    className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
+                      filterMode === "all" ? "bg-white/[0.1] text-white" : "text-zinc-400 hover:text-zinc-200"
                     }`}
                   >
-                    <span>{t.emoji}</span>
-                    <span className="truncate">{t.label}</span>
+                    All
                   </button>
-                ))}
+                  <button
+                    onClick={() => setFilterMode("kept")}
+                    className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
+                      filterMode === "kept" ? "bg-white/[0.1] text-emerald-400" : "text-zinc-400 hover:text-zinc-200"
+                    }`}
+                  >
+                    Kept ({edlData.kept_segments_count})
+                  </button>
+                  <button
+                    onClick={() => setFilterMode("cuts")}
+                    className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
+                      filterMode === "cuts" ? "bg-white/[0.1] text-rose-400" : "text-zinc-400 hover:text-zinc-200"
+                    }`}
+                  >
+                    Cuts ({edlData.cuts_count})
+                  </button>
+                </div>
+
+                {selectedSegment && (
+                  <button
+                    onClick={() => setInspectorTab("directives")}
+                    className="text-[11px] font-semibold text-[#D4FF00] hover:underline"
+                  >
+                    + Add Note
+                  </button>
+                )}
+              </div>
+
+              {/* Scrollable Segment List */}
+              <div className="max-h-[540px] overflow-y-auto space-y-1.5 pr-1">
+                {displayedSegments.map((item) => {
+                  const isSelected = selectedSegment?.id === item.id;
+                  const isKeep = item.status === "KEEP";
+
+                  return (
+                    <div
+                      key={item.id}
+                      onClick={() => {
+                        setSelectedSegment(item);
+                        handleSeekRaw(item.start);
+                      }}
+                      className={`p-2.5 rounded-xl cursor-pointer transition-colors border ${
+                        isSelected
+                          ? "bg-[#14171E] border-[#D4FF00]/50"
+                          : "bg-transparent border-transparent hover:bg-white/[0.03]"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between text-[11px] mb-1">
+                        <span className="font-mono text-zinc-400 flex items-center gap-1.5">
+                          <span className={`w-1.5 h-1.5 rounded-full ${isKeep ? "bg-emerald-400" : "bg-rose-400"}`} />
+                          {formatTime(item.start)} – {formatTime(item.end)}
+                        </span>
+                        <span className={`text-[10px] font-medium ${isKeep ? "text-emerald-400" : "text-rose-400"}`}>
+                          {isKeep ? "Kept" : item.type.replace("CUT_", "")}
+                        </span>
+                      </div>
+                      <p className={`text-xs leading-relaxed ${isKeep ? "text-zinc-200" : "text-zinc-500 line-through"}`}>
+                        {item.text || item.reason}
+                      </p>
+                    </div>
+                  );
+                })}
               </div>
             </div>
+          ) : (
+            <div className="space-y-4">
+              {/* Selected Segment Summary */}
+              {selectedSegment ? (
+                <div className="p-3 rounded-xl bg-[#14171E] border border-white/[0.06] text-xs space-y-1">
+                  <div className="flex items-center justify-between">
+                    <span className="font-semibold text-white">{selectedSegment.id}</span>
+                    <span className="text-[11px] font-mono text-zinc-400">
+                      {formatTime(selectedSegment.start)} – {formatTime(selectedSegment.end)}
+                    </span>
+                  </div>
+                  <p className="text-zinc-400 line-clamp-2 italic">
+                    {selectedSegment.text || selectedSegment.reason || "Silence interval"}
+                  </p>
+                </div>
+              ) : (
+                <p className="text-xs text-zinc-500">Select a segment from the Timeline tab first.</p>
+              )}
 
-            {/* Written Directive Notes */}
-            <div>
-              <span className="text-[10px] uppercase font-bold text-zinc-400 block mb-1.5">Specific Revision Note</span>
-              <textarea
-                value={textNotes}
-                onChange={(e) => setTextNotes(e.target.value)}
-                placeholder="e.g. Add 120ms head padding, or swap to the next take of 'GLP-1 agonists'..."
-                className="w-full bg-[#14171E] border border-white/10 rounded-xl p-2.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#D4FF00] transition-colors resize-none h-16"
-              />
-            </div>
+              {/* Issue Tags */}
+              <div>
+                <span className="text-[11px] font-semibold text-zinc-400 block mb-1.5">Issue Tag</span>
+                <div className="flex flex-wrap gap-1.5">
+                  {CORRECTIVE_TAGS.map((t) => (
+                    <button
+                      key={t.id}
+                      onClick={() => setSelectedTag(t.id)}
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-medium flex items-center gap-1 border transition-colors ${
+                        selectedTag === t.id
+                          ? "bg-[#D4FF00]/15 text-[#D4FF00] border-[#D4FF00]/40"
+                          : "bg-[#14171E] text-zinc-400 border-white/[0.05] hover:text-zinc-200"
+                      }`}
+                    >
+                      <span>{t.emoji}</span>
+                      <span>{t.label}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
 
-            {/* Voice Recorder Integration */}
-            <div className="border border-white/5 rounded-xl p-2.5 bg-[#14171E]/50">
-              <span className="text-[10px] uppercase font-bold text-zinc-400 block mb-1">Or Record Voice Directive</span>
+              {/* Voice Recorder */}
               <VoiceRecorder
                 onTranscriptReady={(transcript) => {
                   setVoiceNote(transcript);
                   if (!textNotes) setTextNotes(`[Voice Directive]: ${transcript}`);
                 }}
               />
-            </div>
 
-            {/* Submit Directive Button */}
-            <button
-              onClick={handleAddDirective}
-              disabled={!selectedSegment}
-              className="w-full py-2 rounded-xl bg-gradient-to-r from-[#155E47] to-[#0A3326] border border-[#155E47] text-white text-xs font-bold hover:brightness-110 disabled:opacity-50 transition-all flex items-center justify-center gap-1.5 shadow-md"
-            >
-              <CheckCircle2 className="w-4 h-4 text-[#4ADE80]" />
-              <span>Log Directive for this Segment</span>
-            </button>
-          </div>
+              {/* Written Note */}
+              <textarea
+                value={textNotes}
+                onChange={(e) => setTextNotes(e.target.value)}
+                placeholder="Add revision note for this cut..."
+                rows={3}
+                className="w-full bg-[#14171E] border border-white/[0.06] rounded-xl p-3 text-xs text-zinc-200 placeholder-zinc-600 focus:outline-none focus:border-[#D4FF00]/60 transition-colors resize-none"
+              />
 
-          {/* Sync Directives with Antigravity */}
-          {directives.length > 0 && (
-            <div className="bg-[#155E47]/20 border border-[#155E47]/50 rounded-2xl p-4 shadow-xl space-y-3">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-[#4ADE80] flex items-center gap-1.5">
-                  <Sparkles className="w-4 h-4 text-[#D4FF00]" />
-                  Active Revision Queue ({directives.length})
-                </span>
-                <button
-                  onClick={handleCopySync}
-                  className="px-3 py-1 rounded-lg bg-[#D4FF00] text-black text-xs font-black hover:bg-[#bce400] transition-all flex items-center gap-1"
-                >
-                  {copiedSync ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                  <span>{copiedSync ? "Copied!" : "Sync with Antigravity"}</span>
-                </button>
-              </div>
+              <button
+                onClick={handleAddDirective}
+                disabled={!selectedSegment}
+                className="w-full py-2.5 rounded-xl bg-[#155E47] hover:bg-[#197055] text-white text-xs font-semibold disabled:opacity-50 transition-colors flex items-center justify-center gap-1.5"
+              >
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                <span>Log Directive</span>
+              </button>
 
-              <div className="max-h-36 overflow-y-auto space-y-1.5 pr-1">
-                {directives.map((d) => (
-                  <div key={d.id} className="bg-[#0F1115] p-2 rounded-lg border border-white/5 text-[11px] space-y-0.5">
-                    <div className="flex items-center justify-between font-bold text-zinc-300">
-                      <span>{d.tag}</span>
-                      <span className="font-mono text-zinc-500">{d.timecode}</span>
+              {/* Logged Directives List */}
+              {directives.length > 0 && (
+                <div className="pt-3 border-t border-white/[0.06] space-y-2 max-h-48 overflow-y-auto pr-1">
+                  {directives.map((d) => (
+                    <div key={d.id} className="p-2.5 rounded-lg bg-[#14171E] border border-white/[0.06] text-[11px] space-y-1">
+                      <div className="flex items-center justify-between font-semibold text-zinc-200">
+                        <span>{d.tag}</span>
+                        <span className="font-mono text-zinc-500">{d.timecode}</span>
+                      </div>
+                      {d.notes && <p className="text-zinc-400">{d.notes}</p>}
                     </div>
-                    {d.notes && <p className="text-zinc-400">{d.notes}</p>}
-                    {d.voiceTranscript && <p className="text-emerald-400 italic">"{d.voiceTranscript}"</p>}
-                  </div>
-                ))}
-              </div>
+                  ))}
+                </div>
+              )}
             </div>
           )}
-
-          {/* Interactive Timeline & Segment List */}
-          <div className="bg-[#0F1115] border border-white/[0.08] rounded-2xl p-4 shadow-xl space-y-3">
-            <div className="flex items-center justify-between border-b border-white/5 pb-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-white flex items-center gap-1.5">
-                <Layers className="w-4 h-4 text-zinc-400" />
-                Cut Decision List ({displayedSegments.length})
-              </span>
-
-              {/* Filter Tabs */}
-              <div className="flex items-center gap-1 text-[10px]">
-                <button
-                  onClick={() => setFilterMode("all")}
-                  className={`px-2 py-0.5 rounded font-semibold ${
-                    filterMode === "all" ? "bg-zinc-700 text-white" : "text-zinc-400 hover:text-white"
-                  }`}
-                >
-                  All
-                </button>
-                <button
-                  onClick={() => setFilterMode("kept")}
-                  className={`px-2 py-0.5 rounded font-semibold ${
-                    filterMode === "kept" ? "bg-[#155E47] text-white" : "text-zinc-400 hover:text-white"
-                  }`}
-                >
-                  Kept ({edlData.kept_segments_count})
-                </button>
-                <button
-                  onClick={() => setFilterMode("cuts")}
-                  className={`px-2 py-0.5 rounded font-semibold ${
-                    filterMode === "cuts" ? "bg-rose-900/60 text-white" : "text-zinc-400 hover:text-white"
-                  }`}
-                >
-                  Cuts ({edlData.cuts_count})
-                </button>
-              </div>
-            </div>
-
-            {/* Scrollable Segments List */}
-            <div className="max-h-[380px] overflow-y-auto space-y-1.5 pr-1 divide-y divide-white/5">
-              {displayedSegments.map((item) => {
-                const isSelected = selectedSegment?.id === item.id;
-                const isKeep = item.status === "KEEP";
-
-                return (
-                  <div
-                    key={item.id}
-                    onClick={() => {
-                      setSelectedSegment(item);
-                      handleSeekRaw(item.start);
-                    }}
-                    className={`pt-1.5 pb-1.5 px-2.5 rounded-xl cursor-pointer transition-all ${
-                      isSelected
-                        ? "bg-zinc-800/90 border border-[#D4FF00]/50"
-                        : "hover:bg-white/[0.03] border border-transparent"
-                    }`}
-                  >
-                    <div className="flex items-center justify-between text-[11px] mb-0.5">
-                      <span className="font-mono text-zinc-400 font-semibold flex items-center gap-1">
-                        <span
-                          className={`w-1.5 h-1.5 rounded-full ${isKeep ? "bg-emerald-400" : "bg-rose-500"}`}
-                        ></span>
-                        {formatTime(item.start)} - {formatTime(item.end)} ({item.duration.toFixed(2)}s)
-                      </span>
-                      <span
-                        className={`text-[9px] font-bold uppercase px-1.5 py-0.2 rounded ${
-                          isKeep
-                            ? "bg-[#155E47]/40 text-[#4ADE80] border border-[#155E47]"
-                            : "bg-rose-950/40 text-rose-400 border border-rose-800"
-                        }`}
-                      >
-                        {isKeep ? "Approved" : item.type.replace("CUT_", "")}
-                      </span>
-                    </div>
-
-                    <p className={`text-xs leading-relaxed ${isKeep ? "text-zinc-200" : "text-zinc-400 line-through"}`}>
-                      {item.text || item.reason}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
         </div>
       </div>
     </div>

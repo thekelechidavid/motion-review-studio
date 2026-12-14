@@ -374,34 +374,24 @@ export default function CaptionStudio() {
   const shadowBlurPx = Math.round(styles.shadowBlur * previewScaleFactor);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7 space-y-5">
       
-      {/* Studio Header & Global Actions */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-5 rounded-2xl bg-gradient-to-r from-[#0E1015] via-[#14171E] to-[#0A1713] border border-white/[0.08]">
+      {/* Compact Workspace Header */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-white/[0.07]">
         <div>
-          <div className="flex items-center gap-2">
-            <span className="p-2 rounded-xl bg-[#155E47]/30 border border-[#155E47]/60 text-[#4ADE80]">
-              <Sparkles className="w-5 h-5 text-[#D4FF00]" />
-            </span>
-            <div>
-              <h1 className="text-xl font-extrabold tracking-tight text-white flex items-center gap-2">
-                Dr Kaka Captions Control Studio
-                <span className="text-[10px] uppercase font-bold tracking-widest px-2.5 py-0.5 rounded-full bg-[#155E47]/40 text-[#4ADE80] border border-[#155E47]">
-                  Autonomous Sync Active
-                </span>
-              </h1>
-              <p className="text-xs text-zinc-400">
-                Fix mistranscriptions, fine-tune word emphasis, and adjust CapCut typography in real-time.
-              </p>
-            </div>
+          <div className="flex items-center gap-2 text-[11px] text-zinc-400 mb-1">
+            <span className="font-semibold text-emerald-400">Dr Kaka</span>
+            <span>•</span>
+            <span>{cards.length} caption cards</span>
           </div>
+          <h1 className="text-2xl font-bold text-white tracking-tight">Captions</h1>
         </div>
 
         {/* Global Action Buttons */}
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={() => copyFormatted("srt")}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-white/10 transition-all"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#111318] hover:bg-[#1A1D24] text-zinc-300 border border-white/[0.06] transition-colors"
           >
             {copiedType === "srt" ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5 text-zinc-400" />}
             <span>Copy SRT</span>
@@ -409,7 +399,7 @@ export default function CaptionStudio() {
 
           <button
             onClick={() => copyFormatted("ass")}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-white/10 transition-all"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#111318] hover:bg-[#1A1D24] text-zinc-300 border border-white/[0.06] transition-colors"
           >
             {copiedType === "ass" ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5 text-zinc-400" />}
             <span>Copy ASS</span>
@@ -418,14 +408,14 @@ export default function CaptionStudio() {
           <button
             onClick={triggerReRender}
             disabled={isRendering}
-            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-extrabold transition-all shadow-[0_0_20px_rgba(212,255,0,0.25)] ${
+            className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-colors ${
               isRendering
-                ? "bg-zinc-700 text-zinc-400 cursor-not-allowed"
-                : "bg-gradient-to-r from-[#D4FF00] to-[#A3E635] text-black hover:opacity-95"
+                ? "bg-zinc-800 text-zinc-500 cursor-not-allowed"
+                : "bg-[#D4FF00] hover:bg-[#c4ec00] text-black"
             }`}
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isRendering ? "animate-spin" : ""}`} />
-            <span>{isRendering ? "Re-Rendering..." : "Re-Render Video (FFmpeg)"}</span>
+            <span>{isRendering ? "Rendering..." : "Re-Render"}</span>
           </button>
         </div>
       </div>
@@ -444,15 +434,9 @@ export default function CaptionStudio() {
       {/* Main Studio Workspace Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         
-        {/* LEFT: 9:16 Mobile Phone Simulator Viewport (5 Cols) */}
+        {/* LEFT: Clean 9:16 Video Preview (5 Cols) */}
         <div className="lg:col-span-5 flex flex-col items-center">
-          <div className="relative w-[320px] h-[568px] rounded-[36px] bg-black border-4 border-zinc-800 shadow-[0_0_50px_rgba(0,0,0,0.8)] overflow-hidden flex flex-col justify-between">
-            
-            {/* Phone Notch & Speaker Pill */}
-            <div className="absolute top-2 left-1/2 -translate-x-1/2 w-24 h-4 rounded-full bg-zinc-900 z-30 flex items-center justify-center">
-              <div className="w-3 h-3 rounded-full bg-black/60 mr-2"></div>
-              <div className="w-8 h-1 rounded-full bg-zinc-700"></div>
-            </div>
+          <div className="relative w-[320px] h-[568px] rounded-2xl bg-black border border-white/[0.08] overflow-hidden flex flex-col justify-between">
 
             {/* Video Element */}
             <video
@@ -513,13 +497,7 @@ export default function CaptionStudio() {
               </div>
             )}
 
-            {/* Safe Area Markers (Subtle Guideline) */}
-            <div className="absolute inset-x-3 bottom-12 h-[1px] bg-emerald-500/20 pointer-events-none z-10 flex justify-between text-[9px] text-emerald-400/40">
-              <span>Lower Third Baseline</span>
-              <span>Y: -1075</span>
-            </div>
-
-            {/* In-Phone Play/Pause Center Indicator */}
+            {/* In-Frame Play/Pause Center Indicator */}
             {!isPlaying && (
               <div
                 onClick={togglePlay}
@@ -597,80 +575,67 @@ export default function CaptionStudio() {
         <div className="lg:col-span-7 space-y-4">
           
           {/* Studio Navigation Tabs */}
-          <div className="flex items-center gap-2 border-b border-white/[0.08] pb-3">
+          <div className="flex items-center gap-5 border-b border-white/[0.06]">
             <button
               onClick={() => setActiveTab("transcript")}
-              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+              className={`pb-2.5 text-xs font-semibold flex items-center gap-1.5 border-b-2 transition-colors ${
                 activeTab === "transcript"
-                  ? "bg-[#155E47] text-white shadow-[0_0_15px_rgba(21,94,71,0.4)]"
-                  : "bg-zinc-900/60 text-zinc-400 hover:text-white hover:bg-zinc-800"
+                  ? "border-[#D4FF00] text-white"
+                  : "border-transparent text-zinc-500 hover:text-zinc-300"
               }`}
             >
               <FileText className="w-3.5 h-3.5" />
-              <span>Transcript & Word Editor ({cards.length} Cards)</span>
+              <span>Transcript ({cards.length})</span>
             </button>
 
             <button
               onClick={() => setActiveTab("properties")}
-              className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+              className={`pb-2.5 text-xs font-semibold flex items-center gap-1.5 border-b-2 transition-colors ${
                 activeTab === "properties"
-                  ? "bg-[#155E47] text-white shadow-[0_0_15px_rgba(21,94,71,0.4)]"
-                  : "bg-zinc-900/60 text-zinc-400 hover:text-white hover:bg-zinc-800"
+                  ? "border-[#D4FF00] text-white"
+                  : "border-transparent text-zinc-500 hover:text-zinc-300"
               }`}
             >
               <Sliders className="w-3.5 h-3.5" />
-              <span>Visual Typography Settings (CapCut Matrix)</span>
+              <span>Typography</span>
             </button>
           </div>
 
           {/* TAB 1: TRANSCRIPT & WORD EDITOR */}
           {activeTab === "transcript" && (
-            <div className="space-y-4">
+            <div className="space-y-3">
               
               {/* Batch Search & Replace Toolbar */}
-              <div className="p-3.5 rounded-xl bg-zinc-900/80 border border-white/10 flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <div className="relative flex-1 min-w-[140px]">
-                  <Search className="w-3.5 h-3.5 text-zinc-400 absolute left-2.5 top-2.5" />
+                  <Search className="w-3.5 h-3.5 text-zinc-500 absolute left-2.5 top-2" />
                   <input
                     type="text"
-                    placeholder="Find mistranscription (e.g. geography)..."
+                    placeholder="Find text..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full bg-zinc-800 border border-white/10 rounded-lg pl-8 pr-3 py-1.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#D4FF00]"
+                    className="w-full bg-[#111318] border border-white/[0.06] rounded-lg pl-8 pr-3 py-1.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#D4FF00]/60"
                   />
                 </div>
 
                 <div className="relative flex-1 min-w-[140px]">
-                  <Replace className="w-3.5 h-3.5 text-zinc-400 absolute left-2.5 top-2.5" />
+                  <Replace className="w-3.5 h-3.5 text-zinc-500 absolute left-2.5 top-2" />
                   <input
                     type="text"
-                    placeholder="Replace with (e.g. GLP-1)..."
+                    placeholder="Replace with..."
                     value={replaceQuery}
                     onChange={(e) => setReplaceQuery(e.target.value)}
-                    className="w-full bg-zinc-800 border border-white/10 rounded-lg pl-8 pr-3 py-1.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#D4FF00]"
+                    className="w-full bg-[#111318] border border-white/[0.06] rounded-lg pl-8 pr-3 py-1.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#D4FF00]/60"
                   />
                 </div>
 
                 <button
                   onClick={executeReplace}
-                  className="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-zinc-200 border border-white/10 flex items-center gap-1"
+                  className="px-3 py-1.5 rounded-lg bg-[#111318] hover:bg-[#1A1D24] text-xs font-medium text-zinc-300 border border-white/[0.06] flex items-center gap-1 transition-colors"
                 >
                   <Replace className="w-3 h-3 text-[#D4FF00]" />
                   <span>Replace All</span>
                 </button>
-              </div>
-
-              {/* Quick Guidance Box */}
-              <div className="p-3 rounded-xl bg-gradient-to-r from-[#155E47]/20 to-transparent border border-[#155E47]/40 text-xs text-zinc-300 flex items-start gap-2.5">
-                <HelpCircle className="w-4 h-4 text-[#D4FF00] shrink-0 mt-0.5" />
-                <p>
-                  <strong>How to use word chips:</strong> Click any word chip below to toggle between{" "}
-                  <span className="font-bold text-white bg-zinc-800 px-1.5 py-0.5 rounded">Poppins Bold</span> and{" "}
-                  <span className="font-serif italic text-[#D4FF00] bg-[#155E47]/50 px-1.5 py-0.5 rounded">
-                    Playfair Display Italic
-                  </span>
-                  . Edit the text box directly to fix typos.
-                </p>
               </div>
 
               {/* Caption Cards Scrollable List */}
