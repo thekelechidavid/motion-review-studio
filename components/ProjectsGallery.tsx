@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import ProjectCard from "@/components/ProjectCard";
 import { Project, ProjectStage } from "@/lib/types";
 import { PROJECT_STAGES, useProjectStages } from "@/lib/project-stages";
+import { useProjectTasks } from "@/lib/project-tasks";
 import { Search, Archive } from "lucide-react";
 
 interface ProjectsGalleryProps {
@@ -24,6 +25,7 @@ export default function ProjectsGallery({
   const [selectedStage, setSelectedStage] = useState<"all_active" | ProjectStage>("all_active");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const { getStage, setStage } = useProjectStages();
+  const { getOpenCount } = useProjectTasks();
 
   const clientTabs = useMemo(() => {
     const uniqueClients = Array.from(new Set(projects.map((p) => p.client)));
@@ -175,6 +177,7 @@ export default function ProjectsGallery({
                   key={project.id}
                   project={project}
                   stage={getStage(project)}
+                  openTaskCount={getOpenCount(project.id)}
                   onStageChange={(nextStage) => setStage(project.id, nextStage)}
                 />
               ))}

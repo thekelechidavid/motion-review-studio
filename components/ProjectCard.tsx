@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { Project, ProjectStage } from "@/lib/types";
 import { PROJECT_STAGES, getDefaultStage, getStageMeta } from "@/lib/project-stages";
-import { Clock, Layers, ArrowUpRight, Video, Archive, RotateCcw } from "lucide-react";
+import { Clock, Layers, ArrowUpRight, Video, Archive, RotateCcw, CheckSquare } from "lucide-react";
 
 interface ProjectCardProps {
   project: Project;
   stage?: ProjectStage;
+  openTaskCount?: number;
   onStageChange?: (stage: ProjectStage) => void;
 }
 
@@ -24,6 +25,7 @@ const PROJECT_THUMBNAILS: Record<string, string> = {
 export default function ProjectCard({
   project,
   stage,
+  openTaskCount = 0,
   onStageChange,
 }: ProjectCardProps) {
   const thumbnailSrc =
@@ -147,6 +149,12 @@ export default function ProjectCard({
               <Clock className="w-3.5 h-3.5 text-zinc-500" />
               {project.totalDuration}
             </span>
+            {openTaskCount > 0 && (
+              <span className="flex items-center gap-1 text-[#D4FF00]/90 font-medium">
+                <CheckSquare className="w-3.5 h-3.5" />
+                {openTaskCount}
+              </span>
+            )}
           </div>
           <span className="text-zinc-500 font-medium">{project.format}</span>
         </div>

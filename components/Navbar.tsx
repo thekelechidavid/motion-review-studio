@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Film, Scissors, MessageSquareCode, LayoutGrid, Clapperboard } from "lucide-react";
+import { Film, Scissors, MessageSquareCode, LayoutGrid, Clapperboard, CheckSquare } from "lucide-react";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -38,6 +38,12 @@ export default function Navbar() {
       label: "Animations",
       icon: Clapperboard,
       active: pathname.startsWith("/animations"),
+    },
+    {
+      href: "/tasks",
+      label: "Tasks",
+      icon: CheckSquare,
+      active: pathname.startsWith("/tasks"),
     },
   ];
 

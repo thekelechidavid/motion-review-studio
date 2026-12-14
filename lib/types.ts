@@ -71,6 +71,20 @@ export type ProjectStage =
   | "completed"
   | "archived";
 
+export type TaskStatus = "todo" | "in_progress" | "done";
+export type TaskPriority = "high" | "medium" | "low";
+
+export interface StudioTask {
+  id: string;
+  title: string;
+  projectId: string;
+  stage: ProjectStage;
+  status: TaskStatus;
+  priority: TaskPriority;
+  sceneId?: number;
+  createdAt: string;
+}
+
 export interface Project {
   id: string;
   client: string;

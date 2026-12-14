@@ -397,6 +397,8 @@ export default function ProjectReviewPage() {
 
             {/* Right: Feedback, Voice Directives & Circled Pinpoints Panel */}
             <FeedbackPanel
+              projectId={project.id}
+              projectStage={currentStage}
               scene={currentScene}
               feedback={currentFeedback}
               onUpdateFeedback={handleUpdateFeedback}

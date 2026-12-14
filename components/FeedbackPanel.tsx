@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Scene, SceneFeedback, FeedbackTagId, ReviewStatus, VisualAnnotation } from "@/lib/types";
+import { Scene, SceneFeedback, FeedbackTagId, ReviewStatus, VisualAnnotation, ProjectStage } from "@/lib/types";
 import { FEEDBACK_TAGS } from "@/lib/projects-data";
+import { useProjectTasks } from "@/lib/project-tasks";
 import VoiceRecorder from "./VoiceRecorder";
 import {
   CheckCircle2,
@@ -15,9 +16,14 @@ import {
   Film,
   Download,
   Info,
+  CheckSquare,
+  Plus,
+  Circle,
 } from "lucide-react";
 
 interface FeedbackPanelProps {
+  projectId: string;
+  projectStage: ProjectStage;
   scene: Scene;
   feedback: SceneFeedback;
   onUpdateFeedback: (updated: SceneFeedback) => void;
@@ -25,11 +31,17 @@ interface FeedbackPanelProps {
 }
 
 export default function FeedbackPanel({
+  projectId,
+  projectStage,
   scene,
   feedback,
   onUpdateFeedback,
 }: FeedbackPanelProps) {
-  const [activeTab, setActiveTab] = useState<"review" | "details">("review");
+  const [activeTab, setActiveTab] = useState<"review" | "tasks" | "details">("review");
+  const { getProjectTasks, addTask, cycleTaskStatus, deleteTask } = useProjectTasks();
+  const [newTaskTitle, setNewTaskTitle] = useState("");
+  const projectTasks = getProjectTasks(projectId);
+  const openTasksCount = projectTasks.filter((t) => t.status !== "done").length;
   const [textNotes, setTextNotes] = useState(feedback.textNotes || "");
   const [status, setStatus] = useState<ReviewStatus>(feedback.status || "pending");
   const [tags, setTags] = useState<FeedbackTagId[]>(feedback.tags || []);
@@ -175,6 +187,23 @@ export default function FeedbackPanel({
         </button>
 
         <button
+          onClick={() => setActiveTab("tasks")}
+          className={`pb-2 font-semibold flex items-center gap-1.5 border-b-2 transition-colors ${
+            activeTab === "tasks"
+              ? "border-[#D4FF00] text-white"
+              : "border-transparent text-zinc-500 hover:text-zinc-300"
+          }`}
+        >
+          <CheckSquare className="w-3.5 h-3.5" />
+          <span>Tasks</span>
+          {openTasksCount > 0 && (
+            <span className="px-1.5 py-0.2 rounded-full bg-white/[0.1] text-[10px] text-white">
+              {openTasksCount}
+            </span>
+          )}
+        </button>
+
+        <button
           onClick={() => setActiveTab("details")}
           className={`pb-2 font-semibold flex items-center gap-1.5 border-b-2 transition-colors ${
             activeTab === "details"
@@ -292,6 +321,91 @@ export default function FeedbackPanel({
               })}
             </div>
           </div>
+        </div>
+      ) : activeTab === "tasks" ? (
+        <div className="flex flex-col gap-3">
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (!newTaskTitle.trim()) return;
+              addTask({
+                title: newTaskTitle,
+                projectId,
+                stage: projectStage === "archived" ? "completed" : projectStage,
+                sceneId: scene.id,
+              });
+              setNewTaskTitle("");
+            }}
+            className="flex items-center gap-2"
+          >
+            <input
+              type="text"
+              value={newTaskTitle}
+              onChange={(e) => setNewTaskTitle(e.target.value)}
+              placeholder={`Add task for Scene ${scene.id}...`}
+              className="flex-1 bg-[#14171E] text-zinc-200 placeholder-zinc-500 text-xs rounded-xl px-3 py-2 border border-white/[0.06] focus:border-[#D4FF00]/60 focus:outline-none"
+            />
+            <button
+              type="submit"
+              disabled={!newTaskTitle.trim()}
+              className="p-2 rounded-xl bg-[#D4FF00] hover:bg-[#c4ec00] disabled:opacity-40 text-black transition-colors"
+              title="Add task"
+            >
+              <Plus className="w-4 h-4" />
+            </button>
+          </form>
+
+          {projectTasks.length === 0 ? (
+            <p className="text-xs text-zinc-500 py-6 text-center">
+              No tasks for this project yet.
+            </p>
+          ) : (
+            <div className="space-y-1.5 max-h-[360px] overflow-y-auto pr-1">
+              {projectTasks.map((task) => (
+                <div
+                  key={task.id}
+                  className="p-2.5 rounded-xl bg-[#14171E] border border-white/[0.06] flex items-start justify-between gap-2"
+                >
+                  <div className="flex items-start gap-2.5 min-w-0">
+                    <button
+                      onClick={() => cycleTaskStatus(task.id)}
+                      className="mt-0.5 shrink-0 text-zinc-400 hover:text-white"
+                      title="Cycle status"
+                    >
+                      {task.status === "done" ? (
+                        <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                      ) : task.status === "in_progress" ? (
+                        <Clock className="w-4 h-4 text-amber-400" />
+                      ) : (
+                        <Circle className="w-4 h-4 text-zinc-500" />
+                      )}
+                    </button>
+                    <div className="min-w-0">
+                      <p
+                        className={`text-xs leading-snug ${
+                          task.status === "done"
+                            ? "text-zinc-500 line-through"
+                            : "text-zinc-200"
+                        }`}
+                      >
+                        {task.title}
+                      </p>
+                      {task.sceneId && (
+                        <span className="text-[10px] text-zinc-500">Scene {task.sceneId}</span>
+                      )}
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => deleteTask(task.id)}
+                    className="text-zinc-600 hover:text-rose-400 p-0.5 shrink-0"
+                    title="Delete task"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       ) : (
         <div className="flex flex-col gap-4">
