@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Film, Scissors, MessageSquareCode } from "lucide-react";
+import { Film, Scissors, MessageSquareCode, LayoutGrid, Clapperboard } from "lucide-react";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -27,6 +27,18 @@ export default function Navbar() {
       icon: MessageSquareCode,
       active: pathname.startsWith("/captions"),
     },
+    {
+      href: "/storyboards",
+      label: "Storyboards",
+      icon: LayoutGrid,
+      active: pathname.startsWith("/storyboards"),
+    },
+    {
+      href: "/animations",
+      label: "Animations",
+      icon: Clapperboard,
+      active: pathname.startsWith("/animations"),
+    },
   ];
 
   return (
@@ -44,7 +56,7 @@ export default function Navbar() {
               priority
             />
           </div>
-          <div className="flex items-center gap-2">
+          <div className="hidden md:flex items-center gap-2">
             <span className="font-bold text-white text-sm tracking-tight">Growithkeda</span>
             <span className="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-white/[0.06] text-zinc-400">
               Studio
@@ -52,15 +64,15 @@ export default function Navbar() {
           </div>
         </Link>
 
-        {/* Clean Segmented Navigation */}
-        <nav className="flex items-center gap-1 p-1 rounded-xl bg-[#111318] border border-white/[0.06]">
+        {/* 5-Stage Assembly Line Navigation */}
+        <nav className="flex items-center gap-1 p-1 rounded-xl bg-[#111318] border border-white/[0.06] overflow-x-auto scrollbar-none">
           {navItems.map((item) => {
             const Icon = item.icon;
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all ${
                   item.active
                     ? "bg-white/[0.1] text-white shadow-sm"
                     : "text-zinc-400 hover:text-zinc-200 hover:bg-white/[0.04]"
@@ -74,7 +86,7 @@ export default function Navbar() {
         </nav>
 
         {/* Minimal Status Indicator */}
-        <div className="hidden sm:flex items-center gap-1.5 text-[11px] text-zinc-500 shrink-0">
+        <div className="hidden lg:flex items-center gap-1.5 text-[11px] text-zinc-500 shrink-0">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
           <span>Synced</span>
         </div>
