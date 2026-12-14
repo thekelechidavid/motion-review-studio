@@ -11,6 +11,7 @@ import {
   LayoutGrid,
   Clapperboard,
   Palette,
+  ImagePlus,
   FileText,
   Sparkles,
   CheckSquare,
@@ -35,6 +36,7 @@ const PROJECT_SUB_ITEMS: NavItem[] = [
   { href: "/captions", label: "Captions", icon: MessageSquareCode },
   { href: "/storyboards", label: "Storyboards", icon: LayoutGrid },
   { href: "/animations", label: "Animations", icon: Clapperboard },
+  { href: "/thumbnails", label: "Thumbnail Studio", icon: ImagePlus },
   { href: "/graphic-design", label: "Graphic Design", icon: Palette },
   { href: "/scripts", label: "Scripts", icon: FileText },
 ];
