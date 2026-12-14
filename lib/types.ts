@@ -62,6 +62,15 @@ export interface Scene {
   thumbnailUrl?: string;
 }
 
+export type ProjectStage =
+  | "cutting"
+  | "captions"
+  | "storyboard"
+  | "animations"
+  | "assembly"
+  | "completed"
+  | "archived";
+
 export interface Project {
   id: string;
   client: string;
@@ -69,6 +78,7 @@ export interface Project {
   subtitle: string;
   type: "storyboard" | "rendered_video";
   status: "active_review" | "needs_revisions" | "ready_to_render" | "completed";
+  stage?: ProjectStage;
   format: "9:16 Vertical" | "16:9 Landscape";
   aspectRatio: "9:16" | "16:9";
   dimensions: string;

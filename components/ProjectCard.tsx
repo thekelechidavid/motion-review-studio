@@ -1,11 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { Project } from "@/lib/types";
-import { Clock, Layers, ArrowUpRight, Video } from "lucide-react";
+import { Project, ProjectStage } from "@/lib/types";
+import { PROJECT_STAGES, getDefaultStage, getStageMeta } from "@/lib/project-stages";
+import { Clock, Layers, ArrowUpRight, Video, Archive, RotateCcw } from "lucide-react";
 
 interface ProjectCardProps {
   project: Project;
+  stage?: ProjectStage;
+  onStageChange?: (stage: ProjectStage) => void;
 }
 
 const PROJECT_THUMBNAILS: Record<string, string> = {
@@ -18,37 +21,16 @@ const PROJECT_THUMBNAILS: Record<string, string> = {
   "dr-kaka-african-food": "/out/africanfood/scene_01.jpg",
 };
 
-const STATUS_MAP: Record<
-  Project["status"],
-  { label: string; dotClass: string; textClass: string }
-> = {
-  active_review: {
-    label: "Active Review",
-    dotClass: "bg-amber-400",
-    textClass: "text-amber-300",
-  },
-  needs_revisions: {
-    label: "Needs Revisions",
-    dotClass: "bg-rose-400",
-    textClass: "text-rose-300",
-  },
-  ready_to_render: {
-    label: "Ready to Render",
-    dotClass: "bg-emerald-400",
-    textClass: "text-emerald-300",
-  },
-  completed: {
-    label: "Completed",
-    dotClass: "bg-sky-400",
-    textClass: "text-sky-300",
-  },
-};
-
-export default function ProjectCard({ project }: ProjectCardProps) {
+export default function ProjectCard({
+  project,
+  stage,
+  onStageChange,
+}: ProjectCardProps) {
   const thumbnailSrc =
     PROJECT_THUMBNAILS[project.id] || project.scenes[0]?.thumbnailUrl || null;
   const svgMarkup = !thumbnailSrc ? project.scenes[0]?.svgMarkup : null;
-  const statusInfo = STATUS_MAP[project.status];
+  const activeStage = stage || getDefaultStage(project);
+  const stageMeta = getStageMeta(activeStage);
 
   return (
     <Link
@@ -88,13 +70,56 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           {project.client}
         </span>
 
-        {/* Top-right Status Dot */}
-        <span
-          className={`absolute top-3 right-3 inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-black/75 backdrop-blur-sm border border-white/10 ${statusInfo.textClass}`}
+        {/* Top-right Interactive Stage Selector & Archive Shortcut */}
+        <div
+          className="absolute top-3 right-3 flex items-center gap-1.5"
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+          }}
         >
-          <span className={`w-1.5 h-1.5 rounded-full ${statusInfo.dotClass}`} />
-          {statusInfo.label}
-        </span>
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/75 backdrop-blur-sm border border-white/10">
+            <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${stageMeta.dotClass}`} />
+            {onStageChange ? (
+              <select
+                value={activeStage}
+                onChange={(e) => onStageChange(e.target.value as ProjectStage)}
+                aria-label={`Stage for ${project.title}`}
+                className={`bg-transparent text-[11px] font-medium focus:outline-none cursor-pointer ${stageMeta.textClass}`}
+              >
+                {PROJECT_STAGES.map((s) => (
+                  <option key={s.id} value={s.id} className="bg-[#111318] text-zinc-200">
+                    {s.label}
+                  </option>
+                ))}
+              </select>
+            ) : (
+              <span className={`text-[11px] font-medium ${stageMeta.textClass}`}>
+                {stageMeta.label}
+              </span>
+            )}
+          </div>
+
+          {onStageChange && activeStage === "completed" && (
+            <button
+              onClick={() => onStageChange("archived")}
+              title="Archive completed project"
+              className="p-1 rounded-full bg-black/75 backdrop-blur-sm border border-white/10 text-zinc-300 hover:text-white hover:border-white/30 transition-colors"
+            >
+              <Archive className="w-3 h-3" />
+            </button>
+          )}
+
+          {onStageChange && activeStage === "archived" && (
+            <button
+              onClick={() => onStageChange("completed")}
+              title="Restore from archive"
+              className="p-1 rounded-full bg-black/75 backdrop-blur-sm border border-white/10 text-zinc-300 hover:text-[#D4FF00] hover:border-white/30 transition-colors"
+            >
+              <RotateCcw className="w-3 h-3" />
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Body */}

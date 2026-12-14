@@ -9,7 +9,8 @@ import FeedbackPanel from "@/components/FeedbackPanel";
 import SyncModal from "@/components/SyncModal";
 import CapCutExportModal from "@/components/CapCutExportModal";
 import { INITIAL_PROJECTS } from "@/lib/projects-data";
-import { Project, Scene, SceneFeedback, ReviewStatus, VisualAnnotation } from "@/lib/types";
+import { Project, Scene, SceneFeedback, ReviewStatus, VisualAnnotation, ProjectStage } from "@/lib/types";
+import { PROJECT_STAGES, getStageMeta, useProjectStages } from "@/lib/project-stages";
 import {
   ArrowLeft,
   CheckCircle2,
@@ -25,6 +26,7 @@ import {
   RotateCcw,
   Undo2,
   Film,
+  Archive,
 } from "lucide-react";
 
 export default function ProjectReviewPage() {
@@ -117,6 +119,9 @@ export default function ProjectReviewPage() {
   const [isSyncModalOpen, setIsSyncModalOpen] = useState<boolean>(false);
   const [isCapCutModalOpen, setIsCapCutModalOpen] = useState<boolean>(false);
   const [isLoaded, setIsLoaded] = useState<boolean>(false);
+  const { getStage, setStage } = useProjectStages();
+  const currentStage = getStage(project);
+  const stageMeta = getStageMeta(currentStage);
 
   // Load saved feedbacks from localStorage on mount
   useEffect(() => {
@@ -216,6 +221,38 @@ export default function ProjectReviewPage() {
 
             {/* Right: Compact Progress & Primary Actions */}
             <div className="flex items-center gap-2 flex-wrap">
+              {/* Stage Selector */}
+              <div className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#14171E] border border-white/[0.06]">
+                <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${stageMeta.dotClass}`} />
+                <select
+                  value={currentStage}
+                  onChange={(e) => setStage(project.id, e.target.value as ProjectStage)}
+                  aria-label="Project workflow stage"
+                  className={`bg-transparent text-xs font-medium focus:outline-none cursor-pointer ${stageMeta.textClass}`}
+                >
+                  {PROJECT_STAGES.map((s) => (
+                    <option key={s.id} value={s.id} className="bg-[#111318] text-zinc-200">
+                      {s.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Quick Archive / Restore */}
+              <button
+                onClick={() =>
+                  setStage(project.id, currentStage === "archived" ? "completed" : "archived")
+                }
+                className="p-2 rounded-lg bg-[#14171E] hover:bg-white/[0.08] border border-white/[0.06] text-zinc-400 hover:text-white transition-colors"
+                title={currentStage === "archived" ? "Restore from archive" : "Archive project"}
+              >
+                {currentStage === "archived" ? (
+                  <RotateCcw className="w-4 h-4" />
+                ) : (
+                  <Archive className="w-4 h-4" />
+                )}
+              </button>
+
               {/* Compact Progress Pill */}
               <div className="flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-[#14171E] border border-white/[0.06] text-xs">
                 <span className="flex items-center gap-1 text-emerald-400 font-semibold" title="Approved">
