@@ -199,50 +199,50 @@ export default function SceneViewer({
   };
 
   return (
-    <div className="flex-1 flex flex-col items-center justify-between bg-[#0F1115] border border-white/[0.08] rounded-2xl p-4 lg:p-6 overflow-hidden relative shadow-2xl">
+    <div className="flex-1 flex flex-col items-center justify-between bg-[#0F1115] border border-white/[0.07] rounded-2xl p-4 lg:p-5 overflow-hidden relative">
       
       {/* Top Viewport Toolbar */}
-      <div className="w-full flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-white/[0.08]">
+      <div className="w-full flex flex-wrap items-center justify-between gap-2.5 mb-4 pb-3 border-b border-white/[0.06]">
         
         {/* Scene Indicator & Timecode */}
-        <div className="flex items-center gap-2.5">
-          <span className="px-2.5 py-1 rounded-md bg-[#155E47] text-white font-bold text-xs tracking-wider">
-            SCENE {scene.id.toString().padStart(2, "0")}
+        <div className="flex items-center gap-2.5 min-w-0">
+          <span className="px-2 py-0.5 rounded-md bg-white/[0.07] text-white font-semibold text-xs">
+            {scene.id.toString().padStart(2, "0")}
           </span>
-          <span className="text-xs font-mono text-zinc-400">
-            {scene.startTime} – {scene.endTime} ({scene.duration}s)
+          <span className="text-xs font-medium text-zinc-200 truncate">
+            {scene.title}
           </span>
-          <span className="hidden sm:inline-block text-xs font-semibold text-zinc-300">
-            • {scene.title}
+          <span className="hidden sm:inline text-[11px] font-mono text-zinc-500 shrink-0">
+            {scene.startTime}–{scene.endTime}
           </span>
         </div>
 
-        {/* Action Controls: Annotate Mode + Zoom */}
-        <div className="flex items-center gap-2">
+        {/* Action Controls: Mode + Annotate + Zoom */}
+        <div className="flex items-center gap-1.5">
           
-          {/* Mode Switcher: Video vs Mockup */}
+          {/* Mode Switcher: Video vs Storyboard */}
           {scene.videoUrl && (
-            <div className="flex items-center gap-1 bg-[#14171E] border border-white/10 rounded-xl p-0.5 text-xs">
+            <div className="flex items-center gap-0.5 bg-[#14171E] border border-white/[0.06] rounded-lg p-0.5 text-[11px]">
               <button
                 onClick={() => setViewMode("video")}
-                className={`flex items-center gap-1.5 px-3 py-1 rounded-lg font-semibold transition-all ${
+                className={`flex items-center gap-1 px-2.5 py-1 rounded-md font-medium transition-colors ${
                   viewMode === "video"
-                    ? "bg-[#155E47] text-white shadow-[0_0_12px_rgba(21,94,71,0.5)]"
-                    : "text-zinc-400 hover:text-white"
+                    ? "bg-white/[0.1] text-white"
+                    : "text-zinc-400 hover:text-zinc-200"
                 }`}
-                title="Watch rendered Remotion MP4 video"
+                title="Watch rendered MP4"
               >
-                <Film className="w-3.5 h-3.5" />
-                <span>Rendered MP4</span>
+                <Film className="w-3 h-3" />
+                <span>MP4</span>
               </button>
               <button
                 onClick={() => setViewMode("mockup")}
-                className={`flex items-center gap-1.5 px-3 py-1 rounded-lg font-semibold transition-all ${
+                className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
                   viewMode === "mockup"
-                    ? "bg-[#155E47] text-white shadow-[0_0_12px_rgba(21,94,71,0.5)]"
-                    : "text-zinc-400 hover:text-white"
+                    ? "bg-white/[0.1] text-white"
+                    : "text-zinc-400 hover:text-zinc-200"
                 }`}
-                title="View vector storyboard layout"
+                title="View vector storyboard"
               >
                 <span>Storyboard</span>
               </button>
@@ -252,46 +252,43 @@ export default function SceneViewer({
           {/* Circle / Annotate Toggle Button */}
           <button
             onClick={() => setIsAnnotating(!isAnnotating)}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all ${
+            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors ${
               isAnnotating
-                ? "bg-[#EF4444] text-white shadow-[0_0_15px_rgba(239,68,68,0.4)] animate-pulse"
-                : "bg-[#14171E] border border-white/10 text-zinc-300 hover:text-white hover:border-[#D4FF00]"
+                ? "bg-[#EF4444] text-white"
+                : "bg-[#14171E] border border-white/[0.06] text-zinc-300 hover:text-white hover:border-white/20"
             }`}
           >
-            <Circle className="w-3.5 h-3.5 fill-current" />
-            <span>{isAnnotating ? "Drawing Mode ON" : "Circle Area"}</span>
+            <Circle className="w-3 h-3 fill-current" />
+            <span>{isAnnotating ? "Annotating" : "Annotate"}</span>
             {annotations.length > 0 && (
-              <span className="ml-1 px-1.5 py-0.2 rounded-full bg-black/40 text-[10px]">
+              <span className="px-1.5 rounded-full bg-black/40 text-[10px]">
                 {annotations.length}
               </span>
             )}
           </button>
 
-          {/* Zoom Controls */}
-          <div className="flex items-center gap-1 bg-[#14171E] border border-white/5 rounded-lg p-1 text-xs">
+          {/* Compact Zoom Controls */}
+          <div className="hidden sm:flex items-center gap-0.5 bg-[#14171E] border border-white/[0.06] rounded-lg p-0.5 text-[11px]">
             <button
               onClick={() => handleZoom(-15)}
-              className="p-1 rounded text-zinc-400 hover:text-white hover:bg-white/5"
+              className="p-1 rounded text-zinc-400 hover:text-white"
               title="Zoom Out"
             >
-              <ZoomOut className="w-3.5 h-3.5" />
-            </button>
-            <span className="px-1.5 font-mono text-zinc-300 min-w-[38px] text-center">
-              {zoomLevel}%
-            </span>
-            <button
-              onClick={() => handleZoom(15)}
-              className="p-1 rounded text-zinc-400 hover:text-white hover:bg-white/5"
-              title="Zoom In"
-            >
-              <ZoomIn className="w-3.5 h-3.5" />
+              <ZoomOut className="w-3 h-3" />
             </button>
             <button
               onClick={() => setZoomLevel(100)}
-              className="p-1 rounded text-zinc-400 hover:text-white hover:bg-white/5 ml-0.5"
+              className="px-1.5 font-mono text-zinc-300 hover:text-white min-w-[36px] text-center"
               title="Reset Zoom"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
+              {zoomLevel}%
+            </button>
+            <button
+              onClick={() => handleZoom(15)}
+              className="p-1 rounded text-zinc-400 hover:text-white"
+              title="Zoom In"
+            >
+              <ZoomIn className="w-3 h-3" />
             </button>
           </div>
         </div>
@@ -442,9 +439,9 @@ export default function SceneViewer({
                 />
               </div>
             ) : project.aspectRatio === "16:9" ? (
-              renderLandscapeVisual(scene)
+              renderLandscapeVisual(scene, project)
             ) : (
-              renderVerticalVisual(scene)
+              renderVerticalVisual(scene, project)
             )}
 
             {/* Interactive Annotation Drawing Layer (SVG Overlay) */}
@@ -623,29 +620,44 @@ export default function SceneViewer({
   );
 }
 
-// 16:9 Landscape Visual Renderer for Dr Kaka's African Food Storyboard
-function renderLandscapeVisual(scene: Scene) {
+// 16:9 Landscape Visual Renderer for Storyboards
+function renderLandscapeVisual(scene: Scene, project?: Project) {
+  const isBuySell = project?.client === "BUYSELL";
   return (
-    <div className="w-full h-full p-6 sm:p-8 lg:p-10 flex flex-col justify-between relative overflow-hidden bg-[#F6F4EB] text-[#155E47]">
-      {/* Subtle Radial Paper Vignette */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.85)_0%,rgba(246,244,235,0.4)_60%,rgba(229,223,201,0.7)_100%)] pointer-events-none" />
+    <div className={`w-full h-full p-6 sm:p-8 lg:p-10 flex flex-col justify-between relative overflow-hidden select-none ${
+      isBuySell ? "bg-[#061A10] text-[#E6E3E6]" : "bg-[#F6F4EB] text-[#155E47]"
+    }`}>
+      {/* Subtle Radial Vignette */}
+      <div className={`absolute inset-0 pointer-events-none ${
+        isBuySell
+          ? "bg-[radial-gradient(circle_at_50%_50%,rgba(15,82,49,0.4)_0%,rgba(6,26,16,0.92)_70%,#030D08_100%)]"
+          : "bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,0.85)_0%,rgba(246,244,235,0.4)_60%,rgba(229,223,201,0.7)_100%)]"
+      }`} />
 
       {/* Top Header Divider Line (Clean, Pristine, Zero Text) */}
-      <div className="relative z-10 w-full border-b border-[rgba(21,94,71,0.15)] pb-1" />
+      <div className={`relative z-10 w-full border-b pb-1 ${
+        isBuySell ? "border-[#0B6B3A]/30" : "border-[rgba(21,94,71,0.15)]"
+      }`} />
 
-      {/* Center 16:9 Split: Left 45% Typography Stack | Right 55% Visual Hero (Clean, Unboxed, Zero Clutter) */}
+      {/* Center 16:9 Split: Left 45% Typography Stack | Right 55% Visual Hero */}
       <div className="relative z-10 flex-1 grid grid-cols-12 gap-6 lg:gap-8 items-center py-4">
-        {/* Left Column: Unboxed Typography */}
+        {/* Left Column: Typography */}
         <div className="col-span-5 flex flex-col justify-center">
           {scene.connectiveText && (
-            <div className="font-serif italic text-base sm:text-lg lg:text-xl text-[#FF7B25] mb-2 leading-tight">
+            <div className={`text-base sm:text-lg lg:text-xl mb-2 leading-tight ${
+              isBuySell ? "font-sans font-bold uppercase tracking-wider text-[#F4B400]" : "font-serif italic text-[#FF7B25]"
+            }`}>
               {scene.connectiveText}
             </div>
           )}
-          <h2 className="font-extrabold text-2xl sm:text-3xl lg:text-4xl text-[#155E47] leading-[1.12] tracking-tight mb-3">
+          <h2 className={`font-extrabold text-2xl sm:text-3xl lg:text-4xl leading-[1.12] tracking-tight mb-3 ${
+            isBuySell ? "text-white" : "text-[#155E47]"
+          }`}>
             {scene.headlineText}
           </h2>
-          <p className="font-medium text-xs sm:text-sm lg:text-base text-[rgba(21,94,71,0.8)] leading-relaxed">
+          <p className={`font-medium text-xs sm:text-sm lg:text-base leading-relaxed ${
+            isBuySell ? "text-[#C8EFD4]/90" : "text-[rgba(21,94,71,0.8)]"
+          }`}>
             {scene.highlightText}
           </p>
         </div>
@@ -667,7 +679,8 @@ function renderLandscapeVisual(scene: Scene) {
 }
 
 // Vertical 9:16 Visual Renderer: Renders 3D storyboard image when present, bespoke SVG markup, or legacy vectors
-function renderVerticalVisual(scene: Scene) {
+function renderVerticalVisual(scene: Scene, project?: Project) {
+  const isBuySell = project?.client === "BUYSELL";
   if (scene.thumbnailUrl && !scene.svgMarkup) {
     return (
       <div className="w-full h-full relative overflow-hidden bg-[#0369A1] select-none flex flex-col justify-between">
@@ -717,22 +730,38 @@ function renderVerticalVisual(scene: Scene) {
 
   if (scene.svgMarkup) {
     return (
-      <div className="w-full h-full p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden bg-[#F6F4EB] text-[#155E47] select-none">
+      <div className={`w-full h-full p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden select-none ${
+        isBuySell ? "bg-[#061A10] text-[#E6E3E6]" : "bg-[#F6F4EB] text-[#155E47]"
+      }`}>
         {/* Subtle Radial Paper Vignette */}
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(255,255,255,0.85)_0%,rgba(246,244,235,0.4)_60%,rgba(229,223,201,0.7)_100%)] pointer-events-none" />
+        <div className={`absolute inset-0 pointer-events-none ${
+          isBuySell
+            ? "bg-[radial-gradient(circle_at_50%_45%,rgba(15,82,49,0.4)_0%,rgba(6,26,16,0.95)_70%,#030D08_100%)]"
+            : "bg-[radial-gradient(circle_at_50%_45%,rgba(255,255,255,0.85)_0%,rgba(246,244,235,0.4)_60%,rgba(229,223,201,0.7)_100%)]"
+        }`} />
 
         {/* Top Meta Scene Bar */}
-        <div className="relative z-10 flex items-center justify-between border-b border-[rgba(21,94,71,0.12)] pb-2">
+        <div className={`relative z-10 flex items-center justify-between border-b pb-2 ${
+          isBuySell ? "border-[#0B6B3A]/30" : "border-[rgba(21,94,71,0.12)]"
+        }`}>
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-[#155E47] text-white font-bold text-[10px] sm:text-xs tracking-wider">
+            <span className={`px-2.5 py-0.5 rounded-full font-bold text-[10px] sm:text-xs tracking-wider ${
+              isBuySell ? "bg-[#0B6B3A] text-white" : "bg-[#155E47] text-white"
+            }`}>
               SCENE {scene.id.toString().padStart(2, "0")}
             </span>
-            <span className="text-[10px] sm:text-xs font-mono font-semibold text-[rgba(21,94,71,0.65)]">
+            <span className={`text-[10px] sm:text-xs font-mono font-semibold ${
+              isBuySell ? "text-[#C8EFD4]/70" : "text-[rgba(21,94,71,0.65)]"
+            }`}>
               {scene.startTime} – {scene.endTime}
             </span>
           </div>
           {scene.badgeDetail && (
-            <div className="px-2 py-0.5 rounded-full bg-[rgba(255,123,37,0.12)] border border-[rgba(255,123,37,0.25)] text-[9px] sm:text-[10px] font-bold text-[#FF7B25] tracking-wide uppercase">
+            <div className={`px-2 py-0.5 rounded-full border text-[9px] sm:text-[10px] font-bold tracking-wide uppercase ${
+              isBuySell
+                ? "bg-[#F4B400]/15 border-[#F4B400]/40 text-[#F4B400]"
+                : "bg-[rgba(255,123,37,0.12)] border-[rgba(255,123,37,0.25)] text-[#FF7B25]"
+            }`}>
               {scene.badgeDetail}
             </div>
           )}
@@ -740,14 +769,20 @@ function renderVerticalVisual(scene: Scene) {
 
         {/* Header Typography Stack */}
         <div className="relative z-10 text-center pt-2 pb-1">
-          <div className="text-[10px] sm:text-xs font-semibold text-[#FF7B25] uppercase tracking-widest mb-0.5">
+          <div className={`text-[10px] sm:text-xs font-semibold uppercase tracking-widest mb-0.5 ${
+            isBuySell ? "text-[#F4B400]" : "text-[#FF7B25]"
+          }`}>
             {scene.connectiveText}
           </div>
-          <h2 className="text-lg sm:text-xl font-extrabold text-[#155E47] tracking-tight leading-snug line-clamp-2">
+          <h2 className={`text-lg sm:text-xl font-extrabold tracking-tight leading-snug line-clamp-2 ${
+            isBuySell ? "text-white" : "text-[#155E47]"
+          }`}>
             {scene.headlineText}
           </h2>
           {scene.highlightText && (
-            <p className="text-[11px] sm:text-xs text-[rgba(21,94,71,0.75)] font-medium mt-0.5 line-clamp-1">
+            <p className={`text-[11px] sm:text-xs font-medium mt-0.5 line-clamp-1 ${
+              isBuySell ? "text-[#C8EFD4]/80" : "text-[rgba(21,94,71,0.75)]"
+            }`}>
               {scene.highlightText}
             </p>
           )}

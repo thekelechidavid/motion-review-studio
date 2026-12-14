@@ -188,88 +188,89 @@ export default function ProjectReviewPage() {
       <div>
         <Navbar />
 
-        {/* Project Header & Progress Bar */}
-        <div className="bg-[#0F1115] border-b border-white/[0.08] px-4 sm:px-6 lg:px-8 py-4">
-          <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+        {/* Project Header */}
+        <div className="bg-[#0F1115]/90 border-b border-white/[0.07] px-4 sm:px-6 lg:px-8 py-3">
+          <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-3">
             
             {/* Left: Back & Project Title */}
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 min-w-0">
               <Link
                 href="/"
-                className="p-2 rounded-xl bg-[#14171E] border border-white/5 hover:border-white/20 text-zinc-400 hover:text-white transition-all"
-                title="Back to Dashboard"
+                className="p-2 rounded-lg bg-[#14171E] border border-white/[0.06] hover:border-white/20 text-zinc-400 hover:text-white transition-colors shrink-0"
+                title="Back to Projects"
               >
                 <ArrowLeft className="w-4 h-4" />
               </Link>
               
-              <div>
-                <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold px-2 py-0.5 rounded bg-[#155E47] text-white">
-                    {project.client}
-                  </span>
-                  <span className="text-xs text-zinc-400">• {project.format}</span>
+              <div className="min-w-0">
+                <div className="flex items-center gap-2 text-[11px] text-zinc-400">
+                  <span className="font-semibold text-emerald-400">{project.client}</span>
+                  <span>•</span>
+                  <span>{project.format}</span>
                 </div>
-                <h1 className="text-lg sm:text-xl font-bold text-white tracking-tight mt-0.5">
+                <h1 className="text-base sm:text-lg font-bold text-white tracking-tight truncate">
                   {project.title}
                 </h1>
               </div>
             </div>
 
-            {/* Right: Progress Tracker & Agent Sync CTA */}
-            <div className="flex items-center gap-3">
-              {/* Progress & Pin Counters */}
-              <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#14171E] border border-white/5 text-xs">
-                <span className="flex items-center gap-1 text-emerald-400 font-semibold" title="Approved scenes">
+            {/* Right: Compact Progress & Primary Actions */}
+            <div className="flex items-center gap-2 flex-wrap">
+              {/* Compact Progress Pill */}
+              <div className="flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-[#14171E] border border-white/[0.06] text-xs">
+                <span className="flex items-center gap-1 text-emerald-400 font-semibold" title="Approved">
                   <CheckCircle2 className="w-3.5 h-3.5" />
-                  {approvedCount}
+                  {approvedCount}/{activeScenes.length}
                 </span>
-                <span className="text-zinc-600">/</span>
-                <span className="flex items-center gap-1 text-amber-400 font-semibold" title="Scenes needing edits">
-                  <AlertTriangle className="w-3.5 h-3.5" />
-                  {needsEditsCount}
-                </span>
-                <span className="text-zinc-600">/</span>
-                <span className="flex items-center gap-1 text-zinc-400 font-medium" title="Pending review">
-                  <Clock className="w-3.5 h-3.5" />
-                  {pendingCount}
-                </span>
+                {needsEditsCount > 0 && (
+                  <span className="flex items-center gap-1 text-amber-400 font-semibold" title="Needs edits">
+                    <AlertTriangle className="w-3.5 h-3.5" />
+                    {needsEditsCount}
+                  </span>
+                )}
                 {totalPinsCount > 0 && (
-                  <>
-                    <span className="text-zinc-600">•</span>
-                    <span className="flex items-center gap-1 text-[#EF4444] font-bold" title="Total targeted areas circled">
-                      <Target className="w-3.5 h-3.5" />
-                      {totalPinsCount}
-                    </span>
-                  </>
+                  <span className="flex items-center gap-1 text-red-400 font-semibold" title="Circled areas">
+                    <Target className="w-3.5 h-3.5" />
+                    {totalPinsCount}
+                  </span>
                 )}
               </div>
 
-                            {/* CapCut Desktop Compiler Trigger */}
+              {/* Discard Scene (Compact) */}
+              <button
+                onClick={handleDeleteCurrentScene}
+                className="p-2 rounded-lg bg-[#14171E] hover:bg-red-500/15 border border-white/[0.06] hover:border-red-500/30 text-zinc-400 hover:text-red-400 transition-colors"
+                title="Discard current scene to save AI credits"
+              >
+                <Trash2 className="w-4 h-4" />
+              </button>
+
+              {/* CapCut Desktop Compiler Trigger */}
               <button
                 onClick={() => setIsCapCutModalOpen(true)}
-                className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#14171E] hover:bg-[#1E232E] border border-white/10 hover:border-emerald-500/50 text-white font-semibold text-xs transition-all active:scale-95"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#14171E] hover:bg-[#1E232E] border border-white/[0.08] text-zinc-200 font-medium text-xs transition-colors"
                 title="Compile native CapCut Desktop project"
               >
-                <Film className="w-4 h-4 text-emerald-400" />
-                <span className="hidden sm:inline">Open in CapCut</span>
+                <Film className="w-3.5 h-3.5 text-emerald-400" />
+                <span className="hidden sm:inline">CapCut</span>
               </button>
 
               {/* 1-Click Sync Button */}
               <button
                 onClick={() => setIsSyncModalOpen(true)}
-                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#D4FF00] hover:bg-[#c4ec00] text-black font-bold text-xs transition-all shadow-[0_0_15px_rgba(212,255,0,0.3)] active:scale-95"
+                className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#D4FF00] hover:bg-[#c4ec00] text-black font-bold text-xs transition-colors"
               >
-                <Sparkles className="w-4 h-4 text-black" />
-                <span>Sync to Antigravity</span>
+                <Sparkles className="w-3.5 h-3.5 text-black" />
+                <span>Sync Revisions</span>
               </button>
             </div>
           </div>
         </div>
 
         {/* Scene Filmstrip Selector Strip */}
-        <div className="bg-[#090A0C] border-b border-white/[0.08] px-4 sm:px-6 lg:px-8 py-3">
-          <div className="max-w-7xl mx-auto flex items-center justify-between gap-4 pb-2">
-            <div className="flex items-center gap-2 overflow-x-auto scrollbar-thin flex-1">
+        <div className="bg-[#090A0C] border-b border-white/[0.06] px-4 sm:px-6 lg:px-8 py-2.5">
+          <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
+            <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-thin flex-1 py-0.5">
             {activeScenes.map((scene, idx) => {
               const fb = feedbacks[scene.id];
               const isSelected = idx === currentSceneIndex;
@@ -280,30 +281,30 @@ export default function ProjectReviewPage() {
                 <button
                   key={scene.id}
                   onClick={() => setCurrentSceneIndex(idx)}
-                  className={`flex-shrink-0 flex items-center gap-2 px-3 py-2 rounded-xl border text-xs transition-all duration-200 relative ${
+                  className={`flex-shrink-0 flex items-center gap-2 px-2.5 py-1.5 rounded-lg border text-xs transition-all relative ${
                     isSelected
-                      ? "bg-[#1A1E27] border-[#D4FF00] text-white shadow-[0_0_12px_rgba(212,255,0,0.2)]"
-                      : "bg-[#0F1115] border-white/5 hover:border-white/20 text-zinc-400 hover:text-zinc-200"
+                      ? "bg-[#1A1E27] border-[#D4FF00]/70 text-white"
+                      : "bg-[#0F1115] border-white/[0.05] hover:border-white/15 text-zinc-400 hover:text-zinc-200"
                   }`}
                 >
-                  <span className="font-bold">Scene {scene.id}</span>
+                  <span className="font-semibold">
+                    {scene.id.toString().padStart(2, "0")}
+                  </span>
                   
-                  {/* Circled Pin Indicator */}
                   {pinCount > 0 && (
-                    <span className="w-4 h-4 rounded-full bg-[#EF4444] text-[9px] font-black text-white flex items-center justify-center">
+                    <span className="w-4 h-4 rounded-full bg-[#EF4444] text-[9px] font-bold text-white flex items-center justify-center">
                       {pinCount}
                     </span>
                   )}
 
-                  {/* Status Indicator Dot */}
                   {status === "approved" && (
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 ring-4 ring-emerald-400/20" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                   )}
                   {status === "needs_edits" && pinCount === 0 && (
-                    <span className="w-2 h-2 rounded-full bg-amber-400 ring-4 ring-amber-400/20" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
                   )}
                   {status === "pending" && pinCount === 0 && (
-                    <span className="w-2 h-2 rounded-full bg-zinc-600" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-zinc-600" />
                   )}
                 </button>
               );
@@ -312,21 +313,20 @@ export default function ProjectReviewPage() {
 
             {/* Excluded Scenes Credit Saver Badge */}
             {deletedScenes.length > 0 && (
-              <div className="shrink-0 flex items-center gap-2 px-3 py-1.5 rounded-xl bg-red-500/10 border border-red-500/25 text-red-400 text-xs font-semibold">
-                <Trash2 className="w-3.5 h-3.5 text-red-400" />
-                <span>{deletedScenes.length} Scene{deletedScenes.length > 1 ? "s" : ""} Excluded (Credits Saved)</span>
+              <div className="shrink-0 flex items-center gap-2 px-2.5 py-1 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-[11px] font-medium">
+                <span>{deletedScenes.length} excluded</span>
                 <button
                   onClick={handleRestoreLastDeleted}
-                  className="underline hover:text-white font-bold ml-1 text-[11px]"
+                  className="underline hover:text-white font-semibold"
                 >
                   Undo
                 </button>
                 <span className="text-zinc-600">•</span>
                 <button
                   onClick={handleRestoreAllScenes}
-                  className="hover:text-white text-[11px]"
+                  className="hover:text-white"
                 >
-                  Restore All
+                  Restore
                 </button>
               </div>
             )}
@@ -368,60 +368,7 @@ export default function ProjectReviewPage() {
         </div>
       </div>
 
-      {/* Sticky Bottom Review Summary Bar */}
-      <div className="sticky bottom-0 z-40 bg-[#0F1115]/95 backdrop-blur-md border-t border-white/[0.08] px-4 sm:px-6 lg:px-8 py-3">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-          <div className="flex items-center gap-4 text-zinc-400">
-            <span className="text-white font-semibold">
-              Scene {currentSceneIndex + 1} of {activeScenes.length}
-            </span>
-            <span>•</span>
-            <span>Tip: Click <strong>Circle Area</strong> to draw circles around specific elements</span>
-            <span>•</span>
-            <span className="text-[#D4FF00]">Auto-saves locally</span>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => setCurrentSceneIndex((prev) => Math.max(0, prev - 1))}
-              disabled={currentSceneIndex === 0}
-              className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#14171E] border border-white/5 text-zinc-300 disabled:opacity-40 hover:bg-white/5"
-            >
-              <ChevronLeft className="w-4 h-4" />
-              <span>Previous</span>
-            </button>
-
-            {/* Delete / Discard Scene Button to Save AI Credits */}
-            <button
-              onClick={handleDeleteCurrentScene}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 hover:text-red-300 border border-red-500/25 text-xs font-semibold transition-all active:scale-95"
-              title="Discard this scene from render queue to save AI generation credits"
-            >
-              <Trash2 className="w-3.5 h-3.5 text-red-400" />
-              <span>Discard Scene</span>
-            </button>
-
-            <button
-              onClick={() => setCurrentSceneIndex((prev) => Math.min(activeScenes.length - 1, prev + 1))}
-              disabled={currentSceneIndex === activeScenes.length - 1}
-              className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#14171E] border border-white/5 text-zinc-300 disabled:opacity-40 hover:bg-white/5"
-            >
-              <span>Next</span>
-              <ChevronRight className="w-4 h-4" />
-            </button>
-
-            <button
-              onClick={() => setIsSyncModalOpen(true)}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#155E47] hover:bg-[#114937] text-white font-semibold transition-all shadow-sm"
-            >
-              <Sparkles className="w-3.5 h-3.5 text-[#D4FF00]" />
-              <span>Export Matrix</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-            {/* CapCut Desktop Compiler Modal */}
+      {/* CapCut Desktop Compiler Modal */}
       <CapCutExportModal
         isOpen={isCapCutModalOpen}
         onClose={() => setIsCapCutModalOpen(false)}

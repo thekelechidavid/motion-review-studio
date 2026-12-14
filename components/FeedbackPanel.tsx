@@ -10,13 +10,11 @@ import {
   Clock,
   Tag,
   MessageSquare,
-  Sparkles,
-  MapPin,
   Trash2,
   Target,
-  Edit2,
   Film,
   Download,
+  Info,
 } from "lucide-react";
 
 interface FeedbackPanelProps {
@@ -30,15 +28,14 @@ export default function FeedbackPanel({
   scene,
   feedback,
   onUpdateFeedback,
-  onActivateAnnotate,
 }: FeedbackPanelProps) {
+  const [activeTab, setActiveTab] = useState<"review" | "details">("review");
   const [textNotes, setTextNotes] = useState(feedback.textNotes || "");
   const [status, setStatus] = useState<ReviewStatus>(feedback.status || "pending");
   const [tags, setTags] = useState<FeedbackTagId[]>(feedback.tags || []);
   const [annotations, setAnnotations] = useState<VisualAnnotation[]>(feedback.annotations || []);
   const [lastSaved, setLastSaved] = useState<string>("Synced");
 
-  // Sync state when scene changes
   useEffect(() => {
     setTextNotes(feedback.textNotes || "");
     setStatus(feedback.status || "pending");
@@ -46,7 +43,6 @@ export default function FeedbackPanel({
     setAnnotations(feedback.annotations || []);
   }, [scene.id, feedback]);
 
-  // Update helper
   const saveChange = (
     newNotes: string,
     newStatus: ReviewStatus,
@@ -65,7 +61,7 @@ export default function FeedbackPanel({
       updatedAt: new Date().toLocaleTimeString(),
     };
     onUpdateFeedback(updated);
-    setLastSaved("Saved just now");
+    setLastSaved("Saved");
   };
 
   const handleStatusChange = (newStatus: ReviewStatus) => {
@@ -96,7 +92,6 @@ export default function FeedbackPanel({
     saveChange(combined, "needs_edits", tags, annotations, transcript);
   };
 
-  // Annotation note updates
   const handleAnnotationNoteChange = (annId: string, label: string) => {
     const updatedAnns = annotations.map((ann) =>
       ann.id === annId ? { ...ann, label } : ann
@@ -112,151 +107,142 @@ export default function FeedbackPanel({
   };
 
   return (
-    <div className="w-full lg:w-[440px] bg-[#0F1115] border border-white/[0.08] rounded-2xl p-5 flex flex-col justify-between shadow-xl">
-      
-      {/* Top Header & Approval State */}
-      <div>
-        <div className="flex items-center justify-between pb-3 border-b border-white/[0.08] mb-4">
-          <div>
-            <h3 className="text-sm font-bold text-white flex items-center gap-2">
-              <MessageSquare className="w-4 h-4 text-[#D4FF00]" />
-              <span>Scene {scene.id} Directives</span>
-            </h3>
-            <p className="text-[11px] text-zinc-400 mt-0.5">{scene.title}</p>
-          </div>
-
-          <div className="flex items-center gap-1.5 text-[10px] text-zinc-400">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-            <span>{lastSaved}</span>
-          </div>
+    <div className="w-full lg:w-[400px] bg-[#0F1115] border border-white/[0.07] rounded-2xl p-5 flex flex-col gap-4 shrink-0">
+      {/* Header */}
+      <div className="flex items-center justify-between">
+        <div className="min-w-0">
+          <h3 className="text-sm font-bold text-white truncate">{scene.title}</h3>
+          <p className="text-[11px] text-zinc-500">Scene {scene.id} • {lastSaved}</p>
         </div>
+      </div>
 
-        {/* Scene Approval Switcher */}
-        <div className="mb-4">
-          <label className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider block mb-2">
-            Review Approval State
-          </label>
-          <div className="grid grid-cols-3 gap-2">
-            
-            <button
-              onClick={() => handleStatusChange("approved")}
-              className={`flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl text-xs font-bold border transition-all ${
-                status === "approved"
-                  ? "bg-emerald-500/20 text-emerald-400 border-emerald-500 shadow-[0_0_12px_rgba(16,185,129,0.3)]"
-                  : "bg-[#14171E] text-zinc-400 border-white/5 hover:text-white hover:bg-white/5"
-              }`}
-            >
-              <CheckCircle2 className="w-3.5 h-3.5" />
-              <span>Approved</span>
-            </button>
+      {/* Segmented Approval Switcher */}
+      <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[#14171E] border border-white/[0.06]">
+        <button
+          onClick={() => handleStatusChange("approved")}
+          className={`flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-xs font-semibold transition-all ${
+            status === "approved"
+              ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/40"
+              : "text-zinc-400 hover:text-zinc-200 border border-transparent"
+          }`}
+        >
+          <CheckCircle2 className="w-3.5 h-3.5" />
+          <span>Approved</span>
+        </button>
 
-            <button
-              onClick={() => handleStatusChange("needs_edits")}
-              className={`flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl text-xs font-bold border transition-all ${
-                status === "needs_edits"
-                  ? "bg-amber-500/20 text-amber-400 border-amber-500 shadow-[0_0_12px_rgba(245,158,11,0.3)]"
-                  : "bg-[#14171E] text-zinc-400 border-white/5 hover:text-white hover:bg-white/5"
-              }`}
-            >
-              <AlertTriangle className="w-3.5 h-3.5" />
-              <span>Needs Edits</span>
-            </button>
+        <button
+          onClick={() => handleStatusChange("needs_edits")}
+          className={`flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-xs font-semibold transition-all ${
+            status === "needs_edits"
+              ? "bg-amber-500/20 text-amber-400 border border-amber-500/40"
+              : "text-zinc-400 hover:text-zinc-200 border border-transparent"
+          }`}
+        >
+          <AlertTriangle className="w-3.5 h-3.5" />
+          <span>Edits</span>
+        </button>
 
-            <button
-              onClick={() => handleStatusChange("pending")}
-              className={`flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl text-xs font-bold border transition-all ${
-                status === "pending"
-                  ? "bg-zinc-800 text-zinc-200 border-zinc-500"
-                  : "bg-[#14171E] text-zinc-500 border-white/5 hover:text-zinc-300 hover:bg-white/5"
-              }`}
-            >
-              <Clock className="w-3.5 h-3.5" />
-              <span>Pending</span>
-            </button>
-          </div>
-        </div>
+        <button
+          onClick={() => handleStatusChange("pending")}
+          className={`flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-xs font-semibold transition-all ${
+            status === "pending"
+              ? "bg-white/[0.08] text-zinc-200 border border-white/10"
+              : "text-zinc-500 hover:text-zinc-300 border border-transparent"
+          }`}
+        >
+          <Clock className="w-3.5 h-3.5" />
+          <span>Pending</span>
+        </button>
+      </div>
 
-        {/* Rendered MP4 Video Action */}
-        {scene.videoUrl && (
-          <div className="mb-4 flex gap-2">
-            <a
-              href={scene.videoUrl}
-              download={`Safe_Scene${scene.id}_Portrait.mp4`}
-              className="flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[#155E47] hover:bg-[#0E4232] text-white text-xs font-bold border border-white/10 transition-all shadow-md active:scale-98"
-            >
-              <Download className="w-3.5 h-3.5 text-[#FF7B25]" />
-              <span>Download Scene {scene.id} MP4</span>
-            </a>
-            <a
-              href="/videos/isglp1safe/Safe_Master_Full_Portrait.mp4"
-              download="Safe_Master_Full_Portrait.mp4"
-              className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#1A1E27] hover:bg-[#252B37] text-zinc-300 hover:text-white text-xs font-bold border border-white/10 transition-all"
-              title="Download Full Master Continuous Video (85s)"
-            >
-              <Film className="w-3.5 h-3.5 text-[#FF7B25]" />
-              <span>Master MP4</span>
-            </a>
-          </div>
-        )}
-
-        {/* Circled Areas / Spatial Pinpoints Section */}
-        <div className="mb-4 p-3 rounded-xl bg-[#14171E] border border-white/[0.08]">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-[11px] font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
-              <Target className="w-3.5 h-3.5 text-[#EF4444]" />
-              <span>Circled Pinpoints ({annotations.length})</span>
+      {/* Inspector Tabs */}
+      <div className="flex items-center gap-4 border-b border-white/[0.06] text-xs">
+        <button
+          onClick={() => setActiveTab("review")}
+          className={`pb-2 font-semibold flex items-center gap-1.5 border-b-2 transition-colors ${
+            activeTab === "review"
+              ? "border-[#D4FF00] text-white"
+              : "border-transparent text-zinc-500 hover:text-zinc-300"
+          }`}
+        >
+          <MessageSquare className="w-3.5 h-3.5" />
+          <span>Review</span>
+          {annotations.length > 0 && (
+            <span className="px-1.5 py-0.2 rounded-full bg-[#EF4444] text-[10px] text-white">
+              {annotations.length}
             </span>
-            <span className="text-[10px] text-zinc-400">Exact coordinates sync to agent</span>
-          </div>
+          )}
+        </button>
 
-          {annotations.length === 0 ? (
-            <div className="p-2.5 rounded-lg bg-black/30 border border-white/5 text-[11px] text-zinc-400 flex items-center justify-between">
-              <span>No areas circled yet. Click <strong>Circle Area</strong> on the preview to pinpoint elements.</span>
+        <button
+          onClick={() => setActiveTab("details")}
+          className={`pb-2 font-semibold flex items-center gap-1.5 border-b-2 transition-colors ${
+            activeTab === "details"
+              ? "border-[#D4FF00] text-white"
+              : "border-transparent text-zinc-500 hover:text-zinc-300"
+          }`}
+        >
+          <Info className="w-3.5 h-3.5" />
+          <span>Scene & Export</span>
+        </button>
+      </div>
+
+      {activeTab === "review" ? (
+        <div className="flex flex-col gap-4">
+          {/* Circled Pinpoints (only expanded when pins exist) */}
+          {annotations.length > 0 ? (
+            <div className="p-3 rounded-xl bg-[#14171E] border border-white/[0.06]">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-[11px] font-semibold text-zinc-300 flex items-center gap-1.5">
+                  <Target className="w-3.5 h-3.5 text-[#EF4444]" />
+                  <span>Pinpoints ({annotations.length})</span>
+                </span>
+              </div>
+              <div className="space-y-2 max-h-40 overflow-y-auto pr-1">
+                {annotations.map((ann) => (
+                  <div
+                    key={ann.id}
+                    className="p-2 rounded-lg bg-black/30 border border-white/[0.06] flex flex-col gap-1.5"
+                  >
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <span
+                          className="w-4 h-4 rounded-full flex items-center justify-center text-[9px] font-bold text-white"
+                          style={{ backgroundColor: ann.color }}
+                        >
+                          {ann.number}
+                        </span>
+                        <span className="text-[11px] font-medium text-zinc-300">
+                          {ann.regionDescription}
+                        </span>
+                      </div>
+                      <button
+                        onClick={() => handleDeleteAnnotation(ann.id)}
+                        className="text-zinc-500 hover:text-red-400 transition-colors"
+                        title="Remove pinpoint"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                    <input
+                      type="text"
+                      value={ann.label || ""}
+                      onChange={(e) => handleAnnotationNoteChange(ann.id, e.target.value)}
+                      placeholder="Note for this area..."
+                      className="w-full bg-[#1A1E27] text-zinc-200 placeholder-zinc-500 text-xs rounded-md px-2.5 py-1 border border-white/5 focus:border-[#EF4444] focus:outline-none"
+                    />
+                  </div>
+                ))}
+              </div>
             </div>
           ) : (
-            <div className="space-y-2 max-h-48 overflow-y-auto pr-1">
-              {annotations.map((ann) => (
-                <div
-                  key={ann.id}
-                  className="p-2.5 rounded-lg bg-black/40 border border-white/10 flex flex-col gap-1.5"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <div
-                        className="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold text-white shadow-sm"
-                        style={{ backgroundColor: ann.color }}
-                      >
-                        #{ann.number}
-                      </div>
-                      <span className="text-xs font-semibold text-zinc-200">
-                        {ann.regionDescription}
-                      </span>
-                    </div>
-
-                    <button
-                      onClick={() => handleDeleteAnnotation(ann.id)}
-                      className="text-zinc-500 hover:text-red-400 transition-colors p-1"
-                      title="Remove this pinpoint"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-
-                  <input
-                    type="text"
-                    value={ann.label || ""}
-                    onChange={(e) => handleAnnotationNoteChange(ann.id, e.target.value)}
-                    placeholder="Specific directive for this circle (e.g. 'Make shield 20% bigger')..."
-                    className="w-full bg-[#1A1E27] text-zinc-200 placeholder-zinc-500 text-xs rounded-lg px-2.5 py-1.5 border border-white/5 focus:border-[#EF4444] focus:outline-none"
-                  />
-                </div>
-              ))}
-            </div>
+            <p className="text-[11px] text-zinc-500 flex items-center gap-1.5">
+              <Target className="w-3.5 h-3.5 text-zinc-600 shrink-0" />
+              <span>Use <strong className="text-zinc-400">Annotate</strong> on the preview to circle specific elements.</span>
+            </p>
           )}
-        </div>
 
-        {/* Voice Directive Recorder (Mic + Speech-To-Text) */}
-        <div className="mb-4">
+          {/* Voice Recorder */}
           <VoiceRecorder
             onTranscriptReady={handleVoiceTranscript}
             existingAudioUrl={feedback.hasAudio ? "captured" : null}
@@ -265,68 +251,95 @@ export default function FeedbackPanel({
               onUpdateFeedback(updated);
             }}
           />
-        </div>
 
-        {/* Quick Tag Selector Chips */}
-        <div className="mb-4">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider flex items-center gap-1.5">
-              <Tag className="w-3 h-3 text-[#D4FF00]" />
-              <span>Quick Issue Tags</span>
-            </span>
-            <span className="text-[10px] text-zinc-500">Click to tag</span>
-          </div>
-
-          <div className="flex flex-wrap gap-1.5">
-            {FEEDBACK_TAGS.map((tag) => {
-              const isSelected = tags.includes(tag.id);
-              return (
-                <button
-                  key={tag.id}
-                  onClick={() => handleTagToggle(tag.id)}
-                  className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium border transition-all ${
-                    isSelected
-                      ? "bg-[#D4FF00]/15 text-[#D4FF00] border-[#D4FF00]/50 shadow-[0_0_10px_rgba(212,255,0,0.2)]"
-                      : "bg-[#14171E] text-zinc-400 border-white/5 hover:bg-white/5 hover:text-zinc-200"
-                  }`}
-                >
-                  <span>{tag.emoji}</span>
-                  <span>{tag.label}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Text Directive Notes Area */}
-        <div className="mb-2">
-          <div className="flex items-center justify-between mb-1.5">
-            <label className="text-[11px] font-bold text-zinc-400 uppercase tracking-wider block">
-              Overall Director Instructions
+          {/* Notes Textarea */}
+          <div>
+            <label className="text-[11px] font-semibold text-zinc-400 block mb-1.5">
+              Director Notes
             </label>
-            <span className="text-[10px] text-zinc-500">Auto-synced</span>
+            <textarea
+              value={textNotes}
+              onChange={handleNotesChange}
+              placeholder="Write revision notes or use voice above..."
+              rows={4}
+              className="w-full bg-[#14171E] text-zinc-200 placeholder-zinc-600 text-xs rounded-xl p-3 border border-white/[0.06] focus:border-[#D4FF00]/60 focus:outline-none transition-colors resize-none leading-relaxed"
+            />
           </div>
-          
-          <textarea
-            value={textNotes}
-            onChange={handleNotesChange}
-            placeholder="Type overall scene instructions here (or use the voice recorder above to speak directly)... e.g. 'Zoom in 15% more on the clinical shield, slow down the checkmark entry by 0.5s, keep headline first-letter caps'."
-            rows={4}
-            className="w-full bg-[#14171E] text-zinc-200 placeholder-zinc-500 text-xs rounded-xl p-3 border border-white/10 focus:border-[#D4FF00] focus:outline-none focus:ring-1 focus:ring-[#D4FF00]/50 transition-all resize-none leading-relaxed"
-          />
-        </div>
-      </div>
 
-      {/* Visual Spec Summary Info Card */}
-      <div className="mt-3 p-3 rounded-xl bg-black/40 border border-white/5 text-[11px] space-y-1 text-zinc-400">
-        <div className="flex items-center justify-between text-zinc-300 font-semibold">
-          <span>Active Spec:</span>
-          <span className="text-[#D4FF00]">Title Case Only</span>
+          {/* Quick Issue Tags */}
+          <div>
+            <span className="text-[11px] font-semibold text-zinc-400 flex items-center gap-1.5 mb-2">
+              <Tag className="w-3 h-3 text-zinc-500" />
+              <span>Quick Tags</span>
+            </span>
+            <div className="flex flex-wrap gap-1.5">
+              {FEEDBACK_TAGS.map((tag) => {
+                const isSelected = tags.includes(tag.id);
+                return (
+                  <button
+                    key={tag.id}
+                    onClick={() => handleTagToggle(tag.id)}
+                    className={`flex items-center gap-1 px-2 py-1 rounded-md text-[11px] font-medium border transition-colors ${
+                      isSelected
+                        ? "bg-[#D4FF00]/15 text-[#D4FF00] border-[#D4FF00]/40"
+                        : "bg-[#14171E] text-zinc-400 border-white/[0.05] hover:text-zinc-200"
+                    }`}
+                  >
+                    <span>{tag.emoji}</span>
+                    <span>{tag.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </div>
-        <p className="text-[10px] text-zinc-400 leading-relaxed">
-          <strong className="text-zinc-300">Visual Anchor:</strong> {scene.visualAnchor}
-        </p>
-      </div>
+      ) : (
+        <div className="flex flex-col gap-4">
+          {/* Scene Context */}
+          <div className="p-3.5 rounded-xl bg-[#14171E] border border-white/[0.06] space-y-2.5 text-xs">
+            {scene.spokenAnchor && (
+              <div>
+                <span className="text-[10px] uppercase tracking-wider font-semibold text-zinc-500 block mb-0.5">
+                  Spoken Anchor
+                </span>
+                <p className="text-zinc-300 italic leading-relaxed">“{scene.spokenAnchor}”</p>
+              </div>
+            )}
+            <div>
+              <span className="text-[10px] uppercase tracking-wider font-semibold text-zinc-500 block mb-0.5">
+                Visual Anchor
+              </span>
+              <p className="text-zinc-400 leading-relaxed">{scene.visualAnchor}</p>
+            </div>
+            <div className="pt-2 border-t border-white/[0.06] flex items-center justify-between text-[11px]">
+              <span className="text-zinc-500">Typography Standard</span>
+              <span className="text-[#D4FF00] font-medium">Title Case Only</span>
+            </div>
+          </div>
+
+          {/* Export / Download Actions */}
+          {scene.videoUrl && (
+            <div className="flex flex-col gap-2">
+              <a
+                href={scene.videoUrl}
+                download={`Scene_${scene.id}_Portrait.mp4`}
+                className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[#155E47] hover:bg-[#197055] text-white text-xs font-semibold transition-colors"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Download Scene {scene.id} MP4</span>
+              </a>
+              <a
+                href="/videos/isglp1safe/Safe_Master_Full_Portrait.mp4"
+                download="Safe_Master_Full_Portrait.mp4"
+                className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[#14171E] hover:bg-[#1E232E] text-zinc-300 hover:text-white text-xs font-medium border border-white/[0.06] transition-colors"
+              >
+                <Film className="w-3.5 h-3.5 text-zinc-400" />
+                <span>Download Master MP4</span>
+              </a>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }
