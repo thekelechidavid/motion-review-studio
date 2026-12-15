@@ -5,7 +5,7 @@
     "clientName": "Dr Kaka (@DrKakaMD)",
     "aspectRatio": "16:9",
     "createdAt": "2026-12-15T13:45:10.000Z",
-    "updatedAt": "2026-12-15T13:45:10.000Z",
+    "updatedAt": "2026-12-15T16:56:00.000Z",
     "versions": [
       {
         "id": "v1",
@@ -16,9 +16,22 @@
         "imageSize": "2K",
         "modelUsed": "nano-banana (Antigravity)",
         "imageUrl": "/generated-thumbnails/thumb_glp1_which_one/v1.png",
-        "notes": "Generated via Antigravity Nano Banana brief sync",
+        "notes": "Initial draft",
         "parentUrl": null,
         "createdAt": "2026-12-15T13:45:10.000Z"
+      },
+      {
+        "id": "v2",
+        "version": 2,
+        "mode": "refine",
+        "prompt": "Fix Dr Kaka facial likeness to match dr_kaka_studio_glp1.jpg and dr_kaka_studio_metabolic.jpg (narrower jawline, exact eye/nose/eyebrow structure).",
+        "aspectRatio": "16:9",
+        "imageSize": "2K",
+        "modelUsed": "nano-banana (Antigravity)",
+        "imageUrl": "/generated-thumbnails/thumb_glp1_which_one/v2.png",
+        "notes": "Refined facial likeness using both studio reference photos",
+        "parentUrl": "/generated-thumbnails/thumb_glp1_which_one/v1.png",
+        "createdAt": "2026-12-15T16:56:00.000Z"
       }
     ]
   }
