@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import ThumbnailSyncModal from "./ThumbnailSyncModal";
 import {
   Sparkles,
   Upload,
@@ -164,6 +165,8 @@ export default function ThumbnailStudio() {
   const [activeSessionId, setActiveSessionId] = useState<string | null>(null);
   const [activeVersionId, setActiveVersionId] = useState<string | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
+  const [isAntigravityModalOpen, setIsAntigravityModalOpen] = useState(false);
+  const [antigravityMode, setAntigravityMode] = useState<"create" | "refine">("create");
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [showSkillDrawer, setShowSkillDrawer] = useState(false);
   const [apiKeyOverride, setApiKeyOverride] = useState("");
@@ -919,6 +922,18 @@ export default function ThumbnailStudio() {
                   </>
                 )}
               </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setAntigravityMode(activeVersion && refinePrompt.trim() ? "refine" : "create");
+                  setIsAntigravityModalOpen(true);
+                }}
+                className="w-full py-2.5 rounded-xl bg-[#14171E] hover:bg-[#1B202A] text-zinc-200 font-semibold text-xs border border-white/[0.1] flex items-center justify-center gap-2 transition-colors"
+              >
+                <Sparkles className="w-3.5 h-3.5 text-[#D4FF00]" />
+                <span>Send Brief to Antigravity (No API Billing)</span>
+              </button>
             </section>
           </div>
 
@@ -1135,6 +1150,32 @@ export default function ThumbnailStudio() {
           </div>
         </div>
       </div>
+
+      <ThumbnailSyncModal
+        isOpen={isAntigravityModalOpen}
+        onClose={() => setIsAntigravityModalOpen(false)}
+        brief={{
+          sessionTitle,
+          mode: antigravityMode,
+          prompt,
+          refinePrompt,
+          aspectRatio,
+          imageSize,
+          clientName,
+          primaryFont,
+          secondaryFont,
+          typographyRules,
+          palette,
+          selectedSkillNames: skills
+            .filter((s) => selectedSkillIds.includes(s.id))
+            .map((s) => s.name),
+          uploadedFontNames: uploadedFonts.map((f) => f.name),
+          customBrandDocNames: customBrandFiles.map((b) => b.name),
+          referenceNotes: referenceImages.map((r) => ({ name: r.name, note: r.note })),
+          characterLabels: characterImages.map((c) => c.label),
+          baseThumbnailUrl: antigravityMode === "refine" ? activeVersion?.imageUrl : null,
+        }}
+      />
     </div>
   );
 }
