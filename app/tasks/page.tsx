@@ -15,6 +15,8 @@ import {
   Clock,
   Trash2,
   ArrowUpRight,
+  LayoutList,
+  Columns3,
 } from "lucide-react";
 
 const STATUS_TABS: { id: "open" | "all" | TaskStatus; label: string }[] = [
@@ -41,7 +43,9 @@ export default function TasksPage() {
   const [newStage, setNewStage] = useState<ProjectStage>("animations");
   const [newPriority, setNewPriority] = useState<TaskPriority>("medium");
 
-  // Filters
+  // Filters & View Mode
+  const [viewMode, setViewMode] = useState<"list" | "kanban">("list");
+  const [draggedTaskId, setDraggedTaskId] = useState<string | null>(null);
   const [statusFilter, setStatusFilter] = useState<"open" | "all" | TaskStatus>("open");
   const [projectFilter, setProjectFilter] = useState<string>("all");
   const [stageFilter, setStageFilter] = useState<"all" | ProjectStage>("all");
@@ -81,7 +85,9 @@ export default function TasksPage() {
 
   const filteredTasks = tasks.filter((t) => {
     const matchesStatus =
-      statusFilter === "all"
+      viewMode === "kanban"
+        ? true
+        : statusFilter === "all"
         ? true
         : statusFilter === "open"
         ? t.status !== "done"
@@ -94,6 +100,12 @@ export default function TasksPage() {
       projTitle.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesStatus && matchesProject && matchesStage && matchesQuery;
   });
+
+  const KANBAN_COLUMNS: { id: TaskStatus; label: string; dotClass: string }[] = [
+    { id: "todo", label: "To Do", dotClass: "bg-zinc-400" },
+    { id: "in_progress", label: "In Progress", dotClass: "bg-amber-400" },
+    { id: "done", label: "Done", dotClass: "bg-emerald-400" },
+  ];
 
   const activeStages = PROJECT_STAGES.filter((s) => s.id !== "archived");
 
@@ -186,22 +198,52 @@ export default function TasksPage() {
             </div>
           </form>
 
-          {/* Filter Strip */}
+          {/* Filter Strip & Layout Switcher */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="flex items-center gap-1 p-1 bg-[#111318] rounded-xl border border-white/[0.06] w-fit overflow-x-auto">
-              {STATUS_TABS.map((tab) => (
+            <div className="flex items-center gap-2 flex-wrap">
+              {/* List vs Kanban Switcher */}
+              <div className="flex items-center gap-0.5 p-1 bg-[#111318] rounded-xl border border-white/[0.06]">
                 <button
-                  key={tab.id}
-                  onClick={() => setStatusFilter(tab.id)}
-                  className={`px-3 py-1 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${
-                    statusFilter === tab.id
+                  onClick={() => setViewMode("list")}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium transition-colors ${
+                    viewMode === "list"
                       ? "bg-white/[0.1] text-white"
                       : "text-zinc-400 hover:text-zinc-200"
                   }`}
                 >
-                  {tab.label}
+                  <LayoutList className="w-3.5 h-3.5" />
+                  <span>List</span>
                 </button>
-              ))}
+                <button
+                  onClick={() => setViewMode("kanban")}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium transition-colors ${
+                    viewMode === "kanban"
+                      ? "bg-white/[0.1] text-white"
+                      : "text-zinc-400 hover:text-zinc-200"
+                  }`}
+                >
+                  <Columns3 className="w-3.5 h-3.5" />
+                  <span>Kanban</span>
+                </button>
+              </div>
+
+              {viewMode === "list" && (
+                <div className="flex items-center gap-1 p-1 bg-[#111318] rounded-xl border border-white/[0.06] w-fit overflow-x-auto">
+                  {STATUS_TABS.map((tab) => (
+                    <button
+                      key={tab.id}
+                      onClick={() => setStatusFilter(tab.id)}
+                      className={`px-3 py-1 rounded-lg text-xs font-medium whitespace-nowrap transition-colors ${
+                        statusFilter === tab.id
+                          ? "bg-white/[0.1] text-white"
+                          : "text-zinc-400 hover:text-zinc-200"
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
 
             <div className="flex items-center gap-2 flex-wrap">
@@ -235,8 +277,120 @@ export default function TasksPage() {
             </div>
           </div>
 
-          {/* Tasks List */}
-          {filteredTasks.length === 0 ? (
+          {/* Tasks View: Kanban Board or List */}
+          {viewMode === "kanban" ? (
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
+              {KANBAN_COLUMNS.map((col) => {
+                const colTasks = filteredTasks.filter((t) => t.status === col.id);
+                return (
+                  <div
+                    key={col.id}
+                    onDragOver={(e) => e.preventDefault()}
+                    onDrop={() => {
+                      if (draggedTaskId) {
+                        updateTask(draggedTaskId, { status: col.id });
+                        setDraggedTaskId(null);
+                      }
+                    }}
+                    className="bg-[#0F1115] border border-white/[0.07] rounded-2xl p-3.5 space-y-3 min-h-[340px]"
+                  >
+                    {/* Column Header */}
+                    <div className="flex items-center justify-between px-1 pb-2 border-b border-white/[0.06]">
+                      <span className="flex items-center gap-2 text-xs font-semibold text-white">
+                        <span className={`w-2 h-2 rounded-full ${col.dotClass}`} />
+                        {col.label}
+                      </span>
+                      <span className="text-[11px] font-mono text-zinc-500">
+                        {colTasks.length}
+                      </span>
+                    </div>
+
+                    {/* Cards */}
+                    <div className="space-y-2.5">
+                      {colTasks.length === 0 ? (
+                        <div className="py-10 text-center text-[11px] text-zinc-600 border border-dashed border-white/[0.06] rounded-xl">
+                          Drop tasks here
+                        </div>
+                      ) : (
+                        colTasks.map((task) => {
+                          const proj = projectMap[task.projectId];
+                          const stageMeta = getStageMeta(task.stage);
+                          const prio = PRIORITY_STYLES[task.priority];
+
+                          return (
+                            <div
+                              key={task.id}
+                              draggable
+                              onDragStart={() => setDraggedTaskId(task.id)}
+                              onDragEnd={() => setDraggedTaskId(null)}
+                              className="group p-3.5 rounded-xl bg-[#14171E] border border-white/[0.06] hover:border-white/20 space-y-2.5 cursor-grab active:cursor-grabbing transition-colors"
+                            >
+                              <div className="flex items-start justify-between gap-2">
+                                <div className="flex items-start gap-2 min-w-0">
+                                  <button
+                                    onClick={() => cycleTaskStatus(task.id)}
+                                    title="Cycle status"
+                                    className="mt-0.5 shrink-0 text-zinc-400 hover:text-white"
+                                  >
+                                    {task.status === "done" ? (
+                                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                                    ) : task.status === "in_progress" ? (
+                                      <Clock className="w-3.5 h-3.5 text-amber-400" />
+                                    ) : (
+                                      <Circle className="w-3.5 h-3.5 text-zinc-500" />
+                                    )}
+                                  </button>
+                                  <p
+                                    className={`text-xs font-medium leading-snug ${
+                                      task.status === "done"
+                                        ? "text-zinc-500 line-through"
+                                        : "text-zinc-100"
+                                    }`}
+                                  >
+                                    {task.title}
+                                  </p>
+                                </div>
+
+                                <button
+                                  onClick={() => deleteTask(task.id)}
+                                  className="text-zinc-600 hover:text-rose-400 opacity-0 group-hover:opacity-100 transition-opacity shrink-0"
+                                  title="Delete task"
+                                >
+                                  <Trash2 className="w-3.5 h-3.5" />
+                                </button>
+                              </div>
+
+                              <div className="flex items-center justify-between gap-2 pt-1 text-[10px]">
+                                <div className="flex items-center gap-1.5 min-w-0">
+                                  {proj && (
+                                    <Link
+                                      href={`/project/${proj.id}`}
+                                      className="text-zinc-400 hover:text-[#D4FF00] truncate max-w-[140px]"
+                                    >
+                                      {proj.title}
+                                    </Link>
+                                  )}
+                                  <span className={`shrink-0 ${stageMeta.textClass}`}>
+                                    • {stageMeta.label}
+                                  </span>
+                                </div>
+
+                                <span
+                                  className={`font-semibold px-1.5 py-0.5 rounded border shrink-0 ${prio.cls}`}
+                                >
+                                  {prio.label}
+                                </span>
+                              </div>
+                            </div>
+                          );
+                        })
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          ) : filteredTasks.length === 0 ? (
             <div className="py-16 text-center rounded-2xl bg-[#0F1115] border border-white/[0.06] text-xs text-zinc-500">
               {tasks.length === 0
                 ? "No tasks yet. Add your first production task above or from any project review page."
