@@ -177,9 +177,12 @@ export default function ThumbnailStudio() {
   const timerRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
+    let localSessions: ThumbnailSession[] = [];
     try {
       const savedKey = localStorage.getItem("thumb_studio_gemini_key");
       if (savedKey) setApiKeyOverride(savedKey);
+      const savedSessions = localStorage.getItem("thumb_studio_sessions_v1");
+      if (savedSessions) localSessions = JSON.parse(savedSessions);
     } catch {}
     fetch("/api/thumbnails/library")
       .then((r) => r.json())
@@ -187,14 +190,27 @@ export default function ThumbnailStudio() {
         setSkills(data.skills || []);
         setSavedCharacters(data.characters || []);
         setBrandPresets(data.brandPresets || []);
-        setSessions(data.sessions || []);
+
+        const serverSessions: ThumbnailSession[] = data.sessions || [];
+        const mergedMap = new Map<string, ThumbnailSession>();
+        for (const s of serverSessions) mergedMap.set(s.id, s);
+        for (const s of localSessions) {
+          const existing = mergedMap.get(s.id);
+          if (!existing || (s.versions?.length || 0) >= (existing.versions?.length || 0)) {
+            mergedMap.set(s.id, s);
+          }
+        }
+        const mergedSessions = Array.from(mergedMap.values()).sort((a, b) =>
+          (b.updatedAt || "").localeCompare(a.updatedAt || "")
+        );
+        setSessions(mergedSessions);
 
         const kaka = (data.brandPresets || []).find((b: BrandPreset) => b.id === "dr-kaka");
         if (kaka) {
           applyPreset(kaka, data.characters || []);
         }
-        if ((data.sessions || []).length > 0) {
-          const latest = data.sessions[0];
+        if (mergedSessions.length > 0) {
+          const latest = mergedSessions[0];
           setActiveSessionId(latest.id);
           if (latest.versions?.length) {
             setActiveVersionId(latest.versions[latest.versions.length - 1].id);
@@ -366,6 +382,7 @@ export default function ThumbnailStudio() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           sessionId: mode === "refine" && activeSession ? activeSession.id : undefined,
+          existingSession: mode === "refine" && activeSession ? activeSession : undefined,
           sessionTitle: sessionTitle.trim() || undefined,
           mode,
           prompt: activeText,
@@ -395,8 +412,13 @@ export default function ThumbnailStudio() {
       const updatedSession: ThumbnailSession = data.session;
       setSessions((prev) => {
         const exists = prev.some((s) => s.id === updatedSession.id);
-        if (!exists) return [updatedSession, ...prev];
-        return prev.map((s) => (s.id === updatedSession.id ? updatedSession : s));
+        const next = !exists
+          ? [updatedSession, ...prev]
+          : prev.map((s) => (s.id === updatedSession.id ? updatedSession : s));
+        try {
+          localStorage.setItem("thumb_studio_sessions_v1", JSON.stringify(next.slice(0, 12)));
+        } catch {}
+        return next;
       });
       setActiveSessionId(updatedSession.id);
       setActiveVersionId(data.version.id);
@@ -410,7 +432,13 @@ export default function ThumbnailStudio() {
 
   const deleteSession = async (sid: string) => {
     await fetch(`/api/thumbnails/generate?sessionId=${encodeURIComponent(sid)}`, { method: "DELETE" });
-    setSessions((prev) => prev.filter((s) => s.id !== sid));
+    setSessions((prev) => {
+      const next = prev.filter((s) => s.id !== sid);
+      try {
+        localStorage.setItem("thumb_studio_sessions_v1", JSON.stringify(next));
+      } catch {}
+      return next;
+    });
     if (activeSessionId === sid) {
       setActiveSessionId(null);
       setActiveVersionId(null);
