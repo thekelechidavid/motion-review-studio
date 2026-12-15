@@ -17,6 +17,7 @@ import {
   CheckSquare,
   Receipt,
   BarChart3,
+  Users,
   ChevronDown,
   ChevronRight,
   Menu,
@@ -42,6 +43,7 @@ const PROJECT_SUB_ITEMS: NavItem[] = [
 ];
 
 const WORKSPACE_ITEMS: NavItem[] = [
+  { href: "/crm", label: "CRM", icon: Users },
   { href: "/moodboards", label: "Moodboards", icon: Sparkles },
   { href: "/tasks", label: "Tasks", icon: CheckSquare },
   { href: "/invoices", label: "Invoices", icon: Receipt },
