@@ -23,6 +23,7 @@ interface InvoiceItem {
   id: string;
   invoiceNumber: string;
   client: string;
+  clientEmail?: string;
   project: string;
   amount: number;
   currency: CurrencyCode;
@@ -86,6 +87,7 @@ function summarizeByCurrency(items: InvoiceItem[]): string {
 export default function InvoicesPage() {
   const [invoices, setInvoices] = useState<InvoiceItem[]>(DEFAULT_INVOICES);
   const [client, setClient] = useState("Dr Kaka");
+  const [clientEmail, setClientEmail] = useState("");
   const [project, setProject] = useState("");
   const [currency, setCurrency] = useState<CurrencyCode>("USD");
   const [amount, setAmount] = useState("");
@@ -127,6 +129,7 @@ export default function InvoicesPage() {
         id: `inv_${Date.now()}`,
         invoiceNumber: nextNum,
         client,
+        clientEmail: clientEmail.trim() || undefined,
         project: project.trim(),
         amount: numAmount,
         currency,
@@ -135,6 +138,7 @@ export default function InvoicesPage() {
       },
       ...invoices,
     ]);
+    setClientEmail("");
     setProject("");
     setAmount("");
   };
@@ -186,7 +190,14 @@ export default function InvoicesPage() {
           value={client}
           onChange={(e) => setClient(e.target.value)}
           placeholder="Client..."
-          className="bg-[#14171E] text-zinc-100 placeholder-zinc-500 text-xs rounded-xl px-3.5 py-2.5 border border-white/[0.06] w-full lg:w-40"
+          className="bg-[#14171E] text-zinc-100 placeholder-zinc-500 text-xs rounded-xl px-3.5 py-2.5 border border-white/[0.06] w-full lg:w-36"
+        />
+        <input
+          type="email"
+          value={clientEmail}
+          onChange={(e) => setClientEmail(e.target.value)}
+          placeholder="Client email..."
+          className="bg-[#14171E] text-zinc-100 placeholder-zinc-500 text-xs rounded-xl px-3.5 py-2.5 border border-white/[0.06] focus:border-[#D4FF00]/60 focus:outline-none w-full lg:w-48"
         />
         <input
           type="text"
@@ -251,7 +262,17 @@ export default function InvoicesPage() {
               return (
                 <tr key={inv.id} className="hover:bg-white/[0.02]">
                   <td className="px-4 py-3 font-mono text-zinc-300">{inv.invoiceNumber}</td>
-                  <td className="px-4 py-3 font-semibold text-white">{inv.client}</td>
+                  <td className="px-4 py-3">
+                    <div className="font-semibold text-white">{inv.client}</div>
+                    {inv.clientEmail && (
+                      <a
+                        href={`mailto:${inv.clientEmail}`}
+                        className="text-[11px] text-zinc-400 hover:text-[#D4FF00] transition-colors"
+                      >
+                        {inv.clientEmail}
+                      </a>
+                    )}
+                  </td>
                   <td className="px-4 py-3 text-zinc-400">{inv.project}</td>
                   <td className="px-4 py-3 text-zinc-400 font-mono">{inv.dueDate}</td>
                   <td className="px-4 py-3 font-semibold text-white">
