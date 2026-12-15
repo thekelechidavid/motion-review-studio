@@ -1,16 +1,31 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { Plus, Trash2, Receipt } from "lucide-react";
+import { Plus, Trash2 } from "lucide-react";
 
 type InvoiceStatus = "draft" | "sent" | "paid" | "overdue";
+type CurrencyCode = "USD" | "NGN" | "GBP" | "CAD";
+
+interface CurrencyConfig {
+  code: CurrencyCode;
+  label: string;
+  symbol: string;
+}
+
+const CURRENCIES: CurrencyConfig[] = [
+  { code: "USD", label: "USD ($)", symbol: "$" },
+  { code: "NGN", label: "Naira (₦)", symbol: "₦" },
+  { code: "GBP", label: "Pounds (£)", symbol: "£" },
+  { code: "CAD", label: "CAD (CA$)", symbol: "CA$" },
+];
 
 interface InvoiceItem {
   id: string;
   invoiceNumber: string;
   client: string;
   project: string;
-  amountUsd: number;
+  amount: number;
+  currency: CurrencyCode;
   dueDate: string;
   status: InvoiceStatus;
 }
@@ -23,7 +38,8 @@ const DEFAULT_INVOICES: InvoiceItem[] = [
     invoiceNumber: "INV-2026-014",
     client: "Dr Kaka",
     project: "Monthly Medical Video & Motion Retainer",
-    amountUsd: 4000,
+    amount: 4000,
+    currency: "USD",
     dueDate: "2026-12-20",
     status: "sent",
   },
@@ -32,7 +48,8 @@ const DEFAULT_INVOICES: InvoiceItem[] = [
     invoiceNumber: "INV-2026-013",
     client: "BUYSELL",
     project: "Commercial Storyboard & Motion Sprint",
-    amountUsd: 2500,
+    amount: 2500,
+    currency: "USD",
     dueDate: "2026-12-05",
     status: "paid",
   },
@@ -45,17 +62,51 @@ const STATUS_BADGES: Record<InvoiceStatus, { label: string; cls: string }> = {
   overdue: { label: "Overdue", cls: "bg-rose-500/15 text-rose-300 border-rose-500/30" },
 };
 
+function getCurrencySymbol(code?: CurrencyCode): string {
+  return CURRENCIES.find((c) => c.code === code)?.symbol || "$";
+}
+
+function formatAmount(amount: number, currency?: CurrencyCode): string {
+  return `${getCurrencySymbol(currency)}${amount.toLocaleString()}`;
+}
+
+function summarizeByCurrency(items: InvoiceItem[]): string {
+  if (items.length === 0) return "$0";
+  const totals: Partial<Record<CurrencyCode, number>> = {};
+  for (const inv of items) {
+    const cur: CurrencyCode = inv.currency || "USD";
+    totals[cur] = (totals[cur] || 0) + inv.amount;
+  }
+  const parts = CURRENCIES.filter((c) => (totals[c.code] || 0) > 0).map(
+    (c) => `${c.symbol}${(totals[c.code] || 0).toLocaleString()}`
+  );
+  return parts.length > 0 ? parts.join(" · ") : "$0";
+}
+
 export default function InvoicesPage() {
   const [invoices, setInvoices] = useState<InvoiceItem[]>(DEFAULT_INVOICES);
   const [client, setClient] = useState("Dr Kaka");
   const [project, setProject] = useState("");
+  const [currency, setCurrency] = useState<CurrencyCode>("USD");
   const [amount, setAmount] = useState("");
   const [dueDate, setDueDate] = useState("2026-12-30");
 
   useEffect(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) setInvoices(JSON.parse(saved));
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) {
+          // Normalize legacy amountUsd -> amount + currency
+          setInvoices(
+            parsed.map((inv: any) => ({
+              ...inv,
+              amount: inv.amount ?? inv.amountUsd ?? 0,
+              currency: inv.currency || "USD",
+            }))
+          );
+        }
+      }
     } catch {}
   }, []);
 
@@ -77,7 +128,8 @@ export default function InvoicesPage() {
         invoiceNumber: nextNum,
         client,
         project: project.trim(),
-        amountUsd: numAmount,
+        amount: numAmount,
+        currency,
         dueDate,
         status: "draft",
       },
@@ -87,20 +139,18 @@ export default function InvoicesPage() {
     setAmount("");
   };
 
-  const totalPaid = invoices
-    .filter((i) => i.status === "paid")
-    .reduce((acc, i) => acc + i.amountUsd, 0);
-  const totalOutstanding = invoices
-    .filter((i) => i.status === "sent" || i.status === "overdue")
-    .reduce((acc, i) => acc + i.amountUsd, 0);
-  const totalBilled = invoices.reduce((acc, i) => acc + i.amountUsd, 0);
+  const paidSummary = summarizeByCurrency(invoices.filter((i) => i.status === "paid"));
+  const outstandingSummary = summarizeByCurrency(
+    invoices.filter((i) => i.status === "sent" || i.status === "overdue")
+  );
+  const billedSummary = summarizeByCurrency(invoices);
 
   return (
     <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
       <div className="pb-5 border-b border-white/[0.07]">
         <h1 className="text-2xl font-bold text-white tracking-tight">Invoices</h1>
         <p className="text-xs text-zinc-400 mt-1">
-          Client billing, retainers, and payment status
+          Client billing, retainers, and multi-currency payment tracking
         </p>
       </div>
 
@@ -108,20 +158,20 @@ export default function InvoicesPage() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="bg-[#0F1115] border border-white/[0.07] rounded-2xl p-4">
           <span className="text-[11px] font-medium text-zinc-400 block">Total Billed</span>
-          <span className="text-2xl font-bold text-white mt-1 block">
-            ${totalBilled.toLocaleString()}
+          <span className="text-xl sm:text-2xl font-bold text-white mt-1 block">
+            {billedSummary}
           </span>
         </div>
         <div className="bg-[#0F1115] border border-white/[0.07] rounded-2xl p-4">
           <span className="text-[11px] font-medium text-zinc-400 block">Collected (Paid)</span>
-          <span className="text-2xl font-bold text-emerald-400 mt-1 block">
-            ${totalPaid.toLocaleString()}
+          <span className="text-xl sm:text-2xl font-bold text-emerald-400 mt-1 block">
+            {paidSummary}
           </span>
         </div>
         <div className="bg-[#0F1115] border border-white/[0.07] rounded-2xl p-4">
           <span className="text-[11px] font-medium text-zinc-400 block">Outstanding</span>
-          <span className="text-2xl font-bold text-amber-400 mt-1 block">
-            ${totalOutstanding.toLocaleString()}
+          <span className="text-xl sm:text-2xl font-bold text-amber-400 mt-1 block">
+            {outstandingSummary}
           </span>
         </div>
       </div>
@@ -136,7 +186,7 @@ export default function InvoicesPage() {
           value={client}
           onChange={(e) => setClient(e.target.value)}
           placeholder="Client..."
-          className="bg-[#14171E] text-zinc-100 placeholder-zinc-500 text-xs rounded-xl px-3.5 py-2.5 border border-white/[0.06] w-full lg:w-44"
+          className="bg-[#14171E] text-zinc-100 placeholder-zinc-500 text-xs rounded-xl px-3.5 py-2.5 border border-white/[0.06] w-full lg:w-40"
         />
         <input
           type="text"
@@ -145,11 +195,23 @@ export default function InvoicesPage() {
           placeholder="Deliverable / Retainer description..."
           className="flex-1 bg-[#14171E] text-zinc-100 placeholder-zinc-500 text-xs rounded-xl px-3.5 py-2.5 border border-white/[0.06] focus:border-[#D4FF00]/60 focus:outline-none"
         />
+        <select
+          value={currency}
+          onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
+          aria-label="Invoice currency"
+          className="bg-[#14171E] text-zinc-200 text-xs rounded-xl px-3 py-2.5 border border-white/[0.06] focus:outline-none cursor-pointer"
+        >
+          {CURRENCIES.map((c) => (
+            <option key={c.code} value={c.code} className="bg-[#111318]">
+              {c.label}
+            </option>
+          ))}
+        </select>
         <input
           type="number"
           value={amount}
           onChange={(e) => setAmount(e.target.value)}
-          placeholder="Amount ($)"
+          placeholder={`Amount (${getCurrencySymbol(currency)})`}
           min="1"
           className="bg-[#14171E] text-zinc-100 placeholder-zinc-500 text-xs rounded-xl px-3.5 py-2.5 border border-white/[0.06] w-full lg:w-32"
         />
@@ -193,7 +255,10 @@ export default function InvoicesPage() {
                   <td className="px-4 py-3 text-zinc-400">{inv.project}</td>
                   <td className="px-4 py-3 text-zinc-400 font-mono">{inv.dueDate}</td>
                   <td className="px-4 py-3 font-semibold text-white">
-                    ${inv.amountUsd.toLocaleString()}
+                    {formatAmount(inv.amount, inv.currency)}
+                    <span className="ml-1.5 text-[10px] font-normal text-zinc-500">
+                      {inv.currency}
+                    </span>
                   </td>
                   <td className="px-4 py-3">
                     <select
