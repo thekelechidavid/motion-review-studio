@@ -1,0 +1,25 @@
+[
+  {
+    "id": "thumb_glp1_which_one",
+    "title": "Dr Kaka — Which One Should You Use?",
+    "clientName": "Dr Kaka (@DrKakaMD)",
+    "aspectRatio": "16:9",
+    "createdAt": "2026-12-15T13:45:10.000Z",
+    "updatedAt": "2026-12-15T13:45:10.000Z",
+    "versions": [
+      {
+        "id": "v1",
+        "version": 1,
+        "mode": "create",
+        "prompt": "Comparing two different types of GLP-1s with 2 picture frames behind Dr Kaka containing 2 generic GLP-1 bottles. Text: Which One / Should You Use? with 'Use' highlighted in rounded orange rectangle.",
+        "aspectRatio": "16:9",
+        "imageSize": "2K",
+        "modelUsed": "nano-banana (Antigravity)",
+        "imageUrl": "/generated-thumbnails/thumb_glp1_which_one/v1.png",
+        "notes": "Generated via Antigravity Nano Banana brief sync",
+        "parentUrl": null,
+        "createdAt": "2026-12-15T13:45:10.000Z"
+      }
+    ]
+  }
+]
