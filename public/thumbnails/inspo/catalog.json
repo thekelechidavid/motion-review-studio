@@ -1,0 +1,621 @@
+{
+  "groups": [
+    {
+      "id": "00-dr-kaka-own",
+      "title": "Dr. Kaka Own Thumbnails & Series Baseline",
+      "subtitle": "Drop any custom Dr. Kaka thumbnails into assets/00-dr-kaka-own/ and re-run sync_to_motion_studio.py",
+      "items": [
+        {
+          "id": "00-dr-kaka-own__Dr_Kaka_GLP1_Which_One_v1",
+          "label": "GLP-1 Which One Should You Use — Cream Concept v1",
+          "creator": "Dr. Kaka (@DrKakaMD)",
+          "webUrl": "/thumbnails/inspo/00-dr-kaka-own/Dr_Kaka_GLP1_Which_One_v1.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/00-dr-kaka-own/Dr_Kaka_GLP1_Which_One_v1.jpg",
+          "sourceUrl": ""
+        },
+        {
+          "id": "00-dr-kaka-own__Dr_Kaka_GLP1_Which_One_v2",
+          "label": "GLP-1 Which One Should You Use — Cream Concept v2",
+          "creator": "Dr. Kaka (@DrKakaMD)",
+          "webUrl": "/thumbnails/inspo/00-dr-kaka-own/Dr_Kaka_GLP1_Which_One_v2.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/00-dr-kaka-own/Dr_Kaka_GLP1_Which_One_v2.jpg",
+          "sourceUrl": ""
+        },
+        {
+          "id": "00-dr-kaka-own__Dr_Kaka_GLP1_Which_Should_You_Use_Original",
+          "label": "GLP-1 Deep Dive Pt 1 — Which Should You Use (Original)",
+          "creator": "Dr. Kaka (@DrKakaMD)",
+          "webUrl": "/thumbnails/inspo/00-dr-kaka-own/Dr_Kaka_GLP1_Which_Should_You_Use_Original.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/00-dr-kaka-own/Dr_Kaka_GLP1_Which_Should_You_Use_Original.jpg",
+          "sourceUrl": ""
+        }
+      ]
+    },
+    {
+      "id": "hazel-wallace",
+      "title": "Dr. Hazel Wallace (The Food Medic)",
+      "subtitle": "Podcast & Calm Clinical Credibility Framing",
+      "items": [
+        {
+          "id": "hazel-wallace__01_kXfk6qyJh5k_The_Latest_Insights_On_Menstrual_Cycle_Resea",
+          "label": "The Latest Insights On Menstrual Cycle Research For Active Women | With Kelly McNulty",
+          "creator": "Dr. Hazel Wallace (The Food Medic)",
+          "webUrl": "/thumbnails/inspo/hazel-wallace/01_kXfk6qyJh5k_The_Latest_Insights_On_Menstrual_Cycle_Resea.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/hazel-wallace/01_kXfk6qyJh5k_The_Latest_Insights_On_Menstrual_Cycle_Resea.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=kXfk6qyJh5k"
+        },
+        {
+          "id": "hazel-wallace__02_v-chuck51ck_Hormones_Gut_Health_and_You_What_Every_Woman",
+          "label": "Hormones, Gut Health, and You: What Every Woman Should Understand | With Dr Megan Rossi",
+          "creator": "Dr. Hazel Wallace (The Food Medic)",
+          "webUrl": "/thumbnails/inspo/hazel-wallace/02_v-chuck51ck_Hormones_Gut_Health_and_You_What_Every_Woman.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/hazel-wallace/02_v-chuck51ck_Hormones_Gut_Health_and_You_What_Every_Woman.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=v-chuck51ck"
+        },
+        {
+          "id": "hazel-wallace__03__JVA_QfGhsw_Ask_Dr_Hazel_Wallace_Can_Your_Period_Sync_wi",
+          "label": "Ask Dr. Hazel Wallace: Can Your Period Sync with Your Friends? Exploring Menstrual Synchrony",
+          "creator": "Dr. Hazel Wallace (The Food Medic)",
+          "webUrl": "/thumbnails/inspo/hazel-wallace/03__JVA_QfGhsw_Ask_Dr_Hazel_Wallace_Can_Your_Period_Sync_wi.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/hazel-wallace/03__JVA_QfGhsw_Ask_Dr_Hazel_Wallace_Can_Your_Period_Sync_wi.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=_JVA_QfGhsw"
+        },
+        {
+          "id": "hazel-wallace__04_uhTd89UJuiw_Periods_Pain_and_Power_What_Your_Doctor_Migh",
+          "label": "Periods, Pain, and Power: What Your Doctor Might Not Tell You | With Dr Brooke Vandermolen",
+          "creator": "Dr. Hazel Wallace (The Food Medic)",
+          "webUrl": "/thumbnails/inspo/hazel-wallace/04_uhTd89UJuiw_Periods_Pain_and_Power_What_Your_Doctor_Migh.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/hazel-wallace/04_uhTd89UJuiw_Periods_Pain_and_Power_What_Your_Doctor_Migh.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=uhTd89UJuiw"
+        },
+        {
+          "id": "hazel-wallace__05_pYcHUkcsga0_Breaking_the_Silence_Why_PMDD_Needs_More_Att",
+          "label": "Breaking the Silence: Why PMDD Needs More Attention? | With Dr Milli Raizada",
+          "creator": "Dr. Hazel Wallace (The Food Medic)",
+          "webUrl": "/thumbnails/inspo/hazel-wallace/05_pYcHUkcsga0_Breaking_the_Silence_Why_PMDD_Needs_More_Att.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/hazel-wallace/05_pYcHUkcsga0_Breaking_the_Silence_Why_PMDD_Needs_More_Att.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=pYcHUkcsga0"
+        },
+        {
+          "id": "hazel-wallace__06_alx6o6veOa0_Ask_Dr_Hazel_Wallace_Period_Myths_Cravings_R",
+          "label": "Ask Dr. Hazel Wallace: Period Myths, Cravings & Recovery Tips | Honest Answers to Real Questions",
+          "creator": "Dr. Hazel Wallace (The Food Medic)",
+          "webUrl": "/thumbnails/inspo/hazel-wallace/06_alx6o6veOa0_Ask_Dr_Hazel_Wallace_Period_Myths_Cravings_R.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/hazel-wallace/06_alx6o6veOa0_Ask_Dr_Hazel_Wallace_Period_Myths_Cravings_R.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=alx6o6veOa0"
+        },
+        {
+          "id": "hazel-wallace__07_wnxdOaTNf-w_Living_with_Endometriosis_A_Story_of_Strengt",
+          "label": "Living with Endometriosis: A Story of Strength, Struggle, & Hope | With Carla Cressy",
+          "creator": "Dr. Hazel Wallace (The Food Medic)",
+          "webUrl": "/thumbnails/inspo/hazel-wallace/07_wnxdOaTNf-w_Living_with_Endometriosis_A_Story_of_Strengt.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/hazel-wallace/07_wnxdOaTNf-w_Living_with_Endometriosis_A_Story_of_Strengt.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=wnxdOaTNf-w"
+        },
+        {
+          "id": "hazel-wallace__08_wx8wXJCWyZc_Ask_Dr_Hazel_Wallace_From_Contraception_to_C",
+          "label": "Ask Dr. Hazel Wallace: From Contraception to Cycle Tracking | Rethinking Menstrual Health",
+          "creator": "Dr. Hazel Wallace (The Food Medic)",
+          "webUrl": "/thumbnails/inspo/hazel-wallace/08_wx8wXJCWyZc_Ask_Dr_Hazel_Wallace_From_Contraception_to_C.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/hazel-wallace/08_wx8wXJCWyZc_Ask_Dr_Hazel_Wallace_From_Contraception_to_C.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=wx8wXJCWyZc"
+        },
+        {
+          "id": "hazel-wallace__09_MHN7Ux5Ucjo_Hormones_and_Skin_What_Your_Skin_Is_Trying_t",
+          "label": "Hormones and Skin: What Your Skin Is Trying to Tell You | With Dr Thivi Maruthappu",
+          "creator": "Dr. Hazel Wallace (The Food Medic)",
+          "webUrl": "/thumbnails/inspo/hazel-wallace/09_MHN7Ux5Ucjo_Hormones_and_Skin_What_Your_Skin_Is_Trying_t.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/hazel-wallace/09_MHN7Ux5Ucjo_Hormones_and_Skin_What_Your_Skin_Is_Trying_t.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=MHN7Ux5Ucjo"
+        },
+        {
+          "id": "hazel-wallace__10_bkwgPunQU4M_In_the_Kitchen_with_Bettina_Campolucci_Bordi",
+          "label": "In the Kitchen with.. Bettina Campolucci Bordi",
+          "creator": "Dr. Hazel Wallace (The Food Medic)",
+          "webUrl": "/thumbnails/inspo/hazel-wallace/10_bkwgPunQU4M_In_the_Kitchen_with_Bettina_Campolucci_Bordi.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/hazel-wallace/10_bkwgPunQU4M_In_the_Kitchen_with_Bettina_Campolucci_Bordi.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=bkwgPunQU4M"
+        }
+      ]
+    },
+    {
+      "id": "mary-claire-haver",
+      "title": "Dr. Mary Claire Haver",
+      "subtitle": "Podcast & Expert Authority Thumbnail Framing",
+      "items": [
+        {
+          "id": "mary-claire-haver__01_fCa7hZW-CO8_Dr_Mary_Claire_Haver_December_2026_TikTok_Li",
+          "label": "Dr. Mary Claire Haver | December 2026 TikTok Live",
+          "creator": "Dr. Mary Claire Haver (Podcast Framing)",
+          "webUrl": "/thumbnails/inspo/mary-claire-haver/01_fCa7hZW-CO8_Dr_Mary_Claire_Haver_December_2026_TikTok_Li.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/mary-claire-haver/01_fCa7hZW-CO8_Dr_Mary_Claire_Haver_December_2026_TikTok_Li.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=fCa7hZW-CO8"
+        },
+        {
+          "id": "mary-claire-haver__02_BEeyJhvrSbc_Dry_Eye_Is_a_Menopause_Symptom_Your_Eyes_Go_",
+          "label": "Dry Eye Is a Menopause Symptom: Your Eyes Go Through It Too",
+          "creator": "Dr. Mary Claire Haver (Podcast Framing)",
+          "webUrl": "/thumbnails/inspo/mary-claire-haver/02_BEeyJhvrSbc_Dry_Eye_Is_a_Menopause_Symptom_Your_Eyes_Go_.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/mary-claire-haver/02_BEeyJhvrSbc_Dry_Eye_Is_a_Menopause_Symptom_Your_Eyes_Go_.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=BEeyJhvrSbc"
+        },
+        {
+          "id": "mary-claire-haver__03_TDGwiiTaCeM_State_of_Menopause_Our_2026_Year_End_Breakdo",
+          "label": "State of Menopause: Our 2026 Year End Breakdown",
+          "creator": "Dr. Mary Claire Haver (Podcast Framing)",
+          "webUrl": "/thumbnails/inspo/mary-claire-haver/03_TDGwiiTaCeM_State_of_Menopause_Our_2026_Year_End_Breakdo.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/mary-claire-haver/03_TDGwiiTaCeM_State_of_Menopause_Our_2026_Year_End_Breakdo.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=TDGwiiTaCeM"
+        },
+        {
+          "id": "mary-claire-haver__04_ujzoLqFia-U_Caring_for_Aging_Parents_A_Daughter_s_Guide_",
+          "label": "Caring for Aging Parents: A Daughter's Guide Before A Crisis Hits",
+          "creator": "Dr. Mary Claire Haver (Podcast Framing)",
+          "webUrl": "/thumbnails/inspo/mary-claire-haver/04_ujzoLqFia-U_Caring_for_Aging_Parents_A_Daughter_s_Guide_.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/mary-claire-haver/04_ujzoLqFia-U_Caring_for_Aging_Parents_A_Daughter_s_Guide_.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=ujzoLqFia-U"
+        },
+        {
+          "id": "mary-claire-haver__05_LSfRsQ9gaoI_GLP_1s_and_Midlife_Metabolism_Dr_Rocio_Salas",
+          "label": "GLP-1s and Midlife Metabolism: Dr. Rocio Salas-Whalen on Weight Loss in Menopause",
+          "creator": "Dr. Mary Claire Haver (Podcast Framing)",
+          "webUrl": "/thumbnails/inspo/mary-claire-haver/05_LSfRsQ9gaoI_GLP_1s_and_Midlife_Metabolism_Dr_Rocio_Salas.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/mary-claire-haver/05_LSfRsQ9gaoI_GLP_1s_and_Midlife_Metabolism_Dr_Rocio_Salas.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=LSfRsQ9gaoI"
+        },
+        {
+          "id": "mary-claire-haver__06_tEiEuC5hMpU_Menopause_Masterclass_Weight_Gain_Muscle_Los",
+          "label": "Menopause Masterclass: Weight Gain, Muscle Loss & 3AM Waking: A Year of Answers",
+          "creator": "Dr. Mary Claire Haver (Podcast Framing)",
+          "webUrl": "/thumbnails/inspo/mary-claire-haver/06_tEiEuC5hMpU_Menopause_Masterclass_Weight_Gain_Muscle_Los.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/mary-claire-haver/06_tEiEuC5hMpU_Menopause_Masterclass_Weight_Gain_Muscle_Los.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=tEiEuC5hMpU"
+        },
+        {
+          "id": "mary-claire-haver__07_rePcfTE_3fo_Hormone_Stacking_Layering_Progesterone_Testo",
+          "label": "Hormone Stacking: Layering Progesterone & Testosterone with Dr. Heather Hirsch",
+          "creator": "Dr. Mary Claire Haver (Podcast Framing)",
+          "webUrl": "/thumbnails/inspo/mary-claire-haver/07_rePcfTE_3fo_Hormone_Stacking_Layering_Progesterone_Testo.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/mary-claire-haver/07_rePcfTE_3fo_Hormone_Stacking_Layering_Progesterone_Testo.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=rePcfTE_3fo"
+        },
+        {
+          "id": "mary-claire-haver__08_-hABREaIEDc_Why_Hormone_Therapy_Isn_t_One_Size_Fits_All_",
+          "label": "Why Hormone Therapy Isn't One Size Fits All with Dr. Heather Hirsch",
+          "creator": "Dr. Mary Claire Haver (Podcast Framing)",
+          "webUrl": "/thumbnails/inspo/mary-claire-haver/08_-hABREaIEDc_Why_Hormone_Therapy_Isn_t_One_Size_Fits_All_.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/mary-claire-haver/08_-hABREaIEDc_Why_Hormone_Therapy_Isn_t_One_Size_Fits_All_.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=-hABREaIEDc"
+        },
+        {
+          "id": "mary-claire-haver__09_MBVZ30WFNck_Erectile_Dysfunction_Isn_t_Just_His_Problem_",
+          "label": "Erectile Dysfunction Isn’t Just His Problem with Dr. Rena Malik",
+          "creator": "Dr. Mary Claire Haver (Podcast Framing)",
+          "webUrl": "/thumbnails/inspo/mary-claire-haver/09_MBVZ30WFNck_Erectile_Dysfunction_Isn_t_Just_His_Problem_.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/mary-claire-haver/09_MBVZ30WFNck_Erectile_Dysfunction_Isn_t_Just_His_Problem_.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=MBVZ30WFNck"
+        },
+        {
+          "id": "mary-claire-haver__10_iWJ5mmmG8z0_How_Women_Can_Protect_Their_Hearts_with_Dr_J",
+          "label": "How Women Can Protect Their Hearts with Dr. Jeremy London",
+          "creator": "Dr. Mary Claire Haver (Podcast Framing)",
+          "webUrl": "/thumbnails/inspo/mary-claire-haver/10_iWJ5mmmG8z0_How_Women_Can_Protect_Their_Hearts_with_Dr_J.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/mary-claire-haver/10_iWJ5mmmG8z0_How_Women_Can_Protect_Their_Hearts_with_Dr_J.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=iWJ5mmmG8z0"
+        }
+      ]
+    },
+    {
+      "id": "mike-diamonds",
+      "title": "Dr. Mike Diamonds",
+      "subtitle": "Solo Educational · High-CTR Hooks, Contrast & Anatomy",
+      "items": [
+        {
+          "id": "mike-diamonds__01_FOpRpjM5Y84_First_15_Minutes_After_Waking_Decides_Whethe",
+          "label": "First 15 Minutes After Waking Decides Whether You BURN or STORE Fat",
+          "creator": "Dr. Mike Diamonds",
+          "webUrl": "/thumbnails/inspo/mike-diamonds/01_FOpRpjM5Y84_First_15_Minutes_After_Waking_Decides_Whethe.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/mike-diamonds/01_FOpRpjM5Y84_First_15_Minutes_After_Waking_Decides_Whethe.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=FOpRpjM5Y84"
+        },
+        {
+          "id": "mike-diamonds__02_M7JxpOQpQps_What_Visceral_Fat_Does_to_Your_Arteries_And_",
+          "label": "What Visceral Fat Does to Your Arteries (And How To Reverse It)",
+          "creator": "Dr. Mike Diamonds",
+          "webUrl": "/thumbnails/inspo/mike-diamonds/02_M7JxpOQpQps_What_Visceral_Fat_Does_to_Your_Arteries_And_.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/mike-diamonds/02_M7JxpOQpQps_What_Visceral_Fat_Does_to_Your_Arteries_And_.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=M7JxpOQpQps"
+        },
+        {
+          "id": "mike-diamonds__03_nlp0xYUHWZc_5_Foods_You_Should_STOP_Eating_If_You_Want_T",
+          "label": "5 Foods You Should STOP Eating If You Want To Lose Belly Fat",
+          "creator": "Dr. Mike Diamonds",
+          "webUrl": "/thumbnails/inspo/mike-diamonds/03_nlp0xYUHWZc_5_Foods_You_Should_STOP_Eating_If_You_Want_T.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/mike-diamonds/03_nlp0xYUHWZc_5_Foods_You_Should_STOP_Eating_If_You_Want_T.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=nlp0xYUHWZc"
+        },
+        {
+          "id": "mike-diamonds__04_aDri_B7ZGec_If_I_Had_To_Get_To_10_Body_Fat_Again_In_2027",
+          "label": "If I Had To Get To 10% Body Fat Again In 2027, Here's Everything I'd Do",
+          "creator": "Dr. Mike Diamonds",
+          "webUrl": "/thumbnails/inspo/mike-diamonds/04_aDri_B7ZGec_If_I_Had_To_Get_To_10_Body_Fat_Again_In_2027.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/mike-diamonds/04_aDri_B7ZGec_If_I_Had_To_Get_To_10_Body_Fat_Again_In_2027.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=aDri_B7ZGec"
+        },
+        {
+          "id": "mike-diamonds__05_6LDb_vdBjQk_What_Ozempic_and_Mounjaro_Cost_Your_Belly_Fa",
+          "label": "What Ozempic and Mounjaro Cost Your Belly Fat & Muscle",
+          "creator": "Dr. Mike Diamonds",
+          "webUrl": "/thumbnails/inspo/mike-diamonds/05_6LDb_vdBjQk_What_Ozempic_and_Mounjaro_Cost_Your_Belly_Fa.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/mike-diamonds/05_6LDb_vdBjQk_What_Ozempic_and_Mounjaro_Cost_Your_Belly_Fa.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=6LDb_vdBjQk"
+        },
+        {
+          "id": "mike-diamonds__06_L1g6hbYwzro_why_81_of_people_will_never_get_lean_and_how",
+          "label": "why 81% of people will never get lean (and how to fix it)",
+          "creator": "Dr. Mike Diamonds",
+          "webUrl": "/thumbnails/inspo/mike-diamonds/06_L1g6hbYwzro_why_81_of_people_will_never_get_lean_and_how.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/mike-diamonds/06_L1g6hbYwzro_why_81_of_people_will_never_get_lean_and_how.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=L1g6hbYwzro"
+        },
+        {
+          "id": "mike-diamonds__07_J--qlh5PnpY_10_BREAKFASTS_You_Should_Eat_EVERYDAY_To_Kil",
+          "label": "10 BREAKFASTS You Should Eat EVERYDAY To Kill Your Visceral Fat",
+          "creator": "Dr. Mike Diamonds",
+          "webUrl": "/thumbnails/inspo/mike-diamonds/07_J--qlh5PnpY_10_BREAKFASTS_You_Should_Eat_EVERYDAY_To_Kil.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/mike-diamonds/07_J--qlh5PnpY_10_BREAKFASTS_You_Should_Eat_EVERYDAY_To_Kil.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=J--qlh5PnpY"
+        },
+        {
+          "id": "mike-diamonds__08_XQc5zviXPb4_If_I_Only_Had_3_Weeks_To_Kill_Stubborn_Belly",
+          "label": "If I Only Had 3 Weeks To Kill Stubborn Belly Fat, THIS Is What I'd Do",
+          "creator": "Dr. Mike Diamonds",
+          "webUrl": "/thumbnails/inspo/mike-diamonds/08_XQc5zviXPb4_If_I_Only_Had_3_Weeks_To_Kill_Stubborn_Belly.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/mike-diamonds/08_XQc5zviXPb4_If_I_Only_Had_3_Weeks_To_Kill_Stubborn_Belly.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=XQc5zviXPb4"
+        },
+        {
+          "id": "mike-diamonds__09_ixCyyfARikE_It_s_Boring_But_It_Kills_Visceral_Fat_Every_",
+          "label": "It's Boring, But It Kills Visceral Fat Every Single Day (COPY ME)",
+          "creator": "Dr. Mike Diamonds",
+          "webUrl": "/thumbnails/inspo/mike-diamonds/09_ixCyyfARikE_It_s_Boring_But_It_Kills_Visceral_Fat_Every_.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/mike-diamonds/09_ixCyyfARikE_It_s_Boring_But_It_Kills_Visceral_Fat_Every_.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=ixCyyfARikE"
+        },
+        {
+          "id": "mike-diamonds__10_pjzhwFVsv4I_Instead_Of_Ozempic_Do_These_4_Exercises_To_T",
+          "label": "Instead Of Ozempic, Do These 4 Exercises (To Trigger GLP-1 Naturally)",
+          "creator": "Dr. Mike Diamonds",
+          "webUrl": "/thumbnails/inspo/mike-diamonds/10_pjzhwFVsv4I_Instead_Of_Ozempic_Do_These_4_Exercises_To_T.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/mike-diamonds/10_pjzhwFVsv4I_Instead_Of_Ozempic_Do_These_4_Exercises_To_T.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=pjzhwFVsv4I"
+        },
+        {
+          "id": "mike-diamonds__11_6bedK098CLA_If_You_Don_t_Understand_Insulin_You_Don_t_Un",
+          "label": "If You Don't Understand Insulin, You Don't Understand VISCERAL FAT LOSS",
+          "creator": "Dr. Mike Diamonds",
+          "webUrl": "/thumbnails/inspo/mike-diamonds/11_6bedK098CLA_If_You_Don_t_Understand_Insulin_You_Don_t_Un.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/mike-diamonds/11_6bedK098CLA_If_You_Don_t_Understand_Insulin_You_Don_t_Un.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=6bedK098CLA"
+        },
+        {
+          "id": "mike-diamonds__12_PsMACWVnBnE_If_You_Want_to_Lose_BELLY_FAT_By_January_1st",
+          "label": "If You Want to Lose BELLY FAT By January 1st, Copy This",
+          "creator": "Dr. Mike Diamonds",
+          "webUrl": "/thumbnails/inspo/mike-diamonds/12_PsMACWVnBnE_If_You_Want_to_Lose_BELLY_FAT_By_January_1st.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/mike-diamonds/12_PsMACWVnBnE_If_You_Want_to_Lose_BELLY_FAT_By_January_1st.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=PsMACWVnBnE"
+        }
+      ]
+    },
+    {
+      "id": "stacy-sims",
+      "title": "Dr. Stacy Sims (Filtered)",
+      "subtitle": "Strength, Muscle Preservation & Aging (No Intimate Topics)",
+      "items": [
+        {
+          "id": "stacy-sims__01_85l5xkYddno_Training_At_6_AM_On_Water_Only_What_May_Be_M",
+          "label": "Training At 6 AM On Water Only? What May Be Missing | Dr. Stacy Sims",
+          "creator": "Dr. Stacy Sims (Strength & Longevity Filtered)",
+          "webUrl": "/thumbnails/inspo/stacy-sims/01_85l5xkYddno_Training_At_6_AM_On_Water_Only_What_May_Be_M.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/stacy-sims/01_85l5xkYddno_Training_At_6_AM_On_Water_Only_What_May_Be_M.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=85l5xkYddno"
+        },
+        {
+          "id": "stacy-sims__02_uOw05k0LAIA_Training_for_Fat_Loss_After_40_A_4_Day_Week_",
+          "label": "Training for Fat Loss After 40: A 4-Day Week | Dr. Stacy Sims",
+          "creator": "Dr. Stacy Sims (Strength & Longevity Filtered)",
+          "webUrl": "/thumbnails/inspo/stacy-sims/02_uOw05k0LAIA_Training_for_Fat_Loss_After_40_A_4_Day_Week_.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/stacy-sims/02_uOw05k0LAIA_Training_for_Fat_Loss_After_40_A_4_Day_Week_.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=uOw05k0LAIA"
+        },
+        {
+          "id": "stacy-sims__03_v3_2qfT9RW0_Zone_5_Training_for_Older_Women_How_to_Start",
+          "label": "Zone 5 Training for Older Women: How to Start | Dr. Stacy Sims",
+          "creator": "Dr. Stacy Sims (Strength & Longevity Filtered)",
+          "webUrl": "/thumbnails/inspo/stacy-sims/03_v3_2qfT9RW0_Zone_5_Training_for_Older_Women_How_to_Start.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/stacy-sims/03_v3_2qfT9RW0_Zone_5_Training_for_Older_Women_How_to_Start.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=v3_2qfT9RW0"
+        },
+        {
+          "id": "stacy-sims__04_Lh7kUrHtRjE_Perimenopause_3_Things_Worth_Putting_First_D",
+          "label": "Perimenopause: 3 Things Worth Putting First | Dr. Stacy Sims",
+          "creator": "Dr. Stacy Sims (Strength & Longevity Filtered)",
+          "webUrl": "/thumbnails/inspo/stacy-sims/04_Lh7kUrHtRjE_Perimenopause_3_Things_Worth_Putting_First_D.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/stacy-sims/04_Lh7kUrHtRjE_Perimenopause_3_Things_Worth_Putting_First_D.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=Lh7kUrHtRjE"
+        },
+        {
+          "id": "stacy-sims__05_2RrWYWaBy0E_Strength_Stalling_In_Perimenopause_A_30_Minu",
+          "label": "Strength Stalling In Perimenopause? A 30 Minute Plan | Dr. Stacy Sims",
+          "creator": "Dr. Stacy Sims (Strength & Longevity Filtered)",
+          "webUrl": "/thumbnails/inspo/stacy-sims/05_2RrWYWaBy0E_Strength_Stalling_In_Perimenopause_A_30_Minu.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/stacy-sims/05_2RrWYWaBy0E_Strength_Stalling_In_Perimenopause_A_30_Minu.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=2RrWYWaBy0E"
+        },
+        {
+          "id": "stacy-sims__06_ZE1CZgWSb4A_Pilates_Or_Lifting_Why_They_Work_Together_Dr",
+          "label": "Pilates Or Lifting? Why They Work Together | Dr. Stacy Sims",
+          "creator": "Dr. Stacy Sims (Strength & Longevity Filtered)",
+          "webUrl": "/thumbnails/inspo/stacy-sims/06_ZE1CZgWSb4A_Pilates_Or_Lifting_Why_They_Work_Together_Dr.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/stacy-sims/06_ZE1CZgWSb4A_Pilates_Or_Lifting_Why_They_Work_Together_Dr.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=ZE1CZgWSb4A"
+        },
+        {
+          "id": "stacy-sims__07_Zb2aYQnXrvA_How_Much_Protein_Women_May_Need_After_Traini",
+          "label": "How Much Protein Women May Need After Training | Dr. Stacy Sims",
+          "creator": "Dr. Stacy Sims (Strength & Longevity Filtered)",
+          "webUrl": "/thumbnails/inspo/stacy-sims/07_Zb2aYQnXrvA_How_Much_Protein_Women_May_Need_After_Traini.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/stacy-sims/07_Zb2aYQnXrvA_How_Much_Protein_Women_May_Need_After_Traini.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=Zb2aYQnXrvA"
+        },
+        {
+          "id": "stacy-sims__08_sSs6jO328jc_Under_Eating_In_Perimenopause_May_Keep_Belly",
+          "label": "Under-Eating In Perimenopause May Keep Belly Fat On | Dr. Stacy Sims",
+          "creator": "Dr. Stacy Sims (Strength & Longevity Filtered)",
+          "webUrl": "/thumbnails/inspo/stacy-sims/08_sSs6jO328jc_Under_Eating_In_Perimenopause_May_Keep_Belly.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/stacy-sims/08_sSs6jO328jc_Under_Eating_In_Perimenopause_May_Keep_Belly.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=sSs6jO328jc"
+        },
+        {
+          "id": "stacy-sims__09_nj6T9DEruTk_Are_Your_Training_Zones_Built_For_Men_Dr_Sta",
+          "label": "Are Your Training Zones Built For Men? | Dr. Stacy Sims",
+          "creator": "Dr. Stacy Sims (Strength & Longevity Filtered)",
+          "webUrl": "/thumbnails/inspo/stacy-sims/09_nj6T9DEruTk_Are_Your_Training_Zones_Built_For_Men_Dr_Sta.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/stacy-sims/09_nj6T9DEruTk_Are_Your_Training_Zones_Built_For_Men_Dr_Sta.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=nj6T9DEruTk"
+        },
+        {
+          "id": "stacy-sims__10_1_sb6hCg4CQ_Mild_Menopause_Symptoms_Do_You_Need_MHT_Dr_S",
+          "label": "Mild Menopause Symptoms? Do You Need MHT? | Dr. Stacy Sims",
+          "creator": "Dr. Stacy Sims (Strength & Longevity Filtered)",
+          "webUrl": "/thumbnails/inspo/stacy-sims/10_1_sb6hCg4CQ_Mild_Menopause_Symptoms_Do_You_Need_MHT_Dr_S.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/stacy-sims/10_1_sb6hCg4CQ_Mild_Menopause_Symptoms_Do_You_Need_MHT_Dr_S.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=1_sb6hCg4CQ"
+        },
+        {
+          "id": "stacy-sims__11_kqYDJS3PZzE_Why_Sleep_In_Perimenopause_May_Start_In_The_",
+          "label": "Why Sleep In Perimenopause May Start In The Morning | Dr. Stacy Sims",
+          "creator": "Dr. Stacy Sims (Strength & Longevity Filtered)",
+          "webUrl": "/thumbnails/inspo/stacy-sims/11_kqYDJS3PZzE_Why_Sleep_In_Perimenopause_May_Start_In_The_.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/stacy-sims/11_kqYDJS3PZzE_Why_Sleep_In_Perimenopause_May_Start_In_The_.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=kqYDJS3PZzE"
+        },
+        {
+          "id": "stacy-sims__12_uvU5zpWYkEo_Dr_Stacy_Sims_Testing_AI_On_The_90_Minute_Ca",
+          "label": "Dr. Stacy Sims: Testing AI On The 90 Minute Caffeine Claim",
+          "creator": "Dr. Stacy Sims (Strength & Longevity Filtered)",
+          "webUrl": "/thumbnails/inspo/stacy-sims/12_uvU5zpWYkEo_Dr_Stacy_Sims_Testing_AI_On_The_90_Minute_Ca.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/stacy-sims/12_uvU5zpWYkEo_Dr_Stacy_Sims_Testing_AI_On_The_90_Minute_Ca.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=uvU5zpWYkEo"
+        }
+      ]
+    },
+    {
+      "id": "william-li",
+      "title": "Dr. William Li (Filtered)",
+      "subtitle": "Visceral Fat & Food-as-Medicine Hooks (No Cancer Topics)",
+      "items": [
+        {
+          "id": "william-li__01_3_FsaYSPv1A_12_Anti_Inflammatory_Foods_For_More_Energy_L",
+          "label": "12 Anti-Inflammatory Foods For More Energy, Less Pain & Better Health in 2027 I Dr. William Li",
+          "creator": "Dr. William Li (Non-Cancer Filtered)",
+          "webUrl": "/thumbnails/inspo/william-li/01_3_FsaYSPv1A_12_Anti_Inflammatory_Foods_For_More_Energy_L.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/william-li/01_3_FsaYSPv1A_12_Anti_Inflammatory_Foods_For_More_Energy_L.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=3_FsaYSPv1A"
+        },
+        {
+          "id": "william-li__02_PghRTrC7czc_Scientifically_Proven_To_Boost_Your_Testoste",
+          "label": "Scientifically Proven ... To Boost Your Testosterone Naturally I Dr. William Li",
+          "creator": "Dr. William Li (Non-Cancer Filtered)",
+          "webUrl": "/thumbnails/inspo/william-li/02_PghRTrC7czc_Scientifically_Proven_To_Boost_Your_Testoste.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/william-li/02_PghRTrC7czc_Scientifically_Proven_To_Boost_Your_Testoste.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=PghRTrC7czc"
+        },
+        {
+          "id": "william-li__03_9xp03KhBsUA_This_ONE_FOOD_Kills_Inflammation_So_Fast_You",
+          "label": "This ONE FOOD Kills Inflammation So Fast Your DNA Starts Repairing Itself I Dr. William Li",
+          "creator": "Dr. William Li (Non-Cancer Filtered)",
+          "webUrl": "/thumbnails/inspo/william-li/03_9xp03KhBsUA_This_ONE_FOOD_Kills_Inflammation_So_Fast_You.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/william-li/03_9xp03KhBsUA_This_ONE_FOOD_Kills_Inflammation_So_Fast_You.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=9xp03KhBsUA"
+        },
+        {
+          "id": "william-li__04_MY3lxKSIY9A_THIS_One_Drink_BOOSTS_Nitric_Oxide_So_Fast_I",
+          "label": "THIS One Drink BOOSTS Nitric Oxide So Fast It Reverses High Blood Pressure I Dr. William Li",
+          "creator": "Dr. William Li (Non-Cancer Filtered)",
+          "webUrl": "/thumbnails/inspo/william-li/04_MY3lxKSIY9A_THIS_One_Drink_BOOSTS_Nitric_Oxide_So_Fast_I.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/william-li/04_MY3lxKSIY9A_THIS_One_Drink_BOOSTS_Nitric_Oxide_So_Fast_I.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=MY3lxKSIY9A"
+        },
+        {
+          "id": "william-li__05_SHFnSTkJbow_This_ONE_FOOD_Stops_Weight_Gain_Balances_Hor",
+          "label": "This ONE FOOD Stops Weight Gain & Balances Hormones In Menopause I Dr. William Li",
+          "creator": "Dr. William Li (Non-Cancer Filtered)",
+          "webUrl": "/thumbnails/inspo/william-li/05_SHFnSTkJbow_This_ONE_FOOD_Stops_Weight_Gain_Balances_Hor.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/william-li/05_SHFnSTkJbow_This_ONE_FOOD_Stops_Weight_Gain_Balances_Hor.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=SHFnSTkJbow"
+        },
+        {
+          "id": "william-li__06_Yd8aw0HeTm8_THIS_One_Food_BOOSTS_Blood_Flow_So_Fast_Your",
+          "label": "THIS One Food BOOSTS Blood Flow So Fast Your Skin & Hair Start Looking Younger | Dr. William Li",
+          "creator": "Dr. William Li (Non-Cancer Filtered)",
+          "webUrl": "/thumbnails/inspo/william-li/06_Yd8aw0HeTm8_THIS_One_Food_BOOSTS_Blood_Flow_So_Fast_Your.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/william-li/06_Yd8aw0HeTm8_THIS_One_Food_BOOSTS_Blood_Flow_So_Fast_Your.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=Yd8aw0HeTm8"
+        },
+        {
+          "id": "william-li__07_FysFzPpzMj4_The_REAL_Cause_of_Inflammation_You_NEED_To_K",
+          "label": "The REAL Cause of Inflammation You NEED To Know I Dr. William Li",
+          "creator": "Dr. William Li (Non-Cancer Filtered)",
+          "webUrl": "/thumbnails/inspo/william-li/07_FysFzPpzMj4_The_REAL_Cause_of_Inflammation_You_NEED_To_K.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/william-li/07_FysFzPpzMj4_The_REAL_Cause_of_Inflammation_You_NEED_To_K.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=FysFzPpzMj4"
+        },
+        {
+          "id": "william-li__08_ybfLiRoOdt4_2_Things_That_Destroy_Visceral_Fat_and_Regro",
+          "label": "2 Things That Destroy Visceral Fat and Regrow Stem Cells FAST I Dr. William Li",
+          "creator": "Dr. William Li (Non-Cancer Filtered)",
+          "webUrl": "/thumbnails/inspo/william-li/08_ybfLiRoOdt4_2_Things_That_Destroy_Visceral_Fat_and_Regro.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/william-li/08_ybfLiRoOdt4_2_Things_That_Destroy_Visceral_Fat_and_Regro.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=ybfLiRoOdt4"
+        },
+        {
+          "id": "william-li__09_AlLGzNDobzM_If_YOU_Eat_Eggs_You_NEED_To_See_This_I_Dr_Wi",
+          "label": "If YOU Eat Eggs, You NEED To See This! I Dr. William Li",
+          "creator": "Dr. William Li (Non-Cancer Filtered)",
+          "webUrl": "/thumbnails/inspo/william-li/09_AlLGzNDobzM_If_YOU_Eat_Eggs_You_NEED_To_See_This_I_Dr_Wi.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/william-li/09_AlLGzNDobzM_If_YOU_Eat_Eggs_You_NEED_To_See_This_I_Dr_Wi.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=AlLGzNDobzM"
+        },
+        {
+          "id": "william-li__10_OZNF5ssWcBc_Try_It_For_1_Day_Most_Effective_Way_To_BOOST",
+          "label": "\"Try It For 1 Day\" - Most Effective Way To BOOST NITRIC OXIDE & REVERSE AGING! | Dr. William Li",
+          "creator": "Dr. William Li (Non-Cancer Filtered)",
+          "webUrl": "/thumbnails/inspo/william-li/10_OZNF5ssWcBc_Try_It_For_1_Day_Most_Effective_Way_To_BOOST.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/william-li/10_OZNF5ssWcBc_Try_It_For_1_Day_Most_Effective_Way_To_BOOST.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=OZNF5ssWcBc"
+        },
+        {
+          "id": "william-li__11_1OzZgAosJGU_1_TBSP_a_Day_Burns_Visceral_Fat_End_Inflamma",
+          "label": "1 TBSP a Day...Burns Visceral Fat & End Inflammation FAST | Dr. William Li",
+          "creator": "Dr. William Li (Non-Cancer Filtered)",
+          "webUrl": "/thumbnails/inspo/william-li/11_1OzZgAosJGU_1_TBSP_a_Day_Burns_Visceral_Fat_End_Inflamma.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/william-li/11_1OzZgAosJGU_1_TBSP_a_Day_Burns_Visceral_Fat_End_Inflamma.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=1OzZgAosJGU"
+        },
+        {
+          "id": "william-li__12_Vq7WHlv9rC0_Try_It_For_30_Seconds_Most_Effective_Way_To_",
+          "label": "“Try It For 30 Seconds!” - Most Effective Way To Reset Your Vagus Nerve I Dr. William Li",
+          "creator": "Dr. William Li (Non-Cancer Filtered)",
+          "webUrl": "/thumbnails/inspo/william-li/12_Vq7WHlv9rC0_Try_It_For_30_Seconds_Most_Effective_Way_To_.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/william-li/12_Vq7WHlv9rC0_Try_It_For_30_Seconds_Most_Effective_Way_To_.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=Vq7WHlv9rC0"
+        }
+      ]
+    },
+    {
+      "id": "zoe-science",
+      "title": "ZOE Science & Nutrition",
+      "subtitle": "Clean Editorial Science & Gut/GLP-1 Graphics",
+      "items": [
+        {
+          "id": "zoe-science__01_CnUJRYHBd2U_The_8_everyday_things_that_reduce_inflammati",
+          "label": "The 8 everyday things that reduce inflammation - and how to get more of them",
+          "creator": "ZOE Science & Nutrition",
+          "webUrl": "/thumbnails/inspo/zoe-science/01_CnUJRYHBd2U_The_8_everyday_things_that_reduce_inflammati.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/zoe-science/01_CnUJRYHBd2U_The_8_everyday_things_that_reduce_inflammati.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=CnUJRYHBd2U"
+        },
+        {
+          "id": "zoe-science__02_EN0BwlSGAjM_You_may_never_buy_sourdough_again_after_watc",
+          "label": "You may never buy sourdough again after watching this (Try this gut-friendly bread instead!)",
+          "creator": "ZOE Science & Nutrition",
+          "webUrl": "/thumbnails/inspo/zoe-science/02_EN0BwlSGAjM_You_may_never_buy_sourdough_again_after_watc.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/zoe-science/02_EN0BwlSGAjM_You_may_never_buy_sourdough_again_after_watc.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=EN0BwlSGAjM"
+        },
+        {
+          "id": "zoe-science__03_Nx_CY1C174w_STOP_relying_on_pills_alone_for_pain_Do_this",
+          "label": "STOP relying on pills alone for pain! Do this 60-second exercise for FAST relief",
+          "creator": "ZOE Science & Nutrition",
+          "webUrl": "/thumbnails/inspo/zoe-science/03_Nx_CY1C174w_STOP_relying_on_pills_alone_for_pain_Do_this.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/zoe-science/03_Nx_CY1C174w_STOP_relying_on_pills_alone_for_pain_Do_this.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=Nx_CY1C174w"
+        },
+        {
+          "id": "zoe-science__04_ZP_buVujEWw_Stanford_doctor_This_is_the_secret_to_fighti",
+          "label": "Stanford doctor: This is the secret to fighting silent inflammation and cutting chronic disease risk",
+          "creator": "ZOE Science & Nutrition",
+          "webUrl": "/thumbnails/inspo/zoe-science/04_ZP_buVujEWw_Stanford_doctor_This_is_the_secret_to_fighti.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/zoe-science/04_ZP_buVujEWw_Stanford_doctor_This_is_the_secret_to_fighti.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=ZP_buVujEWw"
+        },
+        {
+          "id": "zoe-science__05_0C0vxbdk8k0_Stop_dieting_The_best_method_for_fat_loss_wi",
+          "label": "Stop dieting! The best method for fat loss without feeling hungry",
+          "creator": "ZOE Science & Nutrition",
+          "webUrl": "/thumbnails/inspo/zoe-science/05_0C0vxbdk8k0_Stop_dieting_The_best_method_for_fat_loss_wi.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/zoe-science/05_0C0vxbdk8k0_Stop_dieting_The_best_method_for_fat_loss_wi.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=0C0vxbdk8k0"
+        },
+        {
+          "id": "zoe-science__06_WD0QvfMu_-w_How_to_NOT_get_sick_this_winter_3_foods_to_f",
+          "label": "How to NOT get sick this winter - 3 foods to fight colds, beat flu & protect your immune system",
+          "creator": "ZOE Science & Nutrition",
+          "webUrl": "/thumbnails/inspo/zoe-science/06_WD0QvfMu_-w_How_to_NOT_get_sick_this_winter_3_foods_to_f.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/zoe-science/06_WD0QvfMu_-w_How_to_NOT_get_sick_this_winter_3_foods_to_f.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=WD0QvfMu_-w"
+        },
+        {
+          "id": "zoe-science__07_YwarijxhfTU_Top_Nutritionist_My_daily_routine_for_health",
+          "label": "Top Nutritionist: My daily routine for health and longevity",
+          "creator": "ZOE Science & Nutrition",
+          "webUrl": "/thumbnails/inspo/zoe-science/07_YwarijxhfTU_Top_Nutritionist_My_daily_routine_for_health.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/zoe-science/07_YwarijxhfTU_Top_Nutritionist_My_daily_routine_for_health.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=YwarijxhfTU"
+        },
+        {
+          "id": "zoe-science__08_FSkQqwTcJZY_Top_heart_doctor_Don_t_learn_this_too_late_5",
+          "label": "Top heart doctor: Don't learn this too late! 5 foods you MUST eat to live longer",
+          "creator": "ZOE Science & Nutrition",
+          "webUrl": "/thumbnails/inspo/zoe-science/08_FSkQqwTcJZY_Top_heart_doctor_Don_t_learn_this_too_late_5.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/zoe-science/08_FSkQqwTcJZY_Top_heart_doctor_Don_t_learn_this_too_late_5.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=FSkQqwTcJZY"
+        },
+        {
+          "id": "zoe-science__09_poGRuEJCQzk_The_real_reason_you_re_always_tired_4_fixes_",
+          "label": "The real reason you're always tired - 4 fixes to boost energy and beat brain fog",
+          "creator": "ZOE Science & Nutrition",
+          "webUrl": "/thumbnails/inspo/zoe-science/09_poGRuEJCQzk_The_real_reason_you_re_always_tired_4_fixes_.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/zoe-science/09_poGRuEJCQzk_The_real_reason_you_re_always_tired_4_fixes_.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=poGRuEJCQzk"
+        },
+        {
+          "id": "zoe-science__10_mOC-6_xj4aw_Losing_muscle_Protein_isn_t_enough_do_THIS_3",
+          "label": "Losing muscle? Protein isn’t enough (do THIS 3x a week instead)",
+          "creator": "ZOE Science & Nutrition",
+          "webUrl": "/thumbnails/inspo/zoe-science/10_mOC-6_xj4aw_Losing_muscle_Protein_isn_t_enough_do_THIS_3.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/zoe-science/10_mOC-6_xj4aw_Losing_muscle_Protein_isn_t_enough_do_THIS_3.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=mOC-6_xj4aw"
+        },
+        {
+          "id": "zoe-science__11_wRfA23tcaF4_The_truth_about_chronic_inflammation_fatigue",
+          "label": "The truth about chronic inflammation, fatigue, pain - and 7 ways to fix it",
+          "creator": "ZOE Science & Nutrition",
+          "webUrl": "/thumbnails/inspo/zoe-science/11_wRfA23tcaF4_The_truth_about_chronic_inflammation_fatigue.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/zoe-science/11_wRfA23tcaF4_The_truth_about_chronic_inflammation_fatigue.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=wRfA23tcaF4"
+        },
+        {
+          "id": "zoe-science__12_17qzVH0Sbpc_The_most_harmful_foods_you_should_never_eat_",
+          "label": "The most harmful foods you should never eat - 6 foods to eat instead",
+          "creator": "ZOE Science & Nutrition",
+          "webUrl": "/thumbnails/inspo/zoe-science/12_17qzVH0Sbpc_The_most_harmful_foods_you_should_never_eat_.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/zoe-science/12_17qzVH0Sbpc_The_most_harmful_foods_you_should_never_eat_.jpg",
+          "sourceUrl": "https://www.youtube.com/watch?v=17qzVH0Sbpc"
+        }
+      ]
+    }
+  ]
+}

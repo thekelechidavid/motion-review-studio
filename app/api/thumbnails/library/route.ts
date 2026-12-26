@@ -140,6 +140,20 @@ function readHistory(publicDir: string) {
   }
 }
 
+function readReferenceCatalog(publicDir: string) {
+  const catPath = path.join(publicDir, "thumbnails", "inspo", "catalog.json");
+  if (!fs.existsSync(catPath)) return [];
+  try {
+    const parsed = JSON.parse(fs.readFileSync(catPath, "utf-8"));
+    return Array.isArray(parsed?.groups) ? parsed.groups : [];
+  } catch {
+    return [];
+  }
+}
+
+const OBSIDIAN_CANVAS_FILE =
+  "C:\\Users\\Windows\\Documents\\Dave's-Agent-OS\\05 - Canvases\\Dr Kaka Thumbnails\\01-Dr-Kaka-Reference-Thumbnails.canvas";
+
 export async function GET() {
   const publicDir = path.join(process.cwd(), "public");
   return NextResponse.json({
@@ -147,5 +161,7 @@ export async function GET() {
     characters: scanCharacters(publicDir),
     brandPresets: CLIENT_BRAND_PRESETS,
     sessions: readHistory(publicDir),
+    referenceGroups: readReferenceCatalog(publicDir),
+    obsidianCanvasPath: fs.existsSync(OBSIDIAN_CANVAS_FILE) ? OBSIDIAN_CANVAS_FILE : null,
   });
 }

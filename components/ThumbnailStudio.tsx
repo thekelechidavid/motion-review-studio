@@ -23,6 +23,10 @@ import {
   History,
   X,
   Volume2,
+  Search,
+  Maximize2,
+  Save,
+  FolderOpen,
 } from "lucide-react";
 
 interface PaletteColor {
@@ -61,6 +65,36 @@ interface ReferenceAsset {
   name: string;
   src: string;
   note: string;
+  creator?: string;
+  obsidianPath?: string;
+  sourceUrl?: string;
+}
+
+interface CatalogRefItem {
+  id: string;
+  label: string;
+  creator: string;
+  webUrl: string;
+  obsidianPath: string;
+  sourceUrl?: string;
+}
+
+interface CatalogRefGroup {
+  id: string;
+  title: string;
+  subtitle: string;
+  items: CatalogRefItem[];
+}
+
+interface SavedConceptBrief {
+  id: string;
+  sessionTitle: string;
+  clientName: string;
+  aspectRatio: string;
+  prompt: string;
+  referenceImages: ReferenceAsset[];
+  characterImages: CharacterAsset[];
+  updatedAt: string;
 }
 
 interface CustomBrandFile {
@@ -135,6 +169,9 @@ export default function ThumbnailStudio() {
   const [savedCharacters, setSavedCharacters] = useState<CharacterAsset[]>([]);
   const [brandPresets, setBrandPresets] = useState<BrandPreset[]>([]);
   const [sessions, setSessions] = useState<ThumbnailSession[]>([]);
+  const [referenceGroups, setReferenceGroups] = useState<CatalogRefGroup[]>([]);
+  const [obsidianCanvasPath, setObsidianCanvasPath] = useState<string | null>(null);
+  const [savedBriefs, setSavedBriefs] = useState<SavedConceptBrief[]>([]);
   const [loadingLib, setLoadingLib] = useState(true);
 
   // Composer State
@@ -148,6 +185,11 @@ export default function ThumbnailStudio() {
   // References & Characters
   const [referenceImages, setReferenceImages] = useState<ReferenceAsset[]>([]);
   const [characterImages, setCharacterImages] = useState<CharacterAsset[]>([]);
+  const [showRefModal, setShowRefModal] = useState(false);
+  const [activeRefTab, setActiveRefTab] = useState("all");
+  const [refSearch, setRefSearch] = useState("");
+  const [lightboxUrl, setLightboxUrl] = useState<string | null>(null);
+  const [briefSaveStatus, setBriefSaveStatus] = useState<string | null>(null);
 
   // Client Branding & Skills
   const [selectedPresetId, setSelectedPresetId] = useState("dr-kaka");
@@ -187,12 +229,29 @@ export default function ThumbnailStudio() {
       const savedSessions = localStorage.getItem("thumb_studio_sessions_v1");
       if (savedSessions) localSessions = JSON.parse(savedSessions);
     } catch {}
-    fetch("/api/thumbnails/library")
-      .then((r) => r.json())
-      .then((data) => {
+    Promise.all([
+      fetch("/api/thumbnails/library").then((r) => r.json()),
+      fetch("/api/thumbnails/brief").then((r) => r.json()).catch(() => ({ briefs: [] })),
+    ])
+      .then(([data, briefData]) => {
         setSkills(data.skills || []);
         setSavedCharacters(data.characters || []);
         setBrandPresets(data.brandPresets || []);
+        setReferenceGroups(data.referenceGroups || []);
+        setObsidianCanvasPath(data.obsidianCanvasPath || null);
+
+        let localBriefs: SavedConceptBrief[] = [];
+        try {
+          const rawB = localStorage.getItem("thumb_studio_concept_briefs_v1");
+          if (rawB) localBriefs = JSON.parse(rawB);
+        } catch {}
+        const serverBriefs: SavedConceptBrief[] = briefData?.briefs || [];
+        const bMap = new Map<string, SavedConceptBrief>();
+        for (const b of serverBriefs) bMap.set(b.id, b);
+        for (const b of localBriefs) {
+          if (!bMap.has(b.id)) bMap.set(b.id, b);
+        }
+        setSavedBriefs(Array.from(bMap.values()));
 
         const serverSessions: ThumbnailSession[] = data.sessions || [];
         const mergedMap = new Map<string, ThumbnailSession>();
@@ -245,6 +304,111 @@ export default function ThumbnailStudio() {
     activeSession?.versions?.find((v) => v.id === activeVersionId) ||
     activeSession?.versions?.[activeSession.versions.length - 1] ||
     null;
+
+  const toggleVaultReference = (item: CatalogRefItem) => {
+    setReferenceImages((prev) => {
+      const exists = prev.some((x) => x.id === item.id || x.src === item.webUrl);
+      if (exists) {
+        return prev.filter((x) => x.id !== item.id && x.src !== item.webUrl);
+      }
+      return [
+        ...prev,
+        {
+          id: item.id,
+          name: item.label,
+          src: item.webUrl,
+          note: "Layout, framing & visual hook reference",
+          creator: item.creator,
+          obsidianPath: item.obsidianPath,
+          sourceUrl: item.sourceUrl,
+        },
+      ];
+    });
+  };
+
+  const totalVaultRefs = referenceGroups.reduce((acc, g) => acc + g.items.length, 0);
+
+  const visibleCatalogItems = (() => {
+    const q = refSearch.trim().toLowerCase();
+    const pool =
+      activeRefTab === "all"
+        ? referenceGroups.flatMap((g) => g.items)
+        : referenceGroups.find((g) => g.id === activeRefTab)?.items || [];
+    if (!q) return pool;
+    return pool.filter(
+      (it) =>
+        it.label.toLowerCase().includes(q) ||
+        it.creator.toLowerCase().includes(q) ||
+        it.id.toLowerCase().includes(q)
+    );
+  })();
+
+  const saveConceptBrief = async () => {
+    if (!prompt.trim() && referenceImages.length === 0) {
+      setErrorMsg("Add a concept description or pick at least one reference image first.");
+      return;
+    }
+    setErrorMsg(null);
+    setBriefSaveStatus("Saving...");
+    const skillNames = skills.filter((s) => selectedSkillIds.includes(s.id)).map((s) => s.name);
+    let md = `# Thumbnail Concept Plan: ${sessionTitle.trim() || "Untitled"}\n`;
+    md += `- Client: ${clientName} | Format: ${aspectRatio}\n\n`;
+    md += `## Concept Description\n${prompt.trim() || "(None)"}\n\n`;
+    if (referenceImages.length > 0) {
+      md += `## Selected Reference Images (${referenceImages.length})\n`;
+      referenceImages.forEach((r, idx) => {
+        md += `${idx + 1}. **${r.name}** (${r.creator || "Uploaded"}) — Role: ${r.note}`;
+        if (r.obsidianPath) md += ` | Obsidian: \`${r.obsidianPath}\``;
+        md += `\n`;
+      });
+      md += `\n`;
+    }
+    if (characterImages.length > 0) {
+      md += `## Subject / Character Frames\n`;
+      characterImages.forEach((c) => {
+        md += `- ${c.label} (\`${c.src.startsWith("data:") ? "uploaded inline image" : c.src}\`)\n`;
+      });
+    }
+
+    try {
+      const res = await fetch("/api/thumbnails/brief", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          sessionTitle: sessionTitle.trim() || "Dr Kaka Thumbnail Concept",
+          clientName,
+          aspectRatio,
+          prompt,
+          referenceImages,
+          characterImages,
+          brandConfig: { clientName, primaryFont, secondaryFont, typographyRules, palette },
+          selectedSkillNames: skillNames,
+          markdown: md,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Failed to save brief");
+      setSavedBriefs(data.briefs || []);
+      try {
+        localStorage.setItem("thumb_studio_concept_briefs_v1", JSON.stringify(data.briefs || []));
+      } catch {}
+      setBriefSaveStatus(data.diskSaved ? "Saved to Studio + Obsidian" : "Saved in Browser");
+      setTimeout(() => setBriefSaveStatus(null), 3500);
+    } catch (e: any) {
+      setErrorMsg(e?.message || "Failed to save brief");
+      setBriefSaveStatus(null);
+    }
+  };
+
+  const loadConceptBrief = (b: SavedConceptBrief) => {
+    setSessionTitle(b.sessionTitle || "");
+    setPrompt(b.prompt || "");
+    if (b.aspectRatio) setAspectRatio(b.aspectRatio);
+    setReferenceImages(Array.isArray(b.referenceImages) ? b.referenceImages : []);
+    if (Array.isArray(b.characterImages) && b.characterImages.length > 0) {
+      setCharacterImages(b.characterImages);
+    }
+  };
 
   // Reference Images Upload
   const handleReferenceUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -557,38 +721,122 @@ export default function ThumbnailStudio() {
                   </div>
                 )}
               </div>
+
+              {savedBriefs.length > 0 && (
+                <div className="pt-1 border-t border-white/[0.06] space-y-1.5">
+                  <div className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
+                    Saved Thumbnail Concept Plans (1-Click Reload)
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {savedBriefs.slice(0, 6).map((b) => (
+                      <button
+                        key={b.id}
+                        type="button"
+                        onClick={() => loadConceptBrief(b)}
+                        className="px-2 py-1 rounded-lg bg-[#090A0C] hover:bg-white/[0.08] border border-white/[0.08] text-[10px] text-zinc-300 flex items-center gap-1.5"
+                      >
+                        <FolderOpen className="w-3 h-3 text-[#D4FF00]" />
+                        <span className="max-w-[160px] truncate">{b.sessionTitle}</span>
+                        <span className="text-zinc-500">({b.referenceImages?.length || 0} refs)</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
             </section>
 
-            {/* 2. Reference Images (Style / Layout) */}
+            {/* 2. Reference Images (Obsidian Bank + Custom Uploads) */}
             <section className="rounded-2xl bg-[#111318] border border-white/[0.07] p-4 space-y-3">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-xs font-bold uppercase tracking-wider text-zinc-300 flex items-center gap-2">
                   <ImageIcon className="w-3.5 h-3.5 text-[#D4FF00]" />
                   2. Reference Images ({referenceImages.length})
                 </h2>
-                <label className="cursor-pointer flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.07] hover:bg-white/[0.14] text-xs font-medium text-white border border-white/[0.1]">
-                  <Upload className="w-3.5 h-3.5 text-[#D4FF00]" /> Add References
-                  <input type="file" accept="image/*" multiple className="hidden" onChange={handleReferenceUpload} />
-                </label>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setRefSearch("");
+                      setShowRefModal(true);
+                    }}
+                    className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#155E47]/50 hover:bg-[#155E47]/80 text-xs font-semibold text-white border border-[#155E47]"
+                  >
+                    <Sparkles className="w-3.5 h-3.5 text-[#D4FF00]" />
+                    Obsidian Bank ({totalVaultRefs})
+                  </button>
+                  <label className="cursor-pointer flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/[0.07] hover:bg-white/[0.14] text-xs font-medium text-white border border-white/[0.1]">
+                    <Upload className="w-3.5 h-3.5 text-[#D4FF00]" /> Upload
+                    <input type="file" accept="image/*" multiple className="hidden" onChange={handleReferenceUpload} />
+                  </label>
+                </div>
               </div>
 
               {referenceImages.length === 0 ? (
-                <label className="cursor-pointer flex flex-col items-center justify-center py-5 rounded-xl border border-dashed border-white/[0.12] bg-[#090A0C]/60 hover:border-[#D4FF00]/40 transition-colors text-center px-4">
-                  <Upload className="w-5 h-5 text-zinc-500 mb-1.5" />
-                  <span className="text-xs text-zinc-400">Upload 1 or multiple reference thumbnails for layout, lighting & energy</span>
-                  <input type="file" accept="image/*" multiple className="hidden" onChange={handleReferenceUpload} />
-                </label>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setRefSearch("");
+                      setShowRefModal(true);
+                    }}
+                    className="flex flex-col items-center justify-center py-4 rounded-xl border border-dashed border-[#155E47]/70 bg-[#155E47]/15 hover:bg-[#155E47]/25 transition-colors text-center px-3"
+                  >
+                    <Sparkles className="w-5 h-5 text-[#D4FF00] mb-1.5" />
+                    <span className="text-xs font-semibold text-white">Pick from Dr. Kaka Obsidian Vault</span>
+                    <span className="text-[10px] text-zinc-400 mt-0.5">
+                      {totalVaultRefs} curated refs (Mike Diamonds, William Li, ZOE, Stacy Sims...)
+                    </span>
+                  </button>
+                  <label className="cursor-pointer flex flex-col items-center justify-center py-4 rounded-xl border border-dashed border-white/[0.12] bg-[#090A0C]/60 hover:border-[#D4FF00]/40 transition-colors text-center px-3">
+                    <Upload className="w-5 h-5 text-zinc-500 mb-1.5" />
+                    <span className="text-xs font-medium text-zinc-300">Upload Local Reference</span>
+                    <span className="text-[10px] text-zinc-500 mt-0.5">Any custom screenshot or PSD export</span>
+                    <input type="file" accept="image/*" multiple className="hidden" onChange={handleReferenceUpload} />
+                  </label>
+                </div>
               ) : (
-                <div className="grid grid-cols-2 gap-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {referenceImages.map((ref) => (
                     <div key={ref.id} className="rounded-xl bg-[#090A0C] border border-white/[0.08] p-2 space-y-1.5 relative group">
                       <button
                         onClick={() => setReferenceImages((p) => p.filter((x) => x.id !== ref.id))}
-                        className="absolute top-1.5 right-1.5 p-1 rounded-md bg-black/75 text-zinc-300 hover:text-red-400 opacity-0 group-hover:opacity-100 transition-opacity"
+                        className="absolute top-2 right-2 z-10 p-1 rounded-md bg-black/80 text-zinc-300 hover:text-red-400 opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Remove reference"
                       >
                         <X className="w-3 h-3" />
                       </button>
-                      <img src={ref.src} alt={ref.name} className="w-full h-24 object-cover rounded-lg" />
+                      <div className="relative">
+                        <img
+                          src={ref.src}
+                          alt={ref.name}
+                          onClick={() => setLightboxUrl(ref.src)}
+                          className="w-full h-24 object-cover rounded-lg cursor-zoom-in"
+                        />
+                        {ref.creator && (
+                          <span className="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-black/80 text-[9px] font-medium text-[#D4FF00] max-w-[90%] truncate">
+                            {ref.creator}
+                          </span>
+                        )}
+                      </div>
+                      <div className="text-[10px] text-zinc-300 font-medium truncate" title={ref.name}>
+                        {ref.name}
+                      </div>
+                      <div className="flex flex-wrap gap-1">
+                        {["Layout", "Text & Contrast", "Metaphor", "Mood"].map((tag) => (
+                          <button
+                            key={tag}
+                            type="button"
+                            onClick={() =>
+                              setReferenceImages((p) =>
+                                p.map((x) => (x.id === ref.id ? { ...x, note: `${tag} reference` } : x))
+                              )
+                            }
+                            className="px-1.5 py-0.5 rounded bg-[#111318] hover:bg-white/[0.1] text-[9px] text-zinc-400 border border-white/[0.06]"
+                          >
+                            {tag}
+                          </button>
+                        ))}
+                      </div>
                       <input
                         type="text"
                         value={ref.note}
@@ -597,8 +845,8 @@ export default function ThumbnailStudio() {
                             p.map((x) => (x.id === ref.id ? { ...x, note: e.target.value } : x))
                           )
                         }
-                        placeholder="Role (e.g. Layout, Text style)"
-                        className="w-full px-2 py-1 rounded bg-[#111318] border border-white/[0.06] text-[10px] text-zinc-300 focus:outline-none"
+                        placeholder="Why this reference? (e.g. Layout, Text contrast)"
+                        className="w-full px-2 py-1 rounded bg-[#111318] border border-white/[0.06] text-[10px] text-zinc-300 focus:outline-none focus:border-[#D4FF00]/50"
                       />
                     </div>
                   ))}
@@ -923,17 +1171,27 @@ export default function ThumbnailStudio() {
                 )}
               </button>
 
-              <button
-                type="button"
-                onClick={() => {
-                  setAntigravityMode(activeVersion && refinePrompt.trim() ? "refine" : "create");
-                  setIsAntigravityModalOpen(true);
-                }}
-                className="w-full py-2.5 rounded-xl bg-[#14171E] hover:bg-[#1B202A] text-zinc-200 font-semibold text-xs border border-white/[0.1] flex items-center justify-center gap-2 transition-colors"
-              >
-                <Sparkles className="w-3.5 h-3.5 text-[#D4FF00]" />
-                <span>Send Brief to Antigravity (No API Billing)</span>
-              </button>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={saveConceptBrief}
+                  className="py-2.5 px-3 rounded-xl bg-[#155E47]/40 hover:bg-[#155E47]/70 text-white font-semibold text-xs border border-[#155E47] flex items-center justify-center gap-1.5 transition-colors"
+                >
+                  <Save className="w-3.5 h-3.5 text-[#D4FF00]" />
+                  <span>{briefSaveStatus || "Save Concept Plan"}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAntigravityMode(activeVersion && refinePrompt.trim() ? "refine" : "create");
+                    setIsAntigravityModalOpen(true);
+                  }}
+                  className="py-2.5 px-3 rounded-xl bg-[#14171E] hover:bg-[#1B202A] text-zinc-200 font-semibold text-xs border border-white/[0.1] flex items-center justify-center gap-1.5 transition-colors"
+                >
+                  <Sparkles className="w-3.5 h-3.5 text-[#D4FF00]" />
+                  <span>Send Brief to Antigravity</span>
+                </button>
+              </div>
             </section>
           </div>
 
@@ -1171,11 +1429,163 @@ export default function ThumbnailStudio() {
             .map((s) => s.name),
           uploadedFontNames: uploadedFonts.map((f) => f.name),
           customBrandDocNames: customBrandFiles.map((b) => b.name),
-          referenceNotes: referenceImages.map((r) => ({ name: r.name, note: r.note })),
+          referenceNotes: referenceImages.map((r) => ({
+            name: r.name,
+            note: r.note,
+            creator: r.creator,
+            obsidianPath: r.obsidianPath,
+            webUrl: r.src.startsWith("data:") ? "(inline upload)" : r.src,
+          })),
           characterLabels: characterImages.map((c) => c.label),
           baseThumbnailUrl: antigravityMode === "refine" ? activeVersion?.imageUrl : null,
         }}
       />
+
+      {/* Dr. Kaka Obsidian Reference Thumbnail Picker Modal */}
+      {showRefModal && (
+        <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="w-full max-w-6xl max-h-[90vh] bg-[#12161C] border border-white/[0.12] rounded-2xl flex flex-col overflow-hidden shadow-2xl">
+            <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-b border-white/[0.08]">
+              <div>
+                <h2 className="text-sm font-bold text-white flex items-center gap-2">
+                  <Sparkles className="w-4 h-4 text-[#D4FF00]" />
+                  Dr. Kaka Reference Thumbnail Vault (Obsidian Canvas Synced)
+                </h2>
+                <p className="text-[11px] text-zinc-400 mt-0.5">
+                  Click one or multiple thumbnails to select them for your main design brief
+                  {obsidianCanvasPath ? ` · Vault: 01-Dr-Kaka-Reference-Thumbnails.canvas` : ""}
+                </p>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className="relative">
+                  <Search className="w-3.5 h-3.5 text-zinc-500 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={refSearch}
+                    onChange={(e) => setRefSearch(e.target.value)}
+                    placeholder="Search title or channel..."
+                    className="pl-8 pr-3 py-1.5 rounded-lg bg-[#090A0C] border border-white/[0.12] text-xs text-white focus:outline-none focus:border-[#D4FF00]/60"
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowRefModal(false)}
+                  className="p-1.5 rounded-lg bg-white/[0.06] hover:bg-white/[0.12] text-zinc-300"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+            {/* Channel Tabs */}
+            <div className="flex flex-wrap gap-1.5 px-5 py-2.5 border-b border-white/[0.06] bg-[#0D1014]">
+              <button
+                type="button"
+                onClick={() => setActiveRefTab("all")}
+                className={`px-2.5 py-1.5 rounded-lg text-[11px] font-medium border transition-colors ${
+                  activeRefTab === "all"
+                    ? "bg-[#155E47] border-[#155E47] text-white"
+                    : "bg-white/[0.04] border-white/[0.08] text-zinc-400 hover:text-white"
+                }`}
+              >
+                All References ({totalVaultRefs})
+              </button>
+              {referenceGroups.map((g) => (
+                <button
+                  key={g.id}
+                  type="button"
+                  onClick={() => setActiveRefTab(g.id)}
+                  className={`px-2.5 py-1.5 rounded-lg text-[11px] font-medium border transition-colors ${
+                    activeRefTab === g.id
+                      ? "bg-[#155E47] border-[#155E47] text-white"
+                      : "bg-white/[0.04] border-white/[0.08] text-zinc-400 hover:text-white"
+                  }`}
+                >
+                  {g.title.replace(/\s*\(.*?\)/g, "")} ({g.items.length})
+                </button>
+              ))}
+            </div>
+
+            {/* Thumbnail Grid */}
+            <div className="flex-1 overflow-y-auto p-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+              {visibleCatalogItems.map((it) => {
+                const isSelected = referenceImages.some((r) => r.id === it.id || r.src === it.webUrl);
+                return (
+                  <div
+                    key={it.id}
+                    onClick={() => toggleVaultReference(it)}
+                    className={`group cursor-pointer rounded-xl overflow-hidden border transition-all flex flex-col ${
+                      isSelected
+                        ? "bg-[#D4FF00]/10 border-[#D4FF00] shadow-[0_0_0_1px_rgba(212,255,0,0.4)]"
+                        : "bg-[#181C24] border-white/[0.08] hover:border-white/30"
+                    }`}
+                  >
+                    <div className="relative aspect-video w-full bg-black overflow-hidden">
+                      <img
+                        loading="lazy"
+                        src={it.webUrl}
+                        alt={it.label}
+                        className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform"
+                      />
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setLightboxUrl(it.webUrl);
+                        }}
+                        className="absolute bottom-1.5 right-1.5 p-1.5 rounded-md bg-black/80 text-white opacity-0 group-hover:opacity-100 transition-opacity"
+                        title="Zoom thumbnail"
+                      >
+                        <Maximize2 className="w-3.5 h-3.5" />
+                      </button>
+                      {isSelected && (
+                        <div className="absolute top-1.5 right-1.5 px-2 py-0.5 rounded-md bg-[#D4FF00] text-black text-[10px] font-bold flex items-center gap-1">
+                          <Check className="w-3 h-3" /> Selected
+                        </div>
+                      )}
+                    </div>
+                    <div className="p-2.5 space-y-1 flex-1 flex flex-col justify-between">
+                      <div className="text-[11px] font-medium text-zinc-100 line-clamp-2 leading-snug">
+                        {it.label}
+                      </div>
+                      <div className="text-[10px] text-zinc-400 truncate">{it.creator}</div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Footer */}
+            <div className="px-5 py-3 border-t border-white/[0.08] bg-[#0D1014] flex items-center justify-between">
+              <div className="text-xs text-zinc-300">
+                <b className="text-[#D4FF00]">{referenceImages.length}</b> reference{" "}
+                {referenceImages.length === 1 ? "image" : "images"} selected for generation
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowRefModal(false)}
+                className="px-4 py-2 rounded-xl bg-[#D4FF00] hover:bg-[#c5f000] text-black font-bold text-xs"
+              >
+                Attach Selected ({referenceImages.length})
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Zoom Lightbox */}
+      {lightboxUrl && (
+        <div
+          onClick={() => setLightboxUrl(null)}
+          className="fixed inset-0 z-[60] bg-black/90 flex items-center justify-center p-6 cursor-zoom-out"
+        >
+          <img
+            src={lightboxUrl}
+            alt="Reference preview"
+            className="max-w-full max-h-full rounded-xl border border-white/[0.15] shadow-2xl"
+          />
+        </div>
+      )}
     </div>
   );
 }

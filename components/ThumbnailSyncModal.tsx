@@ -21,7 +21,13 @@ interface ThumbnailSyncModalProps {
     selectedSkillNames: string[];
     uploadedFontNames: string[];
     customBrandDocNames: string[];
-    referenceNotes: { name: string; note: string }[];
+    referenceNotes: {
+      name: string;
+      note: string;
+      creator?: string;
+      obsidianPath?: string;
+      webUrl?: string;
+    }[];
     characterLabels: string[];
     baseThumbnailUrl?: string | null;
   };
@@ -81,7 +87,14 @@ export default function ThumbnailSyncModal({
       }
       if (brief.referenceNotes.length > 0) {
         brief.referenceNotes.forEach((r, idx) => {
-          md += `- **Reference #${idx + 1} (${r.name}):** ${r.note}\n`;
+          const meta = [
+            r.creator ? `Channel: ${r.creator}` : "",
+            r.obsidianPath ? `Obsidian: \`${r.obsidianPath}\`` : "",
+            r.webUrl ? `Studio: \`${r.webUrl}\`` : "",
+          ]
+            .filter(Boolean)
+            .join(" | ");
+          md += `- **Reference #${idx + 1} (${r.name}):** ${r.note}${meta ? ` — ${meta}` : ""}\n`;
         });
       }
       if (brief.baseThumbnailUrl) {
