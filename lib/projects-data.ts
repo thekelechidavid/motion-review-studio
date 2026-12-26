@@ -11,6 +11,105 @@ export const FEEDBACK_TAGS: FeedbackTag[] = [
 ];
 
 export const INITIAL_PROJECTS: Project[] = [
+  {
+    "id": "dr-kaka-glp1-part2-intro-anim",
+    "client": "Dr Kaka",
+    "title": "GLP-1 Deep Dive (Part 2) — Stage 5 Intro Animations",
+    "subtitle": "HyperFrames 16:9 Intro Master + 4 Scene Overlays (00:00 – 00:23)",
+    "type": "rendered_video",
+    "status": "active_review",
+    "stage": "animations",
+    "format": "16:9 Landscape",
+    "aspectRatio": "16:9",
+    "dimensions": "1920x1080",
+    "scenesCount": 5,
+    "totalDuration": "00:23 (23.1s)",
+    "lastUpdated": "2026-12-26 (Stage 5 Intro Render)",
+    "brandColors": [
+      { "name": "Warm Clinic Cream", "hex": "#F6F4EB" },
+      { "name": "Brand Deep Green", "hex": "#155E47" },
+      { "name": "Brand Pure White", "hex": "#FFFFFF" },
+      { "name": "Brand Accent Orange", "hex": "#FF7B25" }
+    ],
+    "guidelines": [
+      "Stage 5 Zero-Guesswork Intro Gate: review Timing, Transitions & Anti-Slop Hierarchy before scaling to Body Batches (Stage 6)",
+      "Warm Clinic Cream (#F6F4EB), Brand Deep Green (#155E47), Accent Orange (#FF7B25), Title Case Only",
+      "Clean empty top hairline (zero header text, zero scene numbers, zero bottom footer text)",
+      "Breathable lower-third safe zone for Dr Kaka 16:9 Captions (Poppins-Bd + PlayfairDisplay-Italic, font 7.5, 3-5 words)"
+    ],
+    "scenes": [
+      {
+        "id": 1,
+        "title": "Full Stage 5 Intro Sequence (Combined Mix)",
+        "startTime": "00:00",
+        "endTime": "00:23",
+        "duration": 23.1,
+        "spokenAnchor": "Complete 23.1s continuous Intro cut covering Lines 1–5 with A-roll breather, normalized narration (-16 LUFS), ducked BGM, and tactile SFX cues.",
+        "visualAnchor": "Continuous flow from Split A-Roll hook -> flowing organic muscle-loss card -> A-roll breather -> Broken Bone cast metaphor -> 01–03 Hospital Stabilization cards.",
+        "connectiveText": "Continuous Intro Flow",
+        "headlineText": "Stage 5 Intro Master Preview",
+        "highlightText": "00:00 – 00:23 · Ready for Precision Feedback",
+        "videoUrl": "/videos/glp1part2/intro_stage5_preview.mp4",
+        "thumbnailUrl": "/videos/glp1part2/scene_01_intro_hook.jpg"
+      },
+      {
+        "id": 2,
+        "title": "Line #1 · Getting The Best Value (Side A-Roll)",
+        "startTime": "00:00",
+        "endTime": "00:06",
+        "duration": 5.8,
+        "spokenAnchor": "Now if you're on the GLP-1, how can you best get the value from it before I go there...",
+        "visualAnchor": "Tuan Lee tlc_160 split composition adapted to Warm Clinic Cream: framed Dr Kaka left (1.00->1.035 push) + unboxed Title Case stack right + curved #FF7B25 underline draw.",
+        "connectiveText": "Dr. Kaka Explains",
+        "headlineText": "Getting The Best Value From GLP-1",
+        "highlightText": "Ref: tlc_160 · Option A",
+        "videoUrl": "/videos/glp1part2/scene_01_intro_hook.mp4",
+        "thumbnailUrl": "/videos/glp1part2/scene_01_intro_hook.jpg"
+      },
+      {
+        "id": 3,
+        "title": "Line #2 · You Will Lose Muscle (Organic Curves)",
+        "startTime": "00:06",
+        "endTime": "00:10",
+        "duration": 4.3,
+        "spokenAnchor": "I must actually talk about the other things: if you're on the GLP-1, you will lose muscle...",
+        "visualAnchor": "Your chosen tlc_061 organic flowing curves routed cleanly clear of the isolated 'Muscle' hero line on #F6F4EB Warm Clinic Cream.",
+        "connectiveText": "Wait First...",
+        "headlineText": "You Will Lose Muscle",
+        "highlightText": "Ref: tlc_061 · User Swapped Pick",
+        "videoUrl": "/videos/glp1part2/scene_02_lose_muscle.mp4",
+        "thumbnailUrl": "/videos/glp1part2/scene_02_lose_muscle.jpg"
+      },
+      {
+        "id": 4,
+        "title": "Line #4 · GLP-1 Is Like A Cast (Broken Bone)",
+        "startTime": "00:15",
+        "endTime": "00:20",
+        "duration": 5.1,
+        "spokenAnchor": "GLP-1 is like a cast when you break your bone. God forbid you have a fracture...",
+        "visualAnchor": "Tuan Lee tlc_010 one-object anatomy card: flat-vector fractured bone settling cleanly followed 180ms later by curved #FF7B25 arrow draw.",
+        "connectiveText": "Broken Bone Analogy",
+        "headlineText": "GLP-1 Is Like A Cast",
+        "highlightText": "Ref: tlc_010 · Option A",
+        "videoUrl": "/videos/glp1part2/scene_04_broken_bone.mp4",
+        "thumbnailUrl": "/videos/glp1part2/scene_04_broken_bone.jpg"
+      },
+      {
+        "id": 5,
+        "title": "Line #5 · Hospital Stabilization (01–03 Steps)",
+        "startTime": "00:20",
+        "endTime": "00:23",
+        "duration": 3.6,
+        "spokenAnchor": "To the hospital, they are either gonna do surgery to put pins or they are going to put POP or bandage...",
+        "visualAnchor": "Tuan Lee tlc_001 horizontal step cards with anti-slop rectangular '01–03' orange tabs (Surgery -> Metal Pins -> POP / Cast) and organic connecting arrows.",
+        "connectiveText": "What The Hospital Does",
+        "headlineText": "Holding The Bone Still",
+        "highlightText": "Ref: tlc_001 · Option A",
+        "videoUrl": "/videos/glp1part2/scene_05_hospital_steps.mp4",
+        "thumbnailUrl": "/videos/glp1part2/scene_05_hospital_steps.jpg"
+      }
+    ]
+  },
   // BEGIN AUTO STORYBOARD: dr-kaka-metabolic-adaptation-long
 {
   "id": "dr-kaka-metabolic-adaptation-long",
