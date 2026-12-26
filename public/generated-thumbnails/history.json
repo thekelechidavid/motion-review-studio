@@ -4,6 +4,37 @@
     "title": "Dr Kaka — GLP-1 Deep Dive Part 2 (A/B/C Test)",
     "clientName": "Dr Kaka (@DrKakaMD)",
     "aspectRatio": "16:9",
+    "conceptPrompt": "3-way A/B/C test for GLP-1 Deep Dive Part 2 anchored on glp1_p2_aroll_intro.jpg:\n- Option A: Muscle Loss ('Losing Muscle?')\n- Option B: True Definition of Success ('Scale Isn't Success')\n- Option C: Street GLP-1 Warning ('Never Inject These Pens')",
+    "referenceImages": [
+      {
+        "id": "zoe-science__10_mOC-6_xj4aw_Losing_muscle_Protein_isn_t_enough_do_THIS_3",
+        "name": "Losing muscle? Protein isn't enough (do THIS 3x a week instead)",
+        "src": "/thumbnails/inspo/zoe-science/10_mOC-6_xj4aw_Losing_muscle_Protein_isn_t_enough_do_THIS_3.jpg",
+        "note": "Option A — Anatomical muscle layout & highlight bar reference",
+        "creator": "ZOE Science & Nutrition"
+      },
+      {
+        "id": "zoe-science__05_0C0vxbdk8k0_Stop_dieting_The_best_method_for_fat_loss_wi",
+        "name": "Stop dieting: The best method for fat loss without hunger",
+        "src": "/thumbnails/inspo/zoe-science/05_0C0vxbdk8k0_Stop_dieting_The_best_method_for_fat_loss_wi.jpg",
+        "note": "Option B — Warm Cream muted-to-glowing silhouette layout",
+        "creator": "ZOE Science & Nutrition"
+      },
+      {
+        "id": "mike-diamonds__05_6LDb_vdBjQk_What_Ozempic_and_Mounjaro_Cost_Your_Belly_Fa",
+        "name": "What Ozempic and Mounjaro Cost Your Belly Fat & Muscle",
+        "src": "/thumbnails/inspo/mike-diamonds/05_6LDb_vdBjQk_What_Ozempic_and_Mounjaro_Cost_Your_Belly_Fa.jpg",
+        "note": "Option C — Foreground injector urgency & red alert bar reference",
+        "creator": "Dr. Mike Diamonds"
+      }
+    ],
+    "characterImages": [
+      {
+        "id": "dr_kaka_glp1_part2_aroll.jpg",
+        "label": "dr kaka glp1 part2 aroll",
+        "src": "/thumbnails/characters/dr_kaka_glp1_part2_aroll.jpg"
+      }
+    ],
     "createdAt": "2026-12-26T15:25:00.000Z",
     "updatedAt": "2026-12-26T15:41:00.000Z",
     "versions": [

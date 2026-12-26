@@ -5,6 +5,7 @@ import path from "path";
 export const dynamic = "force-dynamic";
 
 const BRIEFS_PATH = path.join(process.cwd(), "public", "plans", "thumbnail-briefs.json");
+const HISTORY_PATH = path.join(process.cwd(), "public", "generated-thumbnails", "history.json");
 const OBSIDIAN_BRIEF_MIRROR =
   "C:\\Users\\Windows\\Documents\\Dave's-Agent-OS\\05 - Canvases\\Dr Kaka Thumbnails\\ACTIVE_THUMBNAIL_BRIEF.md";
 
@@ -18,6 +19,15 @@ function readBriefs(): any[] {
   }
 }
 
+function readHistory(): any[] {
+  try {
+    if (!fs.existsSync(HISTORY_PATH)) return [];
+    return JSON.parse(fs.readFileSync(HISTORY_PATH, "utf-8"));
+  } catch {
+    return [];
+  }
+}
+
 export async function GET() {
   return NextResponse.json({ briefs: readBriefs() });
 }
@@ -25,12 +35,12 @@ export async function GET() {
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const id = String(body.id || `tb_${Date.now()}`);
+    const sessionId = String(body.sessionId || body.id || `thumb_${Date.now()}`);
     const now = new Date().toISOString();
 
     const record = {
-      id,
-      sessionTitle: String(body.sessionTitle || "Untitled Thumbnail Concept").trim(),
+      id: sessionId,
+      sessionTitle: String(body.sessionTitle || "Untitled Thumbnail Project").trim(),
       clientName: String(body.clientName || "Dr Kaka (@DrKakaMD)"),
       aspectRatio: String(body.aspectRatio || "16:9"),
       prompt: String(body.prompt || ""),
@@ -42,13 +52,49 @@ export async function POST(req: NextRequest) {
       updatedAt: now,
     };
 
-    const existing = readBriefs().filter((b: any) => b.id !== id);
-    const updated = [record, ...existing].slice(0, 20);
+    const existingBriefs = readBriefs().filter((b: any) => b.id !== sessionId);
+    const updatedBriefs = [record, ...existingBriefs].slice(0, 30);
+
+    // Also keep per-project metadata synced in history.json so Project Cards stay self-contained
+    let updatedSession: any = null;
+    const history = readHistory();
+    const hIdx = history.findIndex((s: any) => s.id === sessionId);
+    if (hIdx >= 0) {
+      updatedSession = {
+        ...history[hIdx],
+        title: record.sessionTitle || history[hIdx].title,
+        clientName: record.clientName || history[hIdx].clientName,
+        aspectRatio: record.aspectRatio || history[hIdx].aspectRatio,
+        conceptPrompt: record.prompt,
+        referenceImages: record.referenceImages,
+        characterImages: record.characterImages,
+        updatedAt: now,
+      };
+      history[hIdx] = updatedSession;
+    } else {
+      updatedSession = {
+        id: sessionId,
+        title: record.sessionTitle,
+        clientName: record.clientName,
+        aspectRatio: record.aspectRatio,
+        conceptPrompt: record.prompt,
+        referenceImages: record.referenceImages,
+        characterImages: record.characterImages,
+        createdAt: now,
+        updatedAt: now,
+        versions: [],
+      };
+      history.unshift(updatedSession);
+    }
 
     let diskSaved = false;
     try {
       fs.mkdirSync(path.dirname(BRIEFS_PATH), { recursive: true });
-      fs.writeFileSync(BRIEFS_PATH, JSON.stringify({ briefs: updated }, null, 2), "utf-8");
+      fs.writeFileSync(BRIEFS_PATH, JSON.stringify({ briefs: updatedBriefs }, null, 2), "utf-8");
+
+      fs.mkdirSync(path.dirname(HISTORY_PATH), { recursive: true });
+      fs.writeFileSync(HISTORY_PATH, JSON.stringify(history, null, 2), "utf-8");
+
       if (fs.existsSync(path.dirname(OBSIDIAN_BRIEF_MIRROR)) && record.markdown) {
         fs.writeFileSync(OBSIDIAN_BRIEF_MIRROR, record.markdown, "utf-8");
       }
@@ -61,7 +107,8 @@ export async function POST(req: NextRequest) {
       ok: true,
       diskSaved,
       brief: record,
-      briefs: updated,
+      briefs: updatedBriefs,
+      session: updatedSession,
     });
   } catch (err) {
     return NextResponse.json(
