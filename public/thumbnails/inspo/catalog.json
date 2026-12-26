@@ -206,6 +206,381 @@
       ]
     },
     {
+      "id": "medical-curated",
+      "title": "Medical Thumbnails (User Curated)",
+      "subtitle": "Personal library of proven medical YouTube thumbnails & layout breakdowns",
+      "items": [
+        {
+          "id": "medical-curated__med_01_04ccdb9c17e39fc0",
+          "label": "Medical Design Reference #01 (1199x675)",
+          "creator": "Curated Medical Folder",
+          "webUrl": "/thumbnails/inspo/medical-curated/med_01_04ccdb9c17e39fc0.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/medical-curated/med_01_04ccdb9c17e39fc0.jpg",
+          "sourceUrl": ""
+        },
+        {
+          "id": "medical-curated__med_02_2312c0278c5ed776",
+          "label": "Medical Design Reference #02 (1200x1378)",
+          "creator": "Curated Medical Folder",
+          "webUrl": "/thumbnails/inspo/medical-curated/med_02_2312c0278c5ed776.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/medical-curated/med_02_2312c0278c5ed776.jpg",
+          "sourceUrl": ""
+        },
+        {
+          "id": "medical-curated__med_03_3735298604cf8a4d",
+          "label": "Medical Design Reference #03 (1080x1080)",
+          "creator": "Curated Medical Folder",
+          "webUrl": "/thumbnails/inspo/medical-curated/med_03_3735298604cf8a4d.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/medical-curated/med_03_3735298604cf8a4d.jpg",
+          "sourceUrl": ""
+        },
+        {
+          "id": "medical-curated__med_04_410064a3949a5e52",
+          "label": "Medical Design Reference #04 (1200x1350)",
+          "creator": "Curated Medical Folder",
+          "webUrl": "/thumbnails/inspo/medical-curated/med_04_410064a3949a5e52.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/medical-curated/med_04_410064a3949a5e52.jpg",
+          "sourceUrl": ""
+        },
+        {
+          "id": "medical-curated__med_05_43d653bb070391e2",
+          "label": "Medical Design Reference #05 (735x414)",
+          "creator": "Curated Medical Folder",
+          "webUrl": "/thumbnails/inspo/medical-curated/med_05_43d653bb070391e2.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/medical-curated/med_05_43d653bb070391e2.jpg",
+          "sourceUrl": ""
+        },
+        {
+          "id": "medical-curated__med_06_5180bc1e68b3787e",
+          "label": "Medical Design Reference #06 (1080x1240)",
+          "creator": "Curated Medical Folder",
+          "webUrl": "/thumbnails/inspo/medical-curated/med_06_5180bc1e68b3787e.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/medical-curated/med_06_5180bc1e68b3787e.jpg",
+          "sourceUrl": ""
+        },
+        {
+          "id": "medical-curated__med_07_51eec26d983a04c6",
+          "label": "Medical Design Reference #07 (600x338)",
+          "creator": "Curated Medical Folder",
+          "webUrl": "/thumbnails/inspo/medical-curated/med_07_51eec26d983a04c6.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/medical-curated/med_07_51eec26d983a04c6.jpg",
+          "sourceUrl": ""
+        },
+        {
+          "id": "medical-curated__med_08_5bc83ba582759a4a",
+          "label": "Medical Design Reference #08 (736x414)",
+          "creator": "Curated Medical Folder",
+          "webUrl": "/thumbnails/inspo/medical-curated/med_08_5bc83ba582759a4a.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/medical-curated/med_08_5bc83ba582759a4a.jpg",
+          "sourceUrl": ""
+        },
+        {
+          "id": "medical-curated__med_09_61469ec5f6a8bfbc",
+          "label": "Medical Design Reference #09 (1200x1500)",
+          "creator": "Curated Medical Folder",
+          "webUrl": "/thumbnails/inspo/medical-curated/med_09_61469ec5f6a8bfbc.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/medical-curated/med_09_61469ec5f6a8bfbc.jpg",
+          "sourceUrl": ""
+        },
+        {
+          "id": "medical-curated__med_10_6991755da3d680ed",
+          "label": "Medical Design Reference #10 (736x414)",
+          "creator": "Curated Medical Folder",
+          "webUrl": "/thumbnails/inspo/medical-curated/med_10_6991755da3d680ed.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/medical-curated/med_10_6991755da3d680ed.jpg",
+          "sourceUrl": ""
+        },
+        {
+          "id": "medical-curated__med_11_6dc54a3c83a87e21",
+          "label": "Medical Design Reference #11 (736x414)",
+          "creator": "Curated Medical Folder",
+          "webUrl": "/thumbnails/inspo/medical-curated/med_11_6dc54a3c83a87e21.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/medical-curated/med_11_6dc54a3c83a87e21.jpg",
+          "sourceUrl": ""
+        },
+        {
+          "id": "medical-curated__med_12_73b3c2990ada3824",
+          "label": "Medical Design Reference #12 (736x414)",
+          "creator": "Curated Medical Folder",
+          "webUrl": "/thumbnails/inspo/medical-curated/med_12_73b3c2990ada3824.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/medical-curated/med_12_73b3c2990ada3824.jpg",
+          "sourceUrl": ""
+        },
+        {
+          "id": "medical-curated__med_13_76d093768fda69fc",
+          "label": "Medical Design Reference #13 (1200x675)",
+          "creator": "Curated Medical Folder",
+          "webUrl": "/thumbnails/inspo/medical-curated/med_13_76d093768fda69fc.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/medical-curated/med_13_76d093768fda69fc.jpg",
+          "sourceUrl": ""
+        },
+        {
+          "id": "medical-curated__med_14_80b92106489848f5",
+          "label": "Medical Design Reference #14 (1200x1350)",
+          "creator": "Curated Medical Folder",
+          "webUrl": "/thumbnails/inspo/medical-curated/med_14_80b92106489848f5.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/medical-curated/med_14_80b92106489848f5.jpg",
+          "sourceUrl": ""
+        },
+        {
+          "id": "medical-curated__med_15_954eac0e0e108fa2",
+          "label": "Medical Design Reference #15 (1200x1350)",
+          "creator": "Curated Medical Folder",
+          "webUrl": "/thumbnails/inspo/medical-curated/med_15_954eac0e0e108fa2.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/medical-curated/med_15_954eac0e0e108fa2.jpg",
+          "sourceUrl": ""
+        },
+        {
+          "id": "medical-curated__med_16_9684bd5849d7e26b",
+          "label": "Medical Design Reference #16 (736x414)",
+          "creator": "Curated Medical Folder",
+          "webUrl": "/thumbnails/inspo/medical-curated/med_16_9684bd5849d7e26b.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/medical-curated/med_16_9684bd5849d7e26b.jpg",
+          "sourceUrl": ""
+        },
+        {
+          "id": "medical-curated__med_17_9885fe07a0a52c86",
+          "label": "Medical Design Reference #17 (736x414)",
+          "creator": "Curated Medical Folder",
+          "webUrl": "/thumbnails/inspo/medical-curated/med_17_9885fe07a0a52c86.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/medical-curated/med_17_9885fe07a0a52c86.jpg",
+          "sourceUrl": ""
+        },
+        {
+          "id": "medical-curated__med_18_a81be795b63eba68",
+          "label": "Medical Design Reference #18 (736x414)",
+          "creator": "Curated Medical Folder",
+          "webUrl": "/thumbnails/inspo/medical-curated/med_18_a81be795b63eba68.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/medical-curated/med_18_a81be795b63eba68.jpg",
+          "sourceUrl": ""
+        },
+        {
+          "id": "medical-curated__med_19_a81d6ee3425e49d8",
+          "label": "Medical Design Reference #19 (736x414)",
+          "creator": "Curated Medical Folder",
+          "webUrl": "/thumbnails/inspo/medical-curated/med_19_a81d6ee3425e49d8.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/medical-curated/med_19_a81d6ee3425e49d8.jpg",
+          "sourceUrl": ""
+        },
+        {
+          "id": "medical-curated__med_20_a873541c5560bff1",
+          "label": "Medical Design Reference #20 (736x414)",
+          "creator": "Curated Medical Folder",
+          "webUrl": "/thumbnails/inspo/medical-curated/med_20_a873541c5560bff1.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/medical-curated/med_20_a873541c5560bff1.jpg",
+          "sourceUrl": ""
+        },
+        {
+          "id": "medical-curated__med_21_b0a4638a1036789f",
+          "label": "Medical Design Reference #21 (736x414)",
+          "creator": "Curated Medical Folder",
+          "webUrl": "/thumbnails/inspo/medical-curated/med_21_b0a4638a1036789f.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/medical-curated/med_21_b0a4638a1036789f.jpg",
+          "sourceUrl": ""
+        },
+        {
+          "id": "medical-curated__med_22_b235fc2d97727965",
+          "label": "Medical Design Reference #22 (1200x1500)",
+          "creator": "Curated Medical Folder",
+          "webUrl": "/thumbnails/inspo/medical-curated/med_22_b235fc2d97727965.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/medical-curated/med_22_b235fc2d97727965.jpg",
+          "sourceUrl": ""
+        },
+        {
+          "id": "medical-curated__med_23_b9b145f74464a027",
+          "label": "Medical Design Reference #23 (736x920)",
+          "creator": "Curated Medical Folder",
+          "webUrl": "/thumbnails/inspo/medical-curated/med_23_b9b145f74464a027.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/medical-curated/med_23_b9b145f74464a027.jpg",
+          "sourceUrl": ""
+        },
+        {
+          "id": "medical-curated__med_24_bb65affae6bbafd8",
+          "label": "Medical Design Reference #24 (736x414)",
+          "creator": "Curated Medical Folder",
+          "webUrl": "/thumbnails/inspo/medical-curated/med_24_bb65affae6bbafd8.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/medical-curated/med_24_bb65affae6bbafd8.jpg",
+          "sourceUrl": ""
+        },
+        {
+          "id": "medical-curated__med_25_c6e0f529cbc917a3",
+          "label": "Medical Design Reference #25 (1199x675)",
+          "creator": "Curated Medical Folder",
+          "webUrl": "/thumbnails/inspo/medical-curated/med_25_c6e0f529cbc917a3.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/medical-curated/med_25_c6e0f529cbc917a3.jpg",
+          "sourceUrl": ""
+        },
+        {
+          "id": "medical-curated__med_26_c9e4c388cf06f14e",
+          "label": "Medical Design Reference #26 (736x414)",
+          "creator": "Curated Medical Folder",
+          "webUrl": "/thumbnails/inspo/medical-curated/med_26_c9e4c388cf06f14e.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/medical-curated/med_26_c9e4c388cf06f14e.jpg",
+          "sourceUrl": ""
+        },
+        {
+          "id": "medical-curated__med_27_cc66ec947c293950",
+          "label": "Medical Design Reference #27 (736x414)",
+          "creator": "Curated Medical Folder",
+          "webUrl": "/thumbnails/inspo/medical-curated/med_27_cc66ec947c293950.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/medical-curated/med_27_cc66ec947c293950.jpg",
+          "sourceUrl": ""
+        },
+        {
+          "id": "medical-curated__med_28_d3cef9f9defd7a00",
+          "label": "Medical Design Reference #28 (735x575)",
+          "creator": "Curated Medical Folder",
+          "webUrl": "/thumbnails/inspo/medical-curated/med_28_d3cef9f9defd7a00.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/medical-curated/med_28_d3cef9f9defd7a00.jpg",
+          "sourceUrl": ""
+        },
+        {
+          "id": "medical-curated__med_29_de68eb4508498773",
+          "label": "Medical Design Reference #29 (1200x674)",
+          "creator": "Curated Medical Folder",
+          "webUrl": "/thumbnails/inspo/medical-curated/med_29_de68eb4508498773.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/medical-curated/med_29_de68eb4508498773.jpg",
+          "sourceUrl": ""
+        },
+        {
+          "id": "medical-curated__med_30_ee7718768d84f716",
+          "label": "Medical Design Reference #30 (736x414)",
+          "creator": "Curated Medical Folder",
+          "webUrl": "/thumbnails/inspo/medical-curated/med_30_ee7718768d84f716.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/medical-curated/med_30_ee7718768d84f716.jpg",
+          "sourceUrl": ""
+        },
+        {
+          "id": "medical-curated__med_31_f332497ab9464a56",
+          "label": "Medical Design Reference #31 (736x414)",
+          "creator": "Curated Medical Folder",
+          "webUrl": "/thumbnails/inspo/medical-curated/med_31_f332497ab9464a56.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/medical-curated/med_31_f332497ab9464a56.jpg",
+          "sourceUrl": ""
+        },
+        {
+          "id": "medical-curated__med_32_f46405fe7796a9f6",
+          "label": "Medical Design Reference #32 (1200x1014)",
+          "creator": "Curated Medical Folder",
+          "webUrl": "/thumbnails/inspo/medical-curated/med_32_f46405fe7796a9f6.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/medical-curated/med_32_f46405fe7796a9f6.jpg",
+          "sourceUrl": ""
+        },
+        {
+          "id": "medical-curated__med_33_f809eba6a249ba48",
+          "label": "Medical Design Reference #33 (736x414)",
+          "creator": "Curated Medical Folder",
+          "webUrl": "/thumbnails/inspo/medical-curated/med_33_f809eba6a249ba48.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/medical-curated/med_33_f809eba6a249ba48.jpg",
+          "sourceUrl": ""
+        },
+        {
+          "id": "medical-curated__med_34_fd0e1baa2d4a243e",
+          "label": "Medical Design Reference #34 (1199x1012)",
+          "creator": "Curated Medical Folder",
+          "webUrl": "/thumbnails/inspo/medical-curated/med_34_fd0e1baa2d4a243e.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/medical-curated/med_34_fd0e1baa2d4a243e.jpg",
+          "sourceUrl": ""
+        },
+        {
+          "id": "medical-curated__med_35_YT_2026-08-27 - 22-27-57",
+          "label": "YT Feed Reference #35 (404x328)",
+          "creator": "Curated Medical Folder",
+          "webUrl": "/thumbnails/inspo/medical-curated/med_35_YT_2026-08-27 - 22-27-57.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/medical-curated/med_35_YT_2026-08-27 - 22-27-57.png",
+          "sourceUrl": ""
+        },
+        {
+          "id": "medical-curated__med_36_YT_2026-08-27 - 22-28-10",
+          "label": "YT Feed Reference #36 (391x334)",
+          "creator": "Curated Medical Folder",
+          "webUrl": "/thumbnails/inspo/medical-curated/med_36_YT_2026-08-27 - 22-28-10.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/medical-curated/med_36_YT_2026-08-27 - 22-28-10.png",
+          "sourceUrl": ""
+        },
+        {
+          "id": "medical-curated__med_37_YT_2026-08-27 - 22-28-36",
+          "label": "YT Feed Reference #37 (398x315)",
+          "creator": "Curated Medical Folder",
+          "webUrl": "/thumbnails/inspo/medical-curated/med_37_YT_2026-08-27 - 22-28-36.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/medical-curated/med_37_YT_2026-08-27 - 22-28-36.png",
+          "sourceUrl": ""
+        },
+        {
+          "id": "medical-curated__med_38_YT_2026-08-27 - 22-29-54",
+          "label": "YT Feed Reference #38 (270x196)",
+          "creator": "Curated Medical Folder",
+          "webUrl": "/thumbnails/inspo/medical-curated/med_38_YT_2026-08-27 - 22-29-54.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/medical-curated/med_38_YT_2026-08-27 - 22-29-54.png",
+          "sourceUrl": ""
+        },
+        {
+          "id": "medical-curated__med_39_YT_2026-08-27 - 22-35-03",
+          "label": "YT Feed Reference #39 (412x327)",
+          "creator": "Curated Medical Folder",
+          "webUrl": "/thumbnails/inspo/medical-curated/med_39_YT_2026-08-27 - 22-35-03.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/medical-curated/med_39_YT_2026-08-27 - 22-35-03.png",
+          "sourceUrl": ""
+        },
+        {
+          "id": "medical-curated__med_40_YT_2026-08-27 - 22-35-25",
+          "label": "YT Feed Reference #40 (405x339)",
+          "creator": "Curated Medical Folder",
+          "webUrl": "/thumbnails/inspo/medical-curated/med_40_YT_2026-08-27 - 22-35-25.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/medical-curated/med_40_YT_2026-08-27 - 22-35-25.png",
+          "sourceUrl": ""
+        },
+        {
+          "id": "medical-curated__med_41_YT_2026-08-27 - 22-35-41",
+          "label": "YT Feed Reference #41 (396x332)",
+          "creator": "Curated Medical Folder",
+          "webUrl": "/thumbnails/inspo/medical-curated/med_41_YT_2026-08-27 - 22-35-41.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/medical-curated/med_41_YT_2026-08-27 - 22-35-41.png",
+          "sourceUrl": ""
+        },
+        {
+          "id": "medical-curated__med_42_YT_2026-08-27 - 22-36-01",
+          "label": "YT Feed Reference #42 (418x333)",
+          "creator": "Curated Medical Folder",
+          "webUrl": "/thumbnails/inspo/medical-curated/med_42_YT_2026-08-27 - 22-36-01.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/medical-curated/med_42_YT_2026-08-27 - 22-36-01.png",
+          "sourceUrl": ""
+        },
+        {
+          "id": "medical-curated__med_43_YT_2026-08-27 - 22-36-06",
+          "label": "YT Feed Reference #43 (411x324)",
+          "creator": "Curated Medical Folder",
+          "webUrl": "/thumbnails/inspo/medical-curated/med_43_YT_2026-08-27 - 22-36-06.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/medical-curated/med_43_YT_2026-08-27 - 22-36-06.png",
+          "sourceUrl": ""
+        },
+        {
+          "id": "medical-curated__med_44_YT_2026-08-27 - 22-36-15",
+          "label": "YT Feed Reference #44 (407x350)",
+          "creator": "Curated Medical Folder",
+          "webUrl": "/thumbnails/inspo/medical-curated/med_44_YT_2026-08-27 - 22-36-15.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/medical-curated/med_44_YT_2026-08-27 - 22-36-15.png",
+          "sourceUrl": ""
+        },
+        {
+          "id": "medical-curated__med_45_YT_2026-08-27 - 22-36-29",
+          "label": "YT Feed Reference #45 (402x339)",
+          "creator": "Curated Medical Folder",
+          "webUrl": "/thumbnails/inspo/medical-curated/med_45_YT_2026-08-27 - 22-36-29.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/medical-curated/med_45_YT_2026-08-27 - 22-36-29.png",
+          "sourceUrl": ""
+        },
+        {
+          "id": "medical-curated__med_46_YT_2026-08-27 - 22-37-13",
+          "label": "YT Feed Reference #46 (377x339)",
+          "creator": "Curated Medical Folder",
+          "webUrl": "/thumbnails/inspo/medical-curated/med_46_YT_2026-08-27 - 22-37-13.jpg",
+          "obsidianPath": "05 - Canvases/Dr Kaka Thumbnails/assets/medical-curated/med_46_YT_2026-08-27 - 22-37-13.png",
+          "sourceUrl": ""
+        }
+      ]
+    },
+    {
       "id": "mike-diamonds",
       "title": "Dr. Mike Diamonds",
       "subtitle": "Solo Educational · High-CTR Hooks, Contrast & Anatomy",

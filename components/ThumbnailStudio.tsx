@@ -1525,7 +1525,7 @@ export default function ThumbnailStudio() {
                         loading="lazy"
                         src={it.webUrl}
                         alt={it.label}
-                        className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform"
+                        className="w-full h-full object-contain group-hover:scale-[1.02] transition-transform"
                       />
                       <button
                         type="button"
