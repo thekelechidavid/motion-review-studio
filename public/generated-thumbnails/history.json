@@ -1,5 +1,54 @@
 [
   {
+    "id": "glp1_part2_ab_test",
+    "title": "Dr Kaka — GLP-1 Deep Dive Part 2 (A/B/C Test)",
+    "clientName": "Dr Kaka (@DrKakaMD)",
+    "aspectRatio": "16:9",
+    "createdAt": "2026-12-26T15:25:00.000Z",
+    "updatedAt": "2026-12-26T15:41:00.000Z",
+    "versions": [
+      {
+        "id": "v1_muscle_loss",
+        "version": 1,
+        "mode": "create",
+        "prompt": "A/B Option A (Muscle Loss): Deep Clinic Forest Green (#0D3B2C) backdrop, translucent 3D anatomical arm showing thinning bicep muscle fibers beside unbranded GLP-1 pen + exact Dr. Kaka likeness (glp1_p2_aroll_intro.jpg). Text: Losing / Muscle? (Title Case orange bar).",
+        "aspectRatio": "16:9",
+        "imageSize": "2K",
+        "modelUsed": "nano-banana (Antigravity)",
+        "imageUrl": "/generated-thumbnails/glp1_part2_ab_test/concept_1_muscle_loss.png",
+        "notes": "Option A — Muscle Loss (Inspired by ZOE muscle highlight + Mike Diamonds pen cue)",
+        "parentUrl": null,
+        "createdAt": "2026-12-26T15:40:13.000Z"
+      },
+      {
+        "id": "v2_true_success",
+        "version": 2,
+        "mode": "create",
+        "prompt": "A/B Option B (True Definition of Success): Warm Clinic Cream (#F6F4EB) backdrop contrasting grey bathroom scale & slouched figure vs. glowing Deep Green (#155E47) striding silhouette + exact Dr. Kaka likeness. Text: Scale Isn't Success.",
+        "aspectRatio": "16:9",
+        "imageSize": "2K",
+        "modelUsed": "nano-banana (Antigravity)",
+        "imageUrl": "/generated-thumbnails/glp1_part2_ab_test/concept_2_true_success.png",
+        "notes": "Option B — True Definition of Success (Inspired by ZOE Warm Cream silhouette progression)",
+        "parentUrl": null,
+        "createdAt": "2026-12-26T15:26:13.000Z"
+      },
+      {
+        "id": "v3_street_glp1",
+        "version": 3,
+        "mode": "create",
+        "prompt": "A/B Option C (Street GLP-1 Warning): Dark Forest-to-Obsidian backdrop, Dr. Kaka holding blank suspicious '?' vial & unlabelled pen with raised protective stop hand. Text: Never Inject / These Pens (red-orange alert bar).",
+        "aspectRatio": "16:9",
+        "imageSize": "2K",
+        "modelUsed": "nano-banana (Antigravity)",
+        "imageUrl": "/generated-thumbnails/glp1_part2_ab_test/concept_3_street_glp1.png",
+        "notes": "Option C — Street GLP-1 Warning (Inspired by Mike Diamonds urgency + Part 1 blank vial DNA)",
+        "parentUrl": null,
+        "createdAt": "2026-12-26T15:31:31.000Z"
+      }
+    ]
+  },
+  {
     "id": "thumb_glp1_which_one",
     "title": "Dr Kaka — Which One Should You Use?",
     "clientName": "Dr Kaka (@DrKakaMD)",
