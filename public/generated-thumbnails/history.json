@@ -24,8 +24,22 @@
         "id": "mike-diamonds__05_6LDb_vdBjQk_What_Ozempic_and_Mounjaro_Cost_Your_Belly_Fa",
         "name": "What Ozempic and Mounjaro Cost Your Belly Fat & Muscle",
         "src": "/thumbnails/inspo/mike-diamonds/05_6LDb_vdBjQk_What_Ozempic_and_Mounjaro_Cost_Your_Belly_Fa.jpg",
-        "note": "Option C — Foreground injector urgency & red alert bar reference",
+        "note": "Option C & Muscle Loss v2 — Foreground pen urgency & bold bar reference",
         "creator": "Dr. Mike Diamonds"
+      },
+      {
+        "id": "medical-curated__med_39_YT_2026-08-27 - 22-35-03",
+        "name": "YT Feed Reference #39 (GLP-1 Pen + Tape + Tilted Alert)",
+        "src": "/thumbnails/inspo/medical-curated/med_39_YT_2026-08-27 - 22-35-03.jpg",
+        "note": "Concept 1 v2 — Real-photo GLP-1 pen + measuring tape & teal-forest tabletop layout",
+        "creator": "Curated Medical Folder"
+      },
+      {
+        "id": "medical-curated__med_04_410064a3949a5e52",
+        "name": "Medical Design Reference #04 ([X] vs [Check] Dark Green Comparison)",
+        "src": "/thumbnails/inspo/medical-curated/med_04_410064a3949a5e52.jpg",
+        "note": "Concept 2 v2 — Centered [X] vs [Check] deep forest green split comparison layout",
+        "creator": "Curated Medical Folder"
       }
     ],
     "characterImages": [
@@ -36,20 +50,33 @@
       }
     ],
     "createdAt": "2026-12-26T15:25:00.000Z",
-    "updatedAt": "2026-12-26T15:41:00.000Z",
+    "updatedAt": "2026-12-26T16:55:00.000Z",
     "versions": [
       {
         "id": "v1_muscle_loss",
         "version": 1,
         "mode": "create",
-        "prompt": "A/B Option A (Muscle Loss): Deep Clinic Forest Green (#0D3B2C) backdrop, translucent 3D anatomical arm showing thinning bicep muscle fibers beside unbranded GLP-1 pen + exact Dr. Kaka likeness (glp1_p2_aroll_intro.jpg). Text: Losing / Muscle? (Title Case orange bar).",
+        "prompt": "A/B Option A (Muscle Loss v1): Deep Clinic Forest Green (#0D3B2C) backdrop, translucent 3D anatomical arm showing thinning bicep muscle fibers beside unbranded GLP-1 pen + exact Dr. Kaka likeness (glp1_p2_aroll_intro.jpg). Text: Losing / Muscle? (Title Case orange bar).",
         "aspectRatio": "16:9",
         "imageSize": "2K",
         "modelUsed": "nano-banana (Antigravity)",
         "imageUrl": "/generated-thumbnails/glp1_part2_ab_test/concept_1_muscle_loss.png",
-        "notes": "Option A — Muscle Loss (Inspired by ZOE muscle highlight + Mike Diamonds pen cue)",
+        "notes": "Option A (v1) — Muscle Loss (Anatomical silhouette + pen)",
         "parentUrl": null,
         "createdAt": "2026-12-26T15:40:13.000Z"
+      },
+      {
+        "id": "v4_muscle_loss_v2",
+        "version": 4,
+        "mode": "refine",
+        "prompt": "Option A (v2 — med_39 + Mike Diamonds Real Photo): Rich teal-forest tabletop (#0E5649), Dr. Kaka pointing earnestly to real unbranded GLP-1 pen wrapped in cloth measuring tape beside anatomical arm model & black dumbbell. Tilted Title Case text: You'll Lose / Your Muscle.",
+        "aspectRatio": "16:9",
+        "imageSize": "2K",
+        "modelUsed": "nano-banana (Antigravity)",
+        "imageUrl": "/generated-thumbnails/glp1_part2_ab_test/concept_1_muscle_loss_v2.png",
+        "notes": "Option A (v2) — Tactile Real-Photo Muscle Loss (med_39 + Mike Diamonds)",
+        "parentUrl": "/generated-thumbnails/glp1_part2_ab_test/concept_1_muscle_loss.png",
+        "createdAt": "2026-12-26T16:47:55.000Z"
       },
       {
         "id": "v2_true_success",
