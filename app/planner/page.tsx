@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import {
   Check,
   Copy,
@@ -309,6 +310,13 @@ export default function LongFormPlannerPage() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
+              <Link
+                href="/design-sheet"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#FF7B25] hover:bg-[#e86b1a] text-white transition-colors"
+              >
+                <Sparkles className="w-3.5 h-3.5" />
+                Stage 4: Intro Design Sheet
+              </Link>
               <button
                 onClick={handleCopyJson}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.1] text-zinc-200 transition-colors"

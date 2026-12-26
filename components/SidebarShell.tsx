@@ -38,6 +38,7 @@ const PROJECT_SUB_ITEMS: NavItem[] = [
   { href: "/captions", label: "Captions", icon: MessageSquareCode },
   { href: "/storyboards", label: "Storyboards", icon: LayoutGrid },
   { href: "/planner", label: "Long-Form Planner", icon: ClipboardList },
+  { href: "/design-sheet", label: "Intro Design Sheet", icon: Sparkles },
   { href: "/animations", label: "Animations", icon: Clapperboard },
   { href: "/thumbnails", label: "Thumbnail Studio", icon: ImagePlus },
   { href: "/graphic-design", label: "Graphic Design", icon: Palette },
